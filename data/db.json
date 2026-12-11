@@ -1,0 +1,568 @@
+{
+  "users": [
+    {
+      "id": "user-demo-citizen",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.verma@example.in",
+      "phone": "+91 98111 22334",
+      "dob": "1989-03-14",
+      "aadhaarLast4": "7890",
+      "verified": true,
+      "verifiedAt": "2026-11-15T10:30:00.000Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [
+        {
+          "id": "doc-1",
+          "title": "Rent Agreement — Sector 14 Dwarka",
+          "category": "tenant-landlord",
+          "uploadedAt": "2026-11-20T09:15:00.000Z",
+          "fileType": "PDF",
+          "sizeLabel": "420 KB"
+        }
+      ],
+      "createdAt": "2026-11-15T10:30:00.000Z"
+    },
+    {
+      "id": "user-adv-meera",
+      "role": "lawyer",
+      "name": "Adv. Meera Krishnan Iyer",
+      "email": "meera.iyer@nyaysakti.in",
+      "phone": "+91 98110 42190",
+      "dob": "1987-05-22",
+      "verified": true,
+      "verifiedAt": "2026-01-10T08:00:00.000Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "lawyerId": "adv-meera-iyer",
+      "documents": [],
+      "createdAt": "2026-01-10T08:00:00.000Z"
+    },
+    {
+      "id": "user-a9c4e86e",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.kumar.verma@citizen.nyaysakti.in",
+      "phone": "+91 98XXXXXX29",
+      "dob": "1989-03-14",
+      "aadhaarHash": "be7a0a91d685fb91e5fbce27237569f68df757b8b8992cfa39a602078b5c62db",
+      "aadhaarLast4": "7890",
+      "verified": true,
+      "verifiedAt": "2026-12-11T19:09:42.237Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [],
+      "createdAt": "2026-12-11T19:09:42.237Z",
+      "subscription": {
+        "planId": "monthly-retainer",
+        "planName": "Lawyer for You — Monthly Retainer",
+        "billingCycle": "monthly",
+        "status": "active",
+        "assignedLawyerId": "adv-meera-iyer",
+        "assignedLawyerName": "Adv. Meera Krishnan Iyer",
+        "freeConsultationsRemaining": 1,
+        "startedAt": "2026-12-11T19:09:47.989Z",
+        "renewsAt": "2027-01-11T19:09:47.989Z",
+        "amountPaid": 999
+      }
+    },
+    {
+      "id": "user-adv-rohan-chatterjee",
+      "role": "lawyer",
+      "name": "Adv. Rohan Chatterjee",
+      "email": "rohan.chatterjee@nyaysakti.in",
+      "phone": "+91 98301 66432",
+      "dob": "1985-01-01",
+      "verified": true,
+      "verifiedAt": "2026-12-11T19:09:48.395Z",
+      "city": "Kolkata",
+      "state": "Bar Council of West Bengal",
+      "lawyerId": "adv-rohan-chatterjee",
+      "documents": [],
+      "createdAt": "2026-12-11T19:09:48.395Z"
+    }
+  ],
+  "lawyers": [
+    {
+      "id": "adv-meera-iyer",
+      "name": "Adv. Meera Krishnan Iyer",
+      "barCouncilId": "D/1842/2013",
+      "barCouncilState": "Bar Council of Delhi",
+      "experienceYears": 13,
+      "practiceAreas": [
+        "divorce-family",
+        "womens-rights",
+        "domestic-violence"
+      ],
+      "languages": [
+        "English",
+        "Hindi",
+        "Tamil"
+      ],
+      "city": "New Delhi",
+      "courtAffiliation": "Delhi High Court & Saket Family Court",
+      "fixedFee": 599,
+      "phone": "+91 98110 42190",
+      "email": "meera.iyer@nyaysakti.in",
+      "availability": "available",
+      "bio": "Practicing family and matrimonial advocate with 13 years before Delhi Family Courts, specializing in mutual consent divorce, maintenance, and PWDVA protection orders.",
+      "verified": true,
+      "casesResolved": 412
+    },
+    {
+      "id": "adv-vikram-singhania",
+      "name": "Adv. Vikramaditya Singhania",
+      "barCouncilId": "D/3109/2010",
+      "barCouncilState": "Bar Council of Delhi",
+      "experienceYears": 16,
+      "practiceAreas": [
+        "criminal",
+        "cheque-bounce"
+      ],
+      "languages": [
+        "Hindi",
+        "English",
+        "Punjabi"
+      ],
+      "city": "New Delhi",
+      "courtAffiliation": "Delhi High Court & Patiala House Courts",
+      "fixedFee": 799,
+      "phone": "+91 98104 77211",
+      "email": "vikram.singhania@nyaysakti.in",
+      "availability": "available",
+      "bio": "Criminal defense counsel handling anticipatory bail, regular bail, quashing under BNSS, and Section 138 Negotiable Instruments Act matters.",
+      "verified": true,
+      "casesResolved": 580
+    },
+    {
+      "id": "adv-anjali-deshpande",
+      "name": "Adv. Anjali Kulkarni Deshpande",
+      "barCouncilId": "MAH/4418/2014",
+      "barCouncilState": "Bar Council of Maharashtra & Goa",
+      "experienceYears": 12,
+      "practiceAreas": [
+        "property",
+        "tenant-landlord",
+        "others"
+      ],
+      "languages": [
+        "Marathi",
+        "Hindi",
+        "English"
+      ],
+      "city": "Pune",
+      "courtAffiliation": "Bombay High Court & Pune District Court",
+      "fixedFee": 699,
+      "phone": "+91 98220 51908",
+      "email": "anjali.deshpande@nyaysakti.in",
+      "availability": "available",
+      "bio": "Real estate, MahaRERA, ancestral property partition, and Model Tenancy Act specialist advising homebuyers, landlords, and tenants across Maharashtra.",
+      "verified": true,
+      "casesResolved": 339
+    },
+    {
+      "id": "adv-rohan-chatterjee",
+      "name": "Adv. Rohan Chatterjee",
+      "barCouncilId": "WB/1294/2015",
+      "barCouncilState": "Bar Council of West Bengal",
+      "experienceYears": 11,
+      "practiceAreas": [
+        "cyber-crime",
+        "corporate-startup",
+        "consumer"
+      ],
+      "languages": [
+        "Bengali",
+        "English",
+        "Hindi"
+      ],
+      "city": "Kolkata",
+      "courtAffiliation": "Calcutta High Court",
+      "fixedFee": 599,
+      "phone": "+91 98301 66432",
+      "email": "rohan.chatterjee@nyaysakti.in",
+      "availability": "available",
+      "bio": "Technology and cyber law practitioner assisting victims of UPI fraud, frozen bank accounts, IT Act disputes, and early-stage startup contracts.",
+      "verified": true,
+      "casesResolved": 294
+    },
+    {
+      "id": "adv-farida-begum",
+      "name": "Adv. Farida Begum Ansari",
+      "barCouncilId": "UP/5521/2012",
+      "barCouncilState": "Bar Council of Uttar Pradesh",
+      "experienceYears": 14,
+      "practiceAreas": [
+        "domestic-violence",
+        "womens-rights",
+        "divorce-family"
+      ],
+      "languages": [
+        "Hindi",
+        "Urdu",
+        "English"
+      ],
+      "city": "Lucknow",
+      "courtAffiliation": "Allahabad High Court (Lucknow Bench)",
+      "fixedFee": 499,
+      "phone": "+91 94150 38912",
+      "email": "farida.ansari@nyaysakti.in",
+      "availability": "available",
+      "bio": "Dedicated women's rights and domestic violence counsel with extensive experience in magistrate protection orders, Stridhan recovery, and maintenance.",
+      "verified": true,
+      "casesResolved": 467
+    },
+    {
+      "id": "adv-karthik-nair",
+      "name": "Adv. Karthik Subramanian Nair",
+      "barCouncilId": "KAR/2104/2016",
+      "barCouncilState": "Karnataka State Bar Council",
+      "experienceYears": 10,
+      "practiceAreas": [
+        "corporate-startup",
+        "labour-employment",
+        "cyber-crime"
+      ],
+      "languages": [
+        "English",
+        "Malayalam",
+        "Kannada",
+        "Hindi"
+      ],
+      "city": "Bengaluru",
+      "courtAffiliation": "High Court of Karnataka",
+      "fixedFee": 999,
+      "phone": "+91 98450 23187",
+      "email": "karthik.nair@nyaysakti.in",
+      "availability": "available",
+      "bio": "Corporate, employment, and SaaS counsel advising founders and salaried professionals on ESOPs, wrongful termination, POSH, and MSME recovery.",
+      "verified": true,
+      "casesResolved": 251
+    },
+    {
+      "id": "adv-sunita-patel",
+      "name": "Adv. Sunitaben Harish Patel",
+      "barCouncilId": "G/2891/2011",
+      "barCouncilState": "Bar Council of Gujarat",
+      "experienceYears": 15,
+      "practiceAreas": [
+        "cheque-bounce",
+        "consumer",
+        "property"
+      ],
+      "languages": [
+        "Gujarati",
+        "Hindi",
+        "English"
+      ],
+      "city": "Ahmedabad",
+      "courtAffiliation": "Gujarat High Court",
+      "fixedFee": 599,
+      "phone": "+91 98250 91234",
+      "email": "sunita.patel@nyaysakti.in",
+      "availability": "available",
+      "bio": "Commercial recovery, Section 138 NI Act cheque dishonour, and State Consumer Commission practitioner with 15 years at the Ahmedabad bar.",
+      "verified": true,
+      "casesResolved": 518
+    },
+    {
+      "id": "adv-arjun-reddy",
+      "name": "Adv. Arjun Mallikarjun Reddy",
+      "barCouncilId": "TS/1472/2017",
+      "barCouncilState": "Bar Council of Telangana",
+      "experienceYears": 9,
+      "practiceAreas": [
+        "consumer",
+        "tenant-landlord",
+        "others"
+      ],
+      "languages": [
+        "Telugu",
+        "English",
+        "Hindi"
+      ],
+      "city": "Hyderabad",
+      "courtAffiliation": "Telangana High Court & Nampally Courts",
+      "fixedFee": 499,
+      "phone": "+91 98490 77812",
+      "email": "arjun.reddy@nyaysakti.in",
+      "availability": "available",
+      "bio": "Consumer rights, insurance claim rejection, rental deposit disputes, and RTI appellate advocate serving citizens across Telangana and Andhra Pradesh.",
+      "verified": true,
+      "casesResolved": 214
+    },
+    {
+      "id": "adv-harpreet-gill",
+      "name": "Adv. Harpreet Kaur Gill",
+      "barCouncilId": "P/1983/2014",
+      "barCouncilState": "Bar Council of Punjab & Haryana",
+      "experienceYears": 12,
+      "practiceAreas": [
+        "labour-employment",
+        "womens-rights",
+        "others"
+      ],
+      "languages": [
+        "Punjabi",
+        "Hindi",
+        "English"
+      ],
+      "city": "Chandigarh",
+      "courtAffiliation": "Punjab & Haryana High Court",
+      "fixedFee": 499,
+      "phone": "+91 98140 55421",
+      "email": "harpreet.gill@nyaysakti.in",
+      "availability": "available",
+      "bio": "Labour Tribunal and High Court advocate handling unpaid wages, PF/gratuity claims, service matters, and workplace POSH inquiries.",
+      "verified": true,
+      "casesResolved": 365
+    },
+    {
+      "id": "adv-manoj-tiwari",
+      "name": "Adv. Manoj Kumar Tiwari",
+      "barCouncilId": "MP/3012/2009",
+      "barCouncilState": "State Bar Council of Madhya Pradesh",
+      "experienceYears": 17,
+      "practiceAreas": [
+        "criminal",
+        "property",
+        "cheque-bounce"
+      ],
+      "languages": [
+        "Hindi",
+        "English"
+      ],
+      "city": "Bhopal",
+      "courtAffiliation": "Madhya Pradesh High Court (Jabalpur/Bhopal)",
+      "fixedFee": 699,
+      "phone": "+91 94250 11984",
+      "email": "manoj.tiwari@nyaysakti.in",
+      "availability": "in-call",
+      "bio": "Senior trial advocate for criminal defence, revenue/land mutation appeals, and summary negotiable instrument suits.",
+      "verified": true,
+      "casesResolved": 642
+    },
+    {
+      "id": "adv-kavita-menon",
+      "name": "Adv. Kavita Ramachandran Menon",
+      "barCouncilId": "TN/3781/2015",
+      "barCouncilState": "Bar Council of Tamil Nadu & Puducherry",
+      "experienceYears": 11,
+      "practiceAreas": [
+        "divorce-family",
+        "tenant-landlord",
+        "consumer"
+      ],
+      "languages": [
+        "Tamil",
+        "Malayalam",
+        "English"
+      ],
+      "city": "Chennai",
+      "courtAffiliation": "Madras High Court",
+      "fixedFee": 549,
+      "phone": "+91 98401 33490",
+      "email": "kavita.menon@nyaysakti.in",
+      "availability": "available",
+      "bio": "Family court mediator and Madras High Court counsel focusing on custody, alimony, tenancy, and consumer deficiency matters.",
+      "verified": true,
+      "casesResolved": 308
+    },
+    {
+      "id": "adv-siddharth-joshi",
+      "name": "Adv. Siddharth Prakash Joshi",
+      "barCouncilId": "R/2245/2018",
+      "barCouncilState": "Bar Council of Rajasthan",
+      "experienceYears": 8,
+      "practiceAreas": [
+        "cyber-crime",
+        "criminal",
+        "others"
+      ],
+      "languages": [
+        "Hindi",
+        "English"
+      ],
+      "city": "Jaipur",
+      "courtAffiliation": "Rajasthan High Court (Jaipur Bench)",
+      "fixedFee": 499,
+      "phone": "+91 98290 64512",
+      "email": "siddharth.joshi@nyaysakti.in",
+      "availability": "available",
+      "bio": "Cyber cell liaison, bank account unfreezing petitions under BNSS, FIR drafting, and Lok Adalat settlement specialist.",
+      "verified": true,
+      "casesResolved": 189
+    },
+    {
+      "id": "adv-neha-kapoor",
+      "name": "Adv. Neha Malhotra Kapoor",
+      "barCouncilId": "MAH/6190/2016",
+      "barCouncilState": "Bar Council of Maharashtra & Goa",
+      "experienceYears": 10,
+      "practiceAreas": [
+        "corporate-startup",
+        "labour-employment",
+        "cheque-bounce"
+      ],
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi"
+      ],
+      "city": "Mumbai",
+      "courtAffiliation": "Bombay High Court & NCLT Mumbai",
+      "fixedFee": 999,
+      "phone": "+91 98201 88743",
+      "email": "neha.kapoor@nyaysakti.in",
+      "availability": "available",
+      "bio": "Commercial contracts, MSME Samadhaan recovery, employment exit negotiations, and corporate compliance counsel in Mumbai.",
+      "verified": true,
+      "casesResolved": 276
+    }
+  ],
+  "chats": [
+    {
+      "id": "chat-0d174b85",
+      "userId": "user-a9c4e86e",
+      "title": "Someone scammed 18000 via UPI link",
+      "detectedCategory": "cyber-crime",
+      "messages": [
+        {
+          "id": "msg-c9d4717e",
+          "sender": "user",
+          "content": "Someone scammed 18000 via UPI link",
+          "timestamp": "2026-12-11T19:09:42.596Z"
+        },
+        {
+          "id": "msg-921cc070",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Cyber Crime & Financial Fraud**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-11T19:09:42.596Z",
+          "clarifyingQuestions": [
+            "When did the unauthorized transaction or cyber incident occur (within the last 24-72 hours)?",
+            "Have you already reported the transaction on the National Cyber Crime Helpline (1930) or cybercrime.gov.in?",
+            "Is your own bank account frozen under a cyber-cell lien, or are you the victim of fraud?"
+          ]
+        },
+        {
+          "id": "msg-a5e5b337",
+          "sender": "user",
+          "content": "It happened 2 hours ago and I called 1930",
+          "timestamp": "2026-12-11T19:09:42.637Z"
+        },
+        {
+          "id": "msg-b6d40dd4",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Cyber Crime & Financial Fraud**, here is structured preliminary guidance under Indian law. Reporting within the 'golden hour' on 1930 maximizes the chance of freezing trail funds.",
+          "timestamp": "2026-12-11T19:09:42.637Z",
+          "guidance": {
+            "category": "cyber-crime",
+            "categoryLabel": "Cyber Crime & Financial Fraud",
+            "steps": [
+              "Immediately call 1930 and file a complaint on cybercrime.gov.in with transaction UTR numbers so funds can be put on hold.",
+              "Notify your bank's fraud desk in writing within 3 working days to claim zero/limited liability under RBI guidelines.",
+              "Lodge a written complaint / e-FIR at your local Cyber Crime Police Station enclosing screenshots and bank statements.",
+              "If your account was wrongly frozen due to a P2P chain transaction, apply for unfreezing before the Magistrate under BNSS."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Section 66C & 66D, Information Technology Act, 2000",
+                "description": "Punishes identity theft and cheating by personation using computer resources or communication devices."
+              },
+              {
+                "section": "Section 318, Bharatiya Nyaya Sanhita (BNS), 2023",
+                "description": "Covers cheating and dishonestly inducing delivery of property (replaces IPC Section 420)."
+              },
+              {
+                "section": "RBI Circular on Limited Liability in Unauthorised Electronic Transactions",
+                "description": "Protects customers from loss if unauthorized transactions are reported promptly."
+              }
+            ],
+            "documentsNeeded": [
+              "6-month bank statement highlighting disputed UTR / UPI reference IDs",
+              "1930 / cybercrime.gov.in acknowledgement number",
+              "Screenshots of chats, phishing links, SMS alerts, and caller numbers",
+              "Written intimation submitted to your bank branch"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-11T19:09:42.596Z",
+      "updatedAt": "2026-12-11T19:09:42.637Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BKG-CD0376",
+      "userId": "user-a9c4e86e",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "7890",
+      "lawyerId": "adv-rohan-chatterjee",
+      "lawyerName": "Adv. Rohan Chatterjee",
+      "category": "cyber-crime",
+      "problemSummary": "UPI fraud of Rs 18,000",
+      "chatSessionId": "chat-0d174b85",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAY_61196EA39855",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-11T19:09:43.435Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_NYAY_61196EA39855",
+      "userId": "user-a9c4e86e",
+      "orderId": "order_NYAY_E0734DEF60",
+      "gatewayRef": "pay_NYAY_61196EA39855",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Rohan Chatterjee",
+      "status": "success",
+      "createdAt": "2026-12-11T19:09:43.435Z"
+    },
+    {
+      "id": "pay_NYAY_725314207F75",
+      "userId": "user-a9c4e86e",
+      "orderId": "order_NYAY_77F3404AF3",
+      "gatewayRef": "pay_NYAY_725314207F75",
+      "method": "upi",
+      "amount": 999,
+      "purpose": "subscription",
+      "description": "Lawyer for You — Monthly Retainer",
+      "status": "success",
+      "createdAt": "2026-12-11T19:09:47.989Z"
+    }
+  ],
+  "consultations": [
+    {
+      "id": "CONS-FC56EB",
+      "bookingId": "BKG-CD0376",
+      "userId": "user-a9c4e86e",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "7890",
+      "lawyerId": "adv-rohan-chatterjee",
+      "lawyerName": "Adv. Rohan Chatterjee",
+      "lawyerBarCouncilId": "WB/1294/2015",
+      "lawyerPhone": "+91 98301 66432",
+      "lawyerEmail": "rohan.chatterjee@nyaysakti.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "cyber-crime",
+      "date": "2026-12-11",
+      "time": "00:39 IST",
+      "durationMinutes": 14,
+      "problemSummary": "UPI fraud of Rs 18,000",
+      "adviceGiven": "Preliminary legal strategy discussed for cyber crime. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-FFC6F10E",
+      "recordingUrl": "/recordings/REC-FFC6F10E.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-11T19:09:44.940Z"
+    }
+  ]
+}

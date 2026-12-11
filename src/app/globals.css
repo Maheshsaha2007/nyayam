@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-merriweather: "Merriweather", Georgia, "Times New Roman", serif;
+  --font-noto-sans: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #1A1D23;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #1A1D23;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #C8641A;
+    outline-offset: 2px;
+  }
+}
+
+.institutional-rule {
+  border-top: 3px solid #14243E;
+}
+
+.saffron-accent-rule {
+  border-top: 3px solid #C8641A;
+}
+
+/* Subtle ledger/document pattern for institutional sections */
+.legal-paper-surface {
+  background-color: #FDFBF7;
+  border: 1px solid #E6DDD0;
+}
