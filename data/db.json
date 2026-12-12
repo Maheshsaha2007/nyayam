@@ -15,7 +15,7 @@
       "documents": [
         {
           "id": "doc-1",
-          "title": "Rent Agreement — Sector 14 Dwarka",
+          "title": "Rent Agreement â€” Sector 14 Dwarka",
           "category": "tenant-landlord",
           "uploadedAt": "2026-11-20T09:15:00.000Z",
           "fileType": "PDF",
@@ -28,7 +28,7 @@
       "id": "user-adv-meera",
       "role": "lawyer",
       "name": "Adv. Meera Krishnan Iyer",
-      "email": "meera.iyer@nyaysakti.in",
+      "email": "meera.iyer@NYAYAM.in",
       "phone": "+91 98110 42190",
       "dob": "1987-05-22",
       "verified": true,
@@ -43,20 +43,20 @@
       "id": "user-a9c4e86e",
       "role": "citizen",
       "name": "Rajesh Kumar Verma",
-      "email": "rajesh.kumar.verma@citizen.nyaysakti.in",
+      "email": "rajesh.kumar.verma@citizen.NYAYAM.in",
       "phone": "+91 98XXXXXX29",
       "dob": "1989-03-14",
       "aadhaarHash": "be7a0a91d685fb91e5fbce27237569f68df757b8b8992cfa39a602078b5c62db",
       "aadhaarLast4": "7890",
       "verified": true,
-      "verifiedAt": "2026-12-11T19:09:42.237Z",
+      "verifiedAt": "2026-12-12T05:35:49.668Z",
       "city": "New Delhi",
       "state": "Delhi",
       "documents": [],
       "createdAt": "2026-12-11T19:09:42.237Z",
       "subscription": {
         "planId": "monthly-retainer",
-        "planName": "Lawyer for You — Monthly Retainer",
+        "planName": "Lawyer for You â€” Monthly Retainer",
         "billingCycle": "monthly",
         "status": "active",
         "assignedLawyerId": "adv-meera-iyer",
@@ -71,7 +71,7 @@
       "id": "user-adv-rohan-chatterjee",
       "role": "lawyer",
       "name": "Adv. Rohan Chatterjee",
-      "email": "rohan.chatterjee@nyaysakti.in",
+      "email": "rohan.chatterjee@NYAYAM.in",
       "phone": "+91 98301 66432",
       "dob": "1985-01-01",
       "verified": true,
@@ -81,6 +81,66 @@
       "lawyerId": "adv-rohan-chatterjee",
       "documents": [],
       "createdAt": "2026-12-11T19:09:48.395Z"
+    },
+    {
+      "id": "user-74ff3444",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.kumar.verma@citizen.NYAYAM.in",
+      "phone": "+91 98XXXXXX29",
+      "dob": "1989-03-14",
+      "aadhaarHash": "4c0836952423640b25cc1db5d3c1aeb10fff5e0ad4bb716d255e8522dc388436",
+      "aadhaarLast4": "3776",
+      "verified": true,
+      "verifiedAt": "2026-12-11T21:03:43.063Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [],
+      "createdAt": "2026-12-11T21:03:43.063Z",
+      "subscription": {
+        "planId": "monthly-retainer",
+        "planName": "Lawyer for You â€” Monthly Retainer",
+        "billingCycle": "monthly",
+        "status": "active",
+        "assignedLawyerId": "adv-meera-iyer",
+        "assignedLawyerName": "Adv. Meera Krishnan Iyer",
+        "freeConsultationsRemaining": 1,
+        "startedAt": "2026-12-11T22:27:35.551Z",
+        "renewsAt": "2027-01-11T22:27:35.551Z",
+        "amountPaid": 999
+      }
+    },
+    {
+      "id": "user-05f33172",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.kumar.verma@citizen.nyayam.in",
+      "phone": "+91 98XXXXXX29",
+      "dob": "1989-03-14",
+      "aadhaarHash": "9e45b376cff93ba74beb36347eb4e2d3d682c2b78ce3c55b93189002507d5b1b",
+      "aadhaarLast4": "3564",
+      "verified": true,
+      "verifiedAt": "2026-12-12T06:53:57.187Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [],
+      "createdAt": "2026-12-12T06:53:57.187Z"
+    },
+    {
+      "id": "user-14515ae9",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.kumar.verma@citizen.nyayam.in",
+      "phone": "+91 98XXXXXX29",
+      "dob": "1989-03-14",
+      "aadhaarHash": "cc098cd68b7f73bffff7bb5a7e1bd2115405b27bf7900426d7af9655c23596f8",
+      "aadhaarLast4": "9865",
+      "verified": true,
+      "verifiedAt": "2026-12-12T07:10:38.711Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [],
+      "createdAt": "2026-12-12T07:10:38.711Z"
     }
   ],
   "lawyers": [
@@ -104,7 +164,7 @@
       "courtAffiliation": "Delhi High Court & Saket Family Court",
       "fixedFee": 599,
       "phone": "+91 98110 42190",
-      "email": "meera.iyer@nyaysakti.in",
+      "email": "meera.iyer@NYAYAM.in",
       "availability": "available",
       "bio": "Practicing family and matrimonial advocate with 13 years before Delhi Family Courts, specializing in mutual consent divorce, maintenance, and PWDVA protection orders.",
       "verified": true,
@@ -129,7 +189,7 @@
       "courtAffiliation": "Delhi High Court & Patiala House Courts",
       "fixedFee": 799,
       "phone": "+91 98104 77211",
-      "email": "vikram.singhania@nyaysakti.in",
+      "email": "vikram.singhania@NYAYAM.in",
       "availability": "available",
       "bio": "Criminal defense counsel handling anticipatory bail, regular bail, quashing under BNSS, and Section 138 Negotiable Instruments Act matters.",
       "verified": true,
@@ -155,7 +215,7 @@
       "courtAffiliation": "Bombay High Court & Pune District Court",
       "fixedFee": 699,
       "phone": "+91 98220 51908",
-      "email": "anjali.deshpande@nyaysakti.in",
+      "email": "anjali.deshpande@NYAYAM.in",
       "availability": "available",
       "bio": "Real estate, MahaRERA, ancestral property partition, and Model Tenancy Act specialist advising homebuyers, landlords, and tenants across Maharashtra.",
       "verified": true,
@@ -181,7 +241,7 @@
       "courtAffiliation": "Calcutta High Court",
       "fixedFee": 599,
       "phone": "+91 98301 66432",
-      "email": "rohan.chatterjee@nyaysakti.in",
+      "email": "rohan.chatterjee@NYAYAM.in",
       "availability": "available",
       "bio": "Technology and cyber law practitioner assisting victims of UPI fraud, frozen bank accounts, IT Act disputes, and early-stage startup contracts.",
       "verified": true,
@@ -207,7 +267,7 @@
       "courtAffiliation": "Allahabad High Court (Lucknow Bench)",
       "fixedFee": 499,
       "phone": "+91 94150 38912",
-      "email": "farida.ansari@nyaysakti.in",
+      "email": "farida.ansari@NYAYAM.in",
       "availability": "available",
       "bio": "Dedicated women's rights and domestic violence counsel with extensive experience in magistrate protection orders, Stridhan recovery, and maintenance.",
       "verified": true,
@@ -234,7 +294,7 @@
       "courtAffiliation": "High Court of Karnataka",
       "fixedFee": 999,
       "phone": "+91 98450 23187",
-      "email": "karthik.nair@nyaysakti.in",
+      "email": "karthik.nair@NYAYAM.in",
       "availability": "available",
       "bio": "Corporate, employment, and SaaS counsel advising founders and salaried professionals on ESOPs, wrongful termination, POSH, and MSME recovery.",
       "verified": true,
@@ -260,7 +320,7 @@
       "courtAffiliation": "Gujarat High Court",
       "fixedFee": 599,
       "phone": "+91 98250 91234",
-      "email": "sunita.patel@nyaysakti.in",
+      "email": "sunita.patel@NYAYAM.in",
       "availability": "available",
       "bio": "Commercial recovery, Section 138 NI Act cheque dishonour, and State Consumer Commission practitioner with 15 years at the Ahmedabad bar.",
       "verified": true,
@@ -286,7 +346,7 @@
       "courtAffiliation": "Telangana High Court & Nampally Courts",
       "fixedFee": 499,
       "phone": "+91 98490 77812",
-      "email": "arjun.reddy@nyaysakti.in",
+      "email": "arjun.reddy@NYAYAM.in",
       "availability": "available",
       "bio": "Consumer rights, insurance claim rejection, rental deposit disputes, and RTI appellate advocate serving citizens across Telangana and Andhra Pradesh.",
       "verified": true,
@@ -312,7 +372,7 @@
       "courtAffiliation": "Punjab & Haryana High Court",
       "fixedFee": 499,
       "phone": "+91 98140 55421",
-      "email": "harpreet.gill@nyaysakti.in",
+      "email": "harpreet.gill@NYAYAM.in",
       "availability": "available",
       "bio": "Labour Tribunal and High Court advocate handling unpaid wages, PF/gratuity claims, service matters, and workplace POSH inquiries.",
       "verified": true,
@@ -337,7 +397,7 @@
       "courtAffiliation": "Madhya Pradesh High Court (Jabalpur/Bhopal)",
       "fixedFee": 699,
       "phone": "+91 94250 11984",
-      "email": "manoj.tiwari@nyaysakti.in",
+      "email": "manoj.tiwari@NYAYAM.in",
       "availability": "in-call",
       "bio": "Senior trial advocate for criminal defence, revenue/land mutation appeals, and summary negotiable instrument suits.",
       "verified": true,
@@ -363,7 +423,7 @@
       "courtAffiliation": "Madras High Court",
       "fixedFee": 549,
       "phone": "+91 98401 33490",
-      "email": "kavita.menon@nyaysakti.in",
+      "email": "kavita.menon@NYAYAM.in",
       "availability": "available",
       "bio": "Family court mediator and Madras High Court counsel focusing on custody, alimony, tenancy, and consumer deficiency matters.",
       "verified": true,
@@ -388,7 +448,7 @@
       "courtAffiliation": "Rajasthan High Court (Jaipur Bench)",
       "fixedFee": 499,
       "phone": "+91 98290 64512",
-      "email": "siddharth.joshi@nyaysakti.in",
+      "email": "siddharth.joshi@NYAYAM.in",
       "availability": "available",
       "bio": "Cyber cell liaison, bank account unfreezing petitions under BNSS, FIR drafting, and Lok Adalat settlement specialist.",
       "verified": true,
@@ -414,7 +474,7 @@
       "courtAffiliation": "Bombay High Court & NCLT Mumbai",
       "fixedFee": 999,
       "phone": "+91 98201 88743",
-      "email": "neha.kapoor@nyaysakti.in",
+      "email": "neha.kapoor@NYAYAM.in",
       "availability": "available",
       "bio": "Commercial contracts, MSME Samadhaan recovery, employment exit negotiations, and corporate compliance counsel in Mumbai.",
       "verified": true,
@@ -491,6 +551,477 @@
       "status": "active",
       "createdAt": "2026-12-11T19:09:42.596Z",
       "updatedAt": "2026-12-11T19:09:42.637Z"
+    },
+    {
+      "id": "chat-34c077fd",
+      "userId": "user-74ff3444",
+      "title": "my boyfriend is blackmailing by using my nudes",
+      "detectedCategory": "others",
+      "messages": [
+        {
+          "id": "msg-03d9a836",
+          "sender": "user",
+          "content": "my boyfriend is blackmailing by using my nudes",
+          "timestamp": "2026-12-11T21:08:25.783Z"
+        },
+        {
+          "id": "msg-19df7f64",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **General Legal Consultation**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-11T21:08:25.783Z",
+          "clarifyingQuestions": [
+            "Could you share the city/state where this issue arose and approximate dates?",
+            "Have any written notices, agreements, or government applications already been filed?",
+            "What specific outcome are you hoping to achieve?"
+          ]
+        },
+        {
+          "id": "msg-eeecd9c7",
+          "sender": "user",
+          "content": "i want legal consequences",
+          "timestamp": "2026-12-11T21:45:44.899Z"
+        },
+        {
+          "id": "msg-e4b134d2",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **General Legal Consultation**, here is structured preliminary guidance under Indian law. Most civil and statutory claims in India have strict limitation periods; early legal review helps preserve your rights.",
+          "timestamp": "2026-12-11T21:45:44.900Z",
+          "guidance": {
+            "category": "others",
+            "categoryLabel": "General Legal Consultation",
+            "steps": [
+              "Document all facts chronologically with exact dates, names, and amounts.",
+              "Preserve all written communications (emails, SMS, WhatsApp, postal receipts) without altering them.",
+              "Send a formal written representation or Legal Notice before initiating court or tribunal proceedings.",
+              "Consult a Bar Councilâ€“verified advocate to review your documents and confirm limitation periods."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Indian Contract Act, 1872 / Specific Relief Act, 1963",
+                "description": "Governs civil agreements, breach of obligations, and injunctions."
+              },
+              {
+                "section": "Right to Information Act, 2005 (if public authority involved)",
+                "description": "Enables citizens to obtain official records and status from government departments within 30 days."
+              }
+            ],
+            "documentsNeeded": [
+              "Chronological summary of events",
+              "Copies of relevant agreements, receipts, or notices",
+              "Government ID proof (for affidavits/applications)"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-11T21:08:25.783Z",
+      "updatedAt": "2026-12-11T21:45:44.900Z"
+    },
+    {
+      "id": "chat-9e0f7cdd",
+      "userId": "user-74ff3444",
+      "title": "police is askinng me for money after they caught me being ...",
+      "detectedCategory": "tenant-landlord",
+      "messages": [
+        {
+          "id": "msg-b03c91ab",
+          "sender": "user",
+          "content": "police is askinng me for money after they caught me being out alone at night . they threaten to call my parents",
+          "timestamp": "2026-12-11T21:36:30.780Z"
+        },
+        {
+          "id": "msg-049862cb",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Tenant / Landlord & Deposit Disputes**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-11T21:36:30.780Z",
+          "clarifyingQuestions": [
+            "Do you have a registered or notarized written Rent Agreement, and what notice period does it specify?",
+            "Is the dispute about non-refund of security deposit, sudden eviction, or unpaid rent?",
+            "Have you sent a written notice via email/registered post demanding the deposit or possession?"
+          ],
+          "feedback": "not-satisfied"
+        }
+      ],
+      "status": "escalated",
+      "createdAt": "2026-12-11T21:36:30.780Z",
+      "updatedAt": "2026-12-11T21:36:30.780Z"
+    },
+    {
+      "id": "chat-53c5285f",
+      "userId": "user-74ff3444",
+      "title": "police planted drugs on me and are trying to come into my ...",
+      "detectedCategory": "criminal",
+      "messages": [
+        {
+          "id": "msg-a4e63705",
+          "sender": "user",
+          "content": "police planted drugs on me and are trying to come into my room without a warrent and arrest me",
+          "timestamp": "2026-12-11T21:49:10.849Z"
+        },
+        {
+          "id": "msg-2fe72556",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Criminal Law, FIR & Bail**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-11T21:49:10.850Z",
+          "clarifyingQuestions": [
+            "Has an FIR already been registered, or are you trying to get an FIR registered by the police?",
+            "Have you received a police notice (Section 35 BNSS / earlier 41A CrPC) or court summons?",
+            "Which sections are mentioned in the FIR or notice?"
+          ]
+        },
+        {
+          "id": "msg-d7a906be",
+          "sender": "user",
+          "content": "no fir no warrent",
+          "timestamp": "2026-12-11T21:49:33.624Z"
+        },
+        {
+          "id": "msg-2d94ba50",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Criminal Law, FIR & Bail**, here is structured preliminary guidance under Indian law. Zero FIR allows you to report a cognizable offence at any police station regardless of jurisdiction.",
+          "timestamp": "2026-12-11T21:49:33.624Z",
+          "guidance": {
+            "category": "criminal",
+            "categoryLabel": "Criminal Law, FIR & Bail",
+            "steps": [
+              "If police refuse to register an FIR for a cognizable offence, submit a written complaint to the Superintendent of Police (SP) and file an application under Section 175(3) BNSS before the Magistrate.",
+              "If an FIR is filed against you, obtain a copy of the FIR immediately and consult an advocate before giving any statement.",
+              "For offences carrying up to 7 years' punishment, cooperate with a Section 35 BNSS notice to avoid unnecessary arrest, or apply for Anticipatory Bail."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023",
+                "description": "Governs Zero FIR, e-FIR, arrest safeguards (Sec 35), and anticipatory/regular bail (replaces CrPC)."
+              },
+              {
+                "section": "Bharatiya Nyaya Sanhita (BNS), 2023",
+                "description": "Defines substantive criminal offences and punishments in India (replaces IPC)."
+              }
+            ],
+            "documentsNeeded": [
+              "Copy of FIR / NCR / Police Notice",
+              "Written complaint submitted to SHO / SP",
+              "Identity proof and surety documents (if bail is required)",
+              "Alibi, CCTV, or digital communication evidence"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-11T21:49:10.849Z",
+      "updatedAt": "2026-12-11T21:49:33.624Z"
+    },
+    {
+      "id": "chat-940d6c69",
+      "userId": "user-74ff3444",
+      "title": "whore is claiming that i have raped her",
+      "detectedCategory": "consumer",
+      "messages": [
+        {
+          "id": "msg-1ec9f7da",
+          "sender": "user",
+          "content": "whore is claiming that i have raped her",
+          "timestamp": "2026-12-11T22:28:12.060Z"
+        },
+        {
+          "id": "msg-f8e26019",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Consumer Rights & Refund Disputes**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-11T22:28:12.060Z",
+          "clarifyingQuestions": [
+            "What is the total value of the product/service and when did the deficiency or rejection happen?",
+            "Have you already raised a written grievance with the company's Grievance Officer or on the National Consumer Helpline (1915)?",
+            "Do you have the tax invoice, warranty card, or insurance rejection letter?"
+          ]
+        },
+        {
+          "id": "msg-9ba3697a",
+          "sender": "user",
+          "content": "she asked in a roadside that she will gonna do it for 300 ruppees and i aggreed without any bill and after the session she said that",
+          "timestamp": "2026-12-11T22:30:41.514Z"
+        },
+        {
+          "id": "msg-a2277b31",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Consumer Rights & Refund Disputes**, here is structured preliminary guidance under Indian law. You can file a consumer complaint in the district where you reside or work, without needing to travel to the company's headquarters.",
+          "timestamp": "2026-12-11T22:30:41.514Z",
+          "guidance": {
+            "category": "consumer",
+            "categoryLabel": "Consumer Rights & Refund Disputes",
+            "steps": [
+              "Raise a formal written complaint with the company's customer care / Grievance Officer and keep ticket numbers.",
+              "Register the grievance on consumerhelpline.gov.in (NCH 1915) as a pre-litigation record.",
+              "Send a 15-day Legal Notice demanding refund, replacement, or compensation for mental agony.",
+              "File a complaint online via e-Daakhil (edaakhil.nic.in) before the District Consumer Disputes Redressal Commission (claims up to â‚¹50 lakh)."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Consumer Protection Act, 2019 (Section 35)",
+                "description": "Allows consumers to file complaints for defective goods, deficiency in service, or unfair trade practices."
+              },
+              {
+                "section": "Consumer Protection (E-Commerce) Rules, 2020",
+                "description": "Mandates grievance redressal timelines and prohibits arbitrary cancellation/refund denial by marketplaces."
+              }
+            ],
+            "documentsNeeded": [
+              "Tax invoice / purchase receipt / policy document",
+              "Written complaint emails & company rejection/reply",
+              "Photos/videos of defect or service failure",
+              "Copy of Legal Notice (if sent)"
+            ]
+          }
+        },
+        {
+          "id": "msg-c17a0d5b",
+          "sender": "user",
+          "content": "what replacement my dihh got rotten after the session and infected with an std",
+          "timestamp": "2026-12-11T22:31:54.596Z"
+        },
+        {
+          "id": "msg-1a6497d0",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Consumer Rights & Refund Disputes**, here is structured preliminary guidance under Indian law. You can file a consumer complaint in the district where you reside or work, without needing to travel to the company's headquarters.",
+          "timestamp": "2026-12-11T22:31:54.596Z",
+          "guidance": {
+            "category": "consumer",
+            "categoryLabel": "Consumer Rights & Refund Disputes",
+            "steps": [
+              "Raise a formal written complaint with the company's customer care / Grievance Officer and keep ticket numbers.",
+              "Register the grievance on consumerhelpline.gov.in (NCH 1915) as a pre-litigation record.",
+              "Send a 15-day Legal Notice demanding refund, replacement, or compensation for mental agony.",
+              "File a complaint online via e-Daakhil (edaakhil.nic.in) before the District Consumer Disputes Redressal Commission (claims up to â‚¹50 lakh)."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Consumer Protection Act, 2019 (Section 35)",
+                "description": "Allows consumers to file complaints for defective goods, deficiency in service, or unfair trade practices."
+              },
+              {
+                "section": "Consumer Protection (E-Commerce) Rules, 2020",
+                "description": "Mandates grievance redressal timelines and prohibits arbitrary cancellation/refund denial by marketplaces."
+              }
+            ],
+            "documentsNeeded": [
+              "Tax invoice / purchase receipt / policy document",
+              "Written complaint emails & company rejection/reply",
+              "Photos/videos of defect or service failure",
+              "Copy of Legal Notice (if sent)"
+            ]
+          }
+        },
+        {
+          "id": "msg-c1b19b00",
+          "sender": "user",
+          "content": "im 17 year old and i got her pregnent",
+          "timestamp": "2026-12-11T22:32:17.319Z"
+        },
+        {
+          "id": "msg-ab9d314f",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Consumer Rights & Refund Disputes**, here is structured preliminary guidance under Indian law. You can file a consumer complaint in the district where you reside or work, without needing to travel to the company's headquarters.",
+          "timestamp": "2026-12-11T22:32:17.319Z",
+          "guidance": {
+            "category": "consumer",
+            "categoryLabel": "Consumer Rights & Refund Disputes",
+            "steps": [
+              "Raise a formal written complaint with the company's customer care / Grievance Officer and keep ticket numbers.",
+              "Register the grievance on consumerhelpline.gov.in (NCH 1915) as a pre-litigation record.",
+              "Send a 15-day Legal Notice demanding refund, replacement, or compensation for mental agony.",
+              "File a complaint online via e-Daakhil (edaakhil.nic.in) before the District Consumer Disputes Redressal Commission (claims up to â‚¹50 lakh)."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Consumer Protection Act, 2019 (Section 35)",
+                "description": "Allows consumers to file complaints for defective goods, deficiency in service, or unfair trade practices."
+              },
+              {
+                "section": "Consumer Protection (E-Commerce) Rules, 2020",
+                "description": "Mandates grievance redressal timelines and prohibits arbitrary cancellation/refund denial by marketplaces."
+              }
+            ],
+            "documentsNeeded": [
+              "Tax invoice / purchase receipt / policy document",
+              "Written complaint emails & company rejection/reply",
+              "Photos/videos of defect or service failure",
+              "Copy of Legal Notice (if sent)"
+            ]
+          }
+        },
+        {
+          "id": "msg-b80659b0",
+          "sender": "user",
+          "content": "she sent me a legal notice",
+          "timestamp": "2026-12-11T22:32:56.011Z"
+        },
+        {
+          "id": "msg-35f0f679",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Consumer Rights & Refund Disputes**, here is structured preliminary guidance under Indian law. You can file a consumer complaint in the district where you reside or work, without needing to travel to the company's headquarters.",
+          "timestamp": "2026-12-11T22:32:56.011Z",
+          "guidance": {
+            "category": "consumer",
+            "categoryLabel": "Consumer Rights & Refund Disputes",
+            "steps": [
+              "Raise a formal written complaint with the company's customer care / Grievance Officer and keep ticket numbers.",
+              "Register the grievance on consumerhelpline.gov.in (NCH 1915) as a pre-litigation record.",
+              "Send a 15-day Legal Notice demanding refund, replacement, or compensation for mental agony.",
+              "File a complaint online via e-Daakhil (edaakhil.nic.in) before the District Consumer Disputes Redressal Commission (claims up to â‚¹50 lakh)."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Consumer Protection Act, 2019 (Section 35)",
+                "description": "Allows consumers to file complaints for defective goods, deficiency in service, or unfair trade practices."
+              },
+              {
+                "section": "Consumer Protection (E-Commerce) Rules, 2020",
+                "description": "Mandates grievance redressal timelines and prohibits arbitrary cancellation/refund denial by marketplaces."
+              }
+            ],
+            "documentsNeeded": [
+              "Tax invoice / purchase receipt / policy document",
+              "Written complaint emails & company rejection/reply",
+              "Photos/videos of defect or service failure",
+              "Copy of Legal Notice (if sent)"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-11T22:28:12.060Z",
+      "updatedAt": "2026-12-11T22:32:56.011Z"
+    },
+    {
+      "id": "chat-d50c3140",
+      "userId": "user-74ff3444",
+      "title": "My landlord is refusing to return my â‚¹45,000 security depo...",
+      "detectedCategory": "tenant-landlord",
+      "messages": [
+        {
+          "id": "msg-f9b6aef8",
+          "sender": "user",
+          "content": "My landlord is refusing to return my â‚¹45,000 security deposit after I vacated.",
+          "timestamp": "2026-12-11T22:34:41.811Z"
+        },
+        {
+          "id": "msg-0425d474",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Tenant / Landlord & Deposit Disputes**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-11T22:34:41.811Z",
+          "clarifyingQuestions": [
+            "Do you have a registered or notarized written Rent Agreement, and what notice period does it specify?",
+            "Is the dispute about non-refund of security deposit, sudden eviction, or unpaid rent?",
+            "Have you sent a written notice via email/registered post demanding the deposit or possession?"
+          ]
+        },
+        {
+          "id": "msg-2787e830",
+          "sender": "user",
+          "content": "not  helping",
+          "timestamp": "2026-12-11T22:35:01.916Z"
+        },
+        {
+          "id": "msg-6eef3700",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Tenant / Landlord & Deposit Disputes**, here is structured preliminary guidance under Indian law. Landlords cannot forcibly evict or cut essential utilities without due legal process.",
+          "timestamp": "2026-12-11T22:35:01.917Z",
+          "guidance": {
+            "category": "tenant-landlord",
+            "categoryLabel": "Tenant / Landlord & Deposit Disputes",
+            "steps": [
+              "Review the lock-in period, notice period, and deduction clauses in your signed Rent Agreement.",
+              "Document the condition of the premises at handover with timestamped photos/videos and utility bill receipts.",
+              "Send a formal Legal Notice via Speed Post giving 15 days to refund the security deposit or vacate.",
+              "If unresolved, file a claim before the Rent Authority / Civil Court under applicable State Rent Control or Model Tenancy Act rules."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Model Tenancy Act, 2021 / State Rent Control Acts",
+                "description": "Regulates security deposit caps, written tenancy agreements, and lawful eviction procedures."
+              },
+              {
+                "section": "Section 106, Transfer of Property Act, 1882",
+                "description": "Prescribes notice requirements for termination of month-to-month leases."
+              }
+            ],
+            "documentsNeeded": [
+              "Signed Rent / Lease Agreement",
+              "Bank transfer / UPI receipts for security deposit and monthly rent",
+              "Handover photos, society NOC, and electricity/water final bills",
+              "Copy of written notice or WhatsApp/email communication"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-11T22:34:41.811Z",
+      "updatedAt": "2026-12-11T22:35:01.917Z"
+    },
+    {
+      "id": "chat-3e6a8793",
+      "userId": null,
+      "title": "A client's cheque for â‚¹1,20,000 bounced due to insufficien...",
+      "detectedCategory": "cheque-bounce",
+      "messages": [
+        {
+          "id": "msg-7082d272",
+          "sender": "user",
+          "content": "A client's cheque for â‚¹1,20,000 bounced due to insufficient funds.",
+          "timestamp": "2026-12-12T05:35:00.728Z"
+        },
+        {
+          "id": "msg-23784d1b",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Cheque Bounce (Section 138 NI Act)**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-12T05:35:00.728Z",
+          "clarifyingQuestions": [
+            "What is the exact date printed on the Bank Cheque Return Memo?",
+            "Was the cheque issued against a legally enforceable debt or loan (and do you have an invoice/agreement)?",
+            "Have you already sent a written demand notice within 30 days of receiving the return memo?"
+          ]
+        },
+        {
+          "id": "msg-3ad99c11",
+          "sender": "user",
+          "content": "Return memo was dated 5 days ago. Yes, we have a signed invoice for services. No written notice has been sent yet.",
+          "timestamp": "2026-12-12T05:35:08.544Z"
+        },
+        {
+          "id": "msg-7519c575",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **Cheque Bounce (Section 138 NI Act)**, here is structured preliminary guidance under Indian law. Strict statutory timelines (30 days for notice, 15 days wait, 30 days to file) apply under Section 138.",
+          "timestamp": "2026-12-12T05:35:08.544Z",
+          "guidance": {
+            "category": "cheque-bounce",
+            "categoryLabel": "Cheque Bounce (Section 138 NI Act)",
+            "steps": [
+              "Preserve the original dishonoured cheque and the signed Bank Return Memo immediately.",
+              "Send a formal statutory Demand Notice through an advocate within 30 days of receiving the return memo, giving the drawer 15 days to pay.",
+              "If payment is not received within 15 days of notice delivery, file a criminal complaint before the Judicial Magistrate First Class (JMFC) within the next 30 days.",
+              "You may also seek interim compensation of up to 20% of the cheque amount under Section 143A during pendency."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Section 138, Negotiable Instruments Act, 1881",
+                "description": "Makes dishonour of a cheque for insufficiency of funds a punishable offence (up to 2 years imprisonment or twice the cheque amount as fine)."
+              },
+              {
+                "section": "Section 143A, Negotiable Instruments Act, 1881",
+                "description": "Empowers the court to direct interim compensation up to 20% of the cheque amount to the complainant."
+              }
+            ],
+            "documentsNeeded": [
+              "Original dishonoured cheque",
+              "Original Bank Cheque Return Memo with stamp",
+              "Copy of legal demand notice & Speed Post receipt/tracking",
+              "Underlying loan agreement, invoice, or ledger proof"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-12T05:35:00.728Z",
+      "updatedAt": "2026-12-12T05:35:08.544Z"
     }
   ],
   "bookings": [
@@ -512,6 +1043,114 @@
       "userRecordingConsent": true,
       "lawyerRecordingConsent": true,
       "createdAt": "2026-12-11T19:09:43.435Z"
+    },
+    {
+      "id": "BKG-DA3459",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "test",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAY_AC6DC1CFBA09",
+      "paymentStatus": "paid",
+      "status": "scheduled",
+      "userRecordingConsent": false,
+      "lawyerRecordingConsent": false,
+      "createdAt": "2026-12-11T21:04:42.248Z"
+    },
+    {
+      "id": "BKG-076B88",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "test",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAY_4E601AEA0AA1",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-11T21:04:49.041Z"
+    },
+    {
+      "id": "BKG-F7FBD9",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "uyuyyuut",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAY_B4D8650D1EB8",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-11T21:43:23.841Z"
+    },
+    {
+      "id": "BKG-F4F449",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "i raped my wife",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAY_C9C483D9775E",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-11T22:36:32.921Z"
+    },
+    {
+      "id": "BKG-298249",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-rohan-chatterjee",
+      "lawyerName": "Adv. Rohan Chatterjee",
+      "category": "cyber-crime",
+      "problemSummary": "sjrgeguhfs",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAY_CD985692107D",
+      "paymentStatus": "paid",
+      "status": "in-call",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-11T22:38:52.797Z"
+    },
+    {
+      "id": "BKG-D14555",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "safsfsdf",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAYAM_AD5B16D5C466",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-12T07:10:51.856Z"
     }
   ],
   "payments": [
@@ -535,9 +1174,129 @@
       "method": "upi",
       "amount": 999,
       "purpose": "subscription",
-      "description": "Lawyer for You — Monthly Retainer",
+      "description": "Lawyer for You â€” Monthly Retainer",
       "status": "success",
       "createdAt": "2026-12-11T19:09:47.989Z"
+    },
+    {
+      "id": "pay_NYAY_AC6DC1CFBA09",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_96554F17A8",
+      "gatewayRef": "pay_NYAY_AC6DC1CFBA09",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-11T21:04:42.248Z"
+    },
+    {
+      "id": "pay_NYAY_4E601AEA0AA1",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_F86DB773C0",
+      "gatewayRef": "pay_NYAY_4E601AEA0AA1",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-11T21:04:49.041Z"
+    },
+    {
+      "id": "pay_NYAY_EDDE863F3F3F",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_FC6A9EE953",
+      "gatewayRef": "pay_NYAY_EDDE863F3F3F",
+      "method": "upi",
+      "amount": 999,
+      "purpose": "subscription",
+      "description": "Lawyer for You â€” Monthly Retainer",
+      "status": "success",
+      "createdAt": "2026-12-11T21:07:11.509Z"
+    },
+    {
+      "id": "pay_NYAY_89B48B41A5C5",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_92543F120D",
+      "gatewayRef": "pay_NYAY_89B48B41A5C5",
+      "method": "upi",
+      "amount": 999,
+      "purpose": "subscription",
+      "description": "Lawyer for You â€” Monthly Retainer",
+      "status": "success",
+      "createdAt": "2026-12-11T21:07:15.768Z"
+    },
+    {
+      "id": "pay_NYAY_E441292B02C9",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_0079DA3EFC",
+      "gatewayRef": "pay_NYAY_E441292B02C9",
+      "method": "upi",
+      "amount": 999,
+      "purpose": "subscription",
+      "description": "Lawyer for You â€” Monthly Retainer",
+      "status": "success",
+      "createdAt": "2026-12-11T21:07:24.678Z"
+    },
+    {
+      "id": "pay_NYAY_B4D8650D1EB8",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_7F2D155C8E",
+      "gatewayRef": "pay_NYAY_B4D8650D1EB8",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-11T21:43:23.841Z"
+    },
+    {
+      "id": "pay_NYAY_2BBE0DE050F8",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_23A0A41699",
+      "gatewayRef": "pay_NYAY_2BBE0DE050F8",
+      "method": "upi",
+      "amount": 999,
+      "purpose": "subscription",
+      "description": "Lawyer for You â€” Monthly Retainer",
+      "status": "success",
+      "createdAt": "2026-12-11T22:27:35.551Z"
+    },
+    {
+      "id": "pay_NYAY_C9C483D9775E",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_0ECA33F00F",
+      "gatewayRef": "pay_NYAY_C9C483D9775E",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-11T22:36:32.921Z"
+    },
+    {
+      "id": "pay_NYAY_CD985692107D",
+      "userId": "user-74ff3444",
+      "orderId": "order_NYAY_C0B6633B52",
+      "gatewayRef": "pay_NYAY_CD985692107D",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Rohan Chatterjee",
+      "status": "success",
+      "createdAt": "2026-12-11T22:38:52.797Z"
+    },
+    {
+      "id": "pay_NYAYAM_AD5B16D5C466",
+      "userId": "user-14515ae9",
+      "orderId": "order_NYAYAM_14573EBDE9",
+      "gatewayRef": "pay_NYAYAM_AD5B16D5C466",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-12T07:10:51.856Z"
     }
   ],
   "consultations": [
@@ -551,7 +1310,7 @@
       "lawyerName": "Adv. Rohan Chatterjee",
       "lawyerBarCouncilId": "WB/1294/2015",
       "lawyerPhone": "+91 98301 66432",
-      "lawyerEmail": "rohan.chatterjee@nyaysakti.in",
+      "lawyerEmail": "rohan.chatterjee@NYAYAM.in",
       "lawyerSignatureDataUrl": "",
       "category": "cyber-crime",
       "date": "2026-12-11",
@@ -563,6 +1322,98 @@
       "recordingUrl": "/recordings/REC-FFC6F10E.webm (Encrypted Evidence Vault)",
       "bothConsentedToRecording": true,
       "createdAt": "2026-12-11T19:09:44.940Z"
+    },
+    {
+      "id": "CONS-2EE080",
+      "bookingId": "BKG-076B88",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-11",
+      "time": "02:36 IST",
+      "durationMinutes": 2,
+      "problemSummary": "test",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-83C108C2",
+      "recordingUrl": "/recordings/REC-83C108C2.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-11T21:06:38.739Z"
+    },
+    {
+      "id": "CONS-43B7E5",
+      "bookingId": "BKG-F7FBD9",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-11",
+      "time": "03:14 IST",
+      "durationMinutes": 1,
+      "problemSummary": "uyuyyuut",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-BEE1F09D",
+      "recordingUrl": "/recordings/REC-BEE1F09D.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-11T21:44:52.795Z"
+    },
+    {
+      "id": "CONS-B286E7",
+      "bookingId": "BKG-F4F449",
+      "userId": "user-74ff3444",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "3776",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-11",
+      "time": "04:08 IST",
+      "durationMinutes": 2,
+      "problemSummary": "i raped my wife",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-3F67D2F2",
+      "recordingUrl": "/recordings/REC-3F67D2F2.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-11T22:38:14.454Z"
+    },
+    {
+      "id": "CONS-7ACD5D",
+      "bookingId": "BKG-D14555",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-12",
+      "time": "12:41 IST",
+      "durationMinutes": 1,
+      "problemSummary": "safsfsdf",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-F26C1B58",
+      "recordingUrl": "/recordings/REC-F26C1B58.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-12T07:11:11.942Z"
     }
   ]
 }

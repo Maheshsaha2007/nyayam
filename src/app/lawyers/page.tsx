@@ -28,14 +28,7 @@ function LawyersContent() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setCategory(initialCategory);
-  }, [initialCategory]);
-
-  useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError("");
-
     const params = new URLSearchParams();
     if (category) params.set("category", category);
     if (language) params.set("language", language);
@@ -45,6 +38,7 @@ function LawyersContent() {
       .then((res) => res.json())
       .then((data) => {
         setLawyers(data.lawyers || []);
+        setError("");
       })
       .catch((err) => {
         if (err.name !== "AbortError") {
@@ -78,11 +72,15 @@ function LawyersContent() {
       {/* Filters */}
       <div className="bg-parchment-50 border border-parchment-300 p-4 rounded-sm mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="relative">
+          <label htmlFor="lawyer-search" className="sr-only">
+            Search advocates
+          </label>
           <Search
             className="w-4 h-4 text-ink-400 absolute left-3 top-3"
             aria-hidden="true"
           />
           <input
+            id="lawyer-search"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -92,44 +90,56 @@ function LawyersContent() {
           />
         </div>
 
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          aria-label="Filter by practice area"
-          className="w-full px-3 py-2 bg-white border border-parchment-400 rounded-sm text-sm text-ink-900"
-        >
+        <div>
+          <label htmlFor="lawyer-category" className="sr-only">
+            Filter by practice area
+          </label>
+          <select
+            id="lawyer-category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Filter by practice area"
+            className="w-full px-3 py-2 bg-white border border-parchment-400 rounded-sm text-sm text-ink-900"
+          >
           <option value="">All Practice Areas</option>
           {PRACTICE_AREAS.map((p) => (
             <option key={p.slug} value={p.slug}>
               {p.titleEn}
             </option>
           ))}
-        </select>
+          </select>
+        </div>
 
-        <select
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-          aria-label="Filter by language"
-          className="w-full px-3 py-2 bg-white border border-parchment-400 rounded-sm text-sm text-ink-900"
-        >
-          <option value="">All Languages</option>
-          {[
-            "Hindi",
-            "English",
-            "Marathi",
-            "Tamil",
-            "Telugu",
-            "Bengali",
-            "Gujarati",
-            "Punjabi",
-            "Kannada",
-            "Malayalam",
-          ].map((lang) => (
-            <option key={lang} value={lang}>
-              {lang}
-            </option>
-          ))}
-        </select>
+        <div>
+          <label htmlFor="lawyer-language" className="sr-only">
+            Filter by language
+          </label>
+          <select
+            id="lawyer-language"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            aria-label="Filter by language"
+            className="w-full px-3 py-2 bg-white border border-parchment-400 rounded-sm text-sm text-ink-900"
+          >
+            <option value="">All Languages</option>
+            {[
+              "Hindi",
+              "English",
+              "Marathi",
+              "Tamil",
+              "Telugu",
+              "Bengali",
+              "Gujarati",
+              "Punjabi",
+              "Kannada",
+              "Malayalam",
+            ].map((lang) => (
+              <option key={lang} value={lang}>
+                {lang}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {error && (

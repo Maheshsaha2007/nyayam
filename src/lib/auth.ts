@@ -2,11 +2,11 @@ import crypto from "crypto";
 import { cookies } from "next/headers";
 import type { SessionPayload } from "./types";
 
-const SESSION_COOKIE_NAME = "nyaysakti_session";
-const SESSION_SECRET = process.env.SESSION_SECRET || "nyaysakti-dev-institutional-secret-key-2026";
+const SESSION_COOKIE_NAME = "nyayam_session";
+const SESSION_SECRET = process.env.SESSION_SECRET || "nyayam-dev-institutional-secret-key-2026";
 
 export function hashAadhaar(aadhaarNumber: string): string {
-  const salt = process.env.AADHAAR_HASH_SALT || "nyaysakti-aadhaar-salt-v1";
+  const salt = process.env.AADHAAR_HASH_SALT || "nyayam-aadhaar-salt-v1";
   return crypto
     .createHmac("sha256", salt)
     .update(aadhaarNumber.replace(/\s+/g, ""))

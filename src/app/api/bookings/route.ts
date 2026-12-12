@@ -67,6 +67,8 @@ export async function POST(req: Request) {
             orderId,
             method,
             upiId,
+            expectedAmountInInr: lawyer.fixedFee,
+            userId: user.id,
           });
           paymentRecord = {
             id: verified.paymentId,

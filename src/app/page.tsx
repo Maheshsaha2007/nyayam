@@ -42,7 +42,7 @@ export default function HomePage() {
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
-                href="/practice-areas"
+                href="/lawyers"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-navy-900 text-white font-semibold text-base rounded-sm hover:bg-navy-800 transition-colors border border-navy-950"
               >
                 <CalendarCheck className="w-5 h-5 text-saffron-500" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/lawyers"
+                href="/practice-areas"
                 className="inline-flex items-center gap-2 px-5 py-3.5 bg-white text-navy-900 font-semibold text-sm rounded-sm border border-parchment-400 hover:border-navy-700 transition-colors"
               >
                 {copy.hero.secondaryCta}
@@ -69,29 +69,29 @@ export default function HomePage() {
               <ScalesEmblem className="w-9 h-9 text-navy-900" />
               <div>
                 <h2 className="font-serif font-bold text-base text-navy-900">
-                  Citizen Legal Charter
+                  {copy.charter.title}
                 </h2>
                 <p className="text-xs text-ink-500">
-                  Transparent • Fixed Fee • Recorded
+                  {copy.charter.subtitle}
                 </p>
               </div>
             </div>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between py-1.5 border-b border-parchment-200">
-                <dt className="text-ink-500">Verification</dt>
-                <dd className="font-semibold text-navy-900">Aadhaar e-KYC (18+)</dd>
+                <dt className="text-ink-500">{copy.charter.verificationLabel}</dt>
+                <dd className="font-semibold text-navy-900">{copy.charter.verificationValue}</dd>
               </div>
               <div className="flex justify-between py-1.5 border-b border-parchment-200">
-                <dt className="text-ink-500">Advocate Credential</dt>
-                <dd className="font-semibold text-navy-900">State Bar Council ID</dd>
+                <dt className="text-ink-500">{copy.charter.credentialLabel}</dt>
+                <dd className="font-semibold text-navy-900">{copy.charter.credentialValue}</dd>
               </div>
               <div className="flex justify-between py-1.5 border-b border-parchment-200">
-                <dt className="text-ink-500">Session Policy</dt>
-                <dd className="font-semibold text-navy-900">1 Payment / Up to 60 min</dd>
+                <dt className="text-ink-500">{copy.charter.policyLabel}</dt>
+                <dd className="font-semibold text-navy-900">{copy.charter.policyValue}</dd>
               </div>
               <div className="flex justify-between py-1.5">
-                <dt className="text-ink-500">Post-Call Output</dt>
-                <dd className="font-semibold text-maroon-700">Signed PDF + Recording</dd>
+                <dt className="text-ink-500">{copy.charter.outputLabel}</dt>
+                <dd className="font-semibold text-maroon-700">{copy.charter.outputValue}</dd>
               </div>
             </dl>
           </div>

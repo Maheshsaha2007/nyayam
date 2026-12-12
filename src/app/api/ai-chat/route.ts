@@ -33,10 +33,14 @@ export async function POST(req: Request) {
       );
     }
 
-    const updatedChat = await updateDb<ChatSession>((db) => {
+    const result = await updateDb<{ chat?: ChatSession; error?: string; statusCode?: number }>((db) => {
       let chat = sessionId
         ? db.chats.find((c) => c.id === sessionId)
         : undefined;
+
+      if (chat && chat.userId && chat.userId !== auth?.userId) {
+        return { error: "Access denied to this chat session.", statusCode: 403 };
+      }
 
       const userMsg: ChatMessage = {
         id: `msg-${crypto.randomUUID().slice(0, 8)}`,
@@ -83,10 +87,17 @@ export async function POST(req: Request) {
       };
 
       chat.messages.push(assistantMsg);
-      return chat;
+      return { chat };
     });
 
-    return NextResponse.json({ chat: updatedChat });
+    if (result.error) {
+      return NextResponse.json(
+        { error: result.error },
+        { status: result.statusCode || 403 }
+      );
+    }
+
+    return NextResponse.json({ chat: result.chat });
   } catch {
     return NextResponse.json(
       { error: "Unable to process AI legal query right now." },

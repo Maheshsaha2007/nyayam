@@ -10,10 +10,10 @@ export default function AboutPage() {
           Institutional Mission
         </p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
-          About NYAYSAKTI
+          About NYAYAM
         </h1>
         <p className="text-base text-ink-700 mt-3 leading-relaxed">
-          NYAYSAKTI is a citizen-first legal access platform built to bridge the
+          NYAYAM is a citizen-first legal access platform built to bridge the
           gap between ordinary Indians and Bar Council–enrolled advocates through
           transparent fixed-fee consultations, verified identity, and documented
           legal records.

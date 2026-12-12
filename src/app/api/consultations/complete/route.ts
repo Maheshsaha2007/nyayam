@@ -23,17 +23,31 @@ export async function POST(req: Request) {
     }
 
     const record = await updateDb<ConsultationRecord>((db) => {
-      const existing = db.consultations.find((c) => c.bookingId === bookingId);
-      if (existing) {
-        if (adviceGiven?.trim()) {
-          existing.adviceGiven = adviceGiven.trim();
-        }
-        return existing;
-      }
-
       const booking = db.bookings.find((b) => b.id === bookingId);
       if (!booking) {
         throw new Error("Booking not found.");
+      }
+
+      const isParticipant =
+        booking.userId === session.userId ||
+        (session.role === "lawyer" && booking.lawyerId === session.lawyerId);
+
+      if (!isParticipant) {
+        const err = new Error("Access denied.") as Error & { statusCode?: number };
+        err.statusCode = 403;
+        throw err;
+      }
+
+      const existing = db.consultations.find((c) => c.bookingId === bookingId);
+      if (existing) {
+        if (
+          adviceGiven?.trim() &&
+          session.role === "lawyer" &&
+          session.lawyerId === booking.lawyerId
+        ) {
+          existing.adviceGiven = adviceGiven.trim();
+        }
+        return existing;
       }
 
       const lawyer = db.lawyers.find((l) => l.id === booking.lawyerId);
@@ -82,8 +96,12 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ consultation: record });
   } catch (err) {
+    const statusCode =
+      err && typeof err === "object" && "statusCode" in err
+        ? Number((err as { statusCode?: number }).statusCode) || 400
+        : 400;
     const message =
       err instanceof Error ? err.message : "Failed to complete consultation.";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return NextResponse.json({ error: message }, { status: statusCode });
   }
 }

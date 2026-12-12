@@ -19,6 +19,7 @@ export default function LawyerDashboardPage() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef(false);
+  const hasDrawnRef = useRef(false);
 
   async function loadDashboard() {
     try {
@@ -43,7 +44,9 @@ export default function LawyerDashboardPage() {
   }
 
   useEffect(() => {
-    loadDashboard();
+    queueMicrotask(() => {
+      void loadDashboard();
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -59,28 +62,34 @@ export default function LawyerDashboardPage() {
     }
   }
 
-  function startDraw(e: React.MouseEvent<HTMLCanvasElement>) {
+  function startDraw(e: React.PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    canvas.setPointerCapture(e.pointerId);
     const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
     ctx.strokeStyle = "#14243E";
     ctx.lineWidth = 2;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctx.moveTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
     drawingRef.current = true;
+    hasDrawnRef.current = true;
   }
 
-  function draw(e: React.MouseEvent<HTMLCanvasElement>) {
+  function draw(e: React.PointerEvent<HTMLCanvasElement>) {
     if (!drawingRef.current) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const rect = canvas.getBoundingClientRect();
-    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    ctx.lineTo((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
     ctx.stroke();
   }
 
@@ -93,6 +102,7 @@ export default function LawyerDashboardPage() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     ctx?.clearRect(0, 0, canvas.width, canvas.height);
+    hasDrawnRef.current = false;
   }
 
   async function handleSaveNotesAndSignature(e: React.FormEvent) {
@@ -100,7 +110,9 @@ export default function LawyerDashboardPage() {
     setSavingNotes(true);
     setSaveMessage("");
     try {
-      const signatureDataUrl = canvasRef.current?.toDataURL("image/png");
+      const signatureDataUrl = hasDrawnRef.current
+        ? canvasRef.current?.toDataURL("image/png")
+        : undefined;
       const res = await fetch("/api/lawyer-dashboard/notes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -286,11 +298,11 @@ export default function LawyerDashboardPage() {
                 ref={canvasRef}
                 width={420}
                 height={110}
-                onMouseDown={startDraw}
-                onMouseMove={draw}
-                onMouseUp={stopDraw}
-                onMouseLeave={stopDraw}
-                className="w-full bg-white border border-parchment-400 rounded-sm cursor-crosshair"
+                onPointerDown={startDraw}
+                onPointerMove={draw}
+                onPointerUp={stopDraw}
+                onPointerLeave={stopDraw}
+                className="w-full bg-white border border-parchment-400 rounded-sm cursor-crosshair touch-none"
               />
             </div>
 

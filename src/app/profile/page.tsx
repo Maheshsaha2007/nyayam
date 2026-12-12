@@ -56,7 +56,9 @@ export default function ProfilePage() {
   }
 
   useEffect(() => {
-    loadProfile();
+    queueMicrotask(() => {
+      void loadProfile();
+    });
   }, []);
 
   async function handleAddDocument(e: React.FormEvent) {
@@ -290,11 +292,16 @@ export default function ProfilePage() {
             My Legal Documents
           </h2>
           <form onSubmit={handleAddDocument} className="flex gap-2">
+            <label htmlFor="doc-title" className="sr-only">
+              Document title
+            </label>
             <input
+              id="doc-title"
               type="text"
               value={docTitle}
               onChange={(e) => setDocTitle(e.target.value)}
               placeholder="Document title (e.g. Bank Return Memo)..."
+              aria-label="Document title"
               className="flex-1 px-3 py-2 bg-white border border-parchment-400 rounded-sm text-xs"
             />
             <button

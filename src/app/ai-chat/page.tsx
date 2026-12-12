@@ -22,6 +22,20 @@ const STARTER_PROMPTS = [
   "My former employer has withheld my last 2 months' salary and relieving letter.",
 ];
 
+function renderFormattedContent(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
+
 export default function AiChatPage() {
   const { user } = useApp();
   const [history, setHistory] = useState<ChatSession[]>([]);
@@ -242,7 +256,7 @@ export default function AiChatPage() {
                         : "bg-white border border-parchment-300 text-ink-900"
                     }`}
                   >
-                    <p className="whitespace-pre-line">{msg.content}</p>
+                    <p className="whitespace-pre-line">{renderFormattedContent(msg.content)}</p>
 
                     {/* Clarifying Questions */}
                     {msg.clarifyingQuestions && msg.clarifyingQuestions.length > 0 && (
@@ -356,7 +370,11 @@ export default function AiChatPage() {
             }}
             className="p-4 bg-white border-t border-parchment-300 flex gap-3"
           >
+            <label htmlFor="ai-chat-input" className="sr-only">
+              Legal query message
+            </label>
             <input
+              id="ai-chat-input"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}

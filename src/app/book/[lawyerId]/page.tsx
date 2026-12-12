@@ -182,7 +182,7 @@ function BookLawyerContent() {
           <div className="bg-white border border-parchment-400 rounded-sm institutional-rule overflow-hidden">
             <div className="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
               <div>
-                <div className="text-xs text-parchment-300">NYAYSAKTI Pay (Mock Razorpay)</div>
+                <div className="text-xs text-parchment-300">NYAYAM Pay (Mock Razorpay)</div>
                 <div className="text-xl font-bold mt-0.5">
                   {useRetainerBenefit ? "₹0 (Retainer)" : `₹${lawyer.fixedFee}`}
                 </div>

@@ -14,7 +14,11 @@ export async function POST(req: Request) {
     if (!amount || amount <= 0) {
       return NextResponse.json({ error: "Invalid payment amount." }, { status: 400 });
     }
-    const order = await paymentAdapter.createOrder(amount, `rcpt-${Date.now()}`);
+    const order = await paymentAdapter.createOrder(
+      amount,
+      `rcpt-${Date.now()}`,
+      session.userId
+    );
     return NextResponse.json({ order });
   } catch {
     return NextResponse.json({ error: "Could not initialize payment order." }, { status: 500 });

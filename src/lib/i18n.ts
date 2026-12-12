@@ -3,7 +3,7 @@ import type { Language } from "./types";
 export const TRANSLATIONS = {
   en: {
     topNotice: "Citizen Legal Access Portal — Bar Council Verified Advocates • Aadhaar e-KYC Protected",
-    brandName: "NYAYSAKTI",
+    brandName: "NYAYAM",
     brandTagline: "Justice Within Reach",
     nav: {
       home: "Home",
@@ -33,7 +33,7 @@ export const TRANSLATIONS = {
       cta: "Talk to NYAY AI Now",
     },
     howItWorks: {
-      title: "How NYAYSAKTI Works",
+      title: "How NYAYAM Works",
       subtitle: "A transparent, four-stage process built around citizen clarity and legal accountability.",
       steps: [
         {
@@ -85,7 +85,7 @@ export const TRANSLATIONS = {
       title: "Frequently Asked Questions",
       items: [
         {
-          q: "Is my 12-digit Aadhaar number stored on NYAYSAKTI?",
+          q: "Is my 12-digit Aadhaar number stored on NYAYAM?",
           a: "No. Your full 12-digit Aadhaar number is never stored in our database. After OTP verification, we retain only an irreversible cryptographic hash and the last 4 digits for verification display.",
         },
         {
@@ -102,19 +102,42 @@ export const TRANSLATIONS = {
         },
       ],
     },
+    charter: {
+      title: "Citizen Legal Charter",
+      subtitle: "Transparent • Fixed Fee • Recorded",
+      verificationLabel: "Verification",
+      verificationValue: "Aadhaar e-KYC (18+)",
+      credentialLabel: "Advocate Credential",
+      credentialValue: "State Bar Council ID",
+      policyLabel: "Session Policy",
+      policyValue: "1 Payment / Up to 60 min",
+      outputLabel: "Post-Call Output",
+      outputValue: "Signed PDF + Recording",
+    },
     footer: {
       helplinesTitle: "National Emergency & Legal Helplines",
       nalsa: "NALSA Legal Aid",
       women: "Women Helpline",
       police: "Emergency Police",
       cyber: "Cyber Crime",
+      platformTitle: "Platform",
+      institutionalTitle: "Institutional",
+      practiceAreas: "Practice Areas",
+      verifiedAdvocates: "Verified Advocates",
+      nyayAi: "NYAY AI Assistant",
+      lawyerForYou: "Lawyer for You",
+      about: "About NYAYAM",
+      help: "Citizen Help & FAQs",
+      aadhaarLogin: "Aadhaar e-KYC Login",
+      advocatePortal: "Advocate Portal",
+      copyright: "NYAYAM Citizen Legal Access Initiative. For informational & advocate consultation purposes.",
       disclaimer:
-        "NYAYSAKTI facilitates access to independent Bar Council-enrolled advocates and informational AI guidance. Nothing on this portal constitutes solicitation or advertisement under Bar Council of India rules.",
+        "NYAYAM facilitates access to independent Bar Council-enrolled advocates and informational AI guidance. Nothing on this portal constitutes solicitation or advertisement under Bar Council of India rules.",
     },
   },
   hi: {
     topNotice: "नागरिक कानूनी सहायता पोर्टल — बार काउंसिल सत्यापित अधिवक्ता • आधार ई-केवाईसी सुरक्षित",
-    brandName: "न्यायशक्ति",
+    brandName: "न्यायम्",
     brandTagline: "न्याय सबकी पहुँच में",
     nav: {
       home: "मुख्य पृष्ठ",
@@ -144,7 +167,7 @@ export const TRANSLATIONS = {
       cta: "अभी NYAY AI से बात करें",
     },
     howItWorks: {
-      title: "न्यायशक्ति कैसे काम करता है",
+      title: "न्यायम् कैसे काम करता है",
       subtitle: "नागरिक स्पष्टता और कानूनी जवाबदेही पर आधारित चार चरणों की पारदर्शी प्रक्रिया।",
       steps: [
         {
@@ -196,7 +219,7 @@ export const TRANSLATIONS = {
       title: "अक्सर पूछे जाने वाले प्रश्न",
       items: [
         {
-          q: "क्या मेरा 12 अंकों का आधार नंबर न्यायशक्ति पर सहेजा जाता है?",
+          q: "क्या मेरा 12 अंकों का आधार नंबर न्यायम् पर सहेजा जाता है?",
           a: "नहीं। आपका पूरा 12 अंकों का आधार नंबर कभी संग्रहीत नहीं किया जाता। ओटीपी सत्यापन के बाद केवल एक हैश संदर्भ और अंतिम 4 अंक सहेजे जाते हैं।",
         },
         {
@@ -213,14 +236,37 @@ export const TRANSLATIONS = {
         },
       ],
     },
+    charter: {
+      title: "नागरिक कानूनी चार्टर",
+      subtitle: "पारदर्शी • निश्चित शुल्क • रिकॉर्डेड",
+      verificationLabel: "सत्यापन",
+      verificationValue: "आधार ई-केवाईसी (18+)",
+      credentialLabel: "अधिवक्ता प्रमाण",
+      credentialValue: "राज्य बार काउंसिल आईडी",
+      policyLabel: "सत्र नीति",
+      policyValue: "1 भुगतान / 60 मिनट तक",
+      outputLabel: "कॉल के बाद",
+      outputValue: "हस्ताक्षरित PDF + रिकॉर्डिंग",
+    },
     footer: {
       helplinesTitle: "राष्ट्रीय आपातकालीन और कानूनी हेल्पलाइन",
       nalsa: "नालसा कानूनी सहायता",
       women: "महिला हेल्पलाइन",
       police: "आपातकालीन पुलिस",
       cyber: "साइबर अपराध",
+      platformTitle: "मंच",
+      institutionalTitle: "संस्थागत",
+      practiceAreas: "कानूनी क्षेत्र",
+      verifiedAdvocates: "सत्यापित अधिवक्ता",
+      nyayAi: "NYAY AI सहायक",
+      lawyerForYou: "आपके लिए वकील",
+      about: "न्यायम् के बारे में",
+      help: "नागरिक सहायता और प्रश्न",
+      aadhaarLogin: "आधार ई-केवाईसी लॉगिन",
+      advocatePortal: "अधिवक्ता पोर्टल",
+      copyright: "न्यायम् नागरिक कानूनी सहायता पहल। सूचनात्मक और अधिवक्ता परामर्श उद्देश्यों के लिए।",
       disclaimer:
-        "न्यायशक्ति स्वतंत्र बार काउंसिल-नामांकित अधिवक्ताओं और सूचनात्मक एआई मार्गदर्शन तक पहुँच सुगम बनाता है।",
+        "न्यायम् स्वतंत्र बार काउंसिल-नामांकित अधिवक्ताओं और सूचनात्मक एआई मार्गदर्शन तक पहुँच सुगम बनाता है।",
     },
   },
 } as const;

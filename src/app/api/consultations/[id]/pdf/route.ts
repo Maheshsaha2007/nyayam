@@ -37,7 +37,7 @@ export async function GET(
     status: 200,
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="NYAYSAKTI-Record-${record.id}.pdf"`,
+      "Content-Disposition": `attachment; filename="NYAYAM-Record-${record.id}.pdf"`,
       "Cache-Control": "no-store",
     },
   });

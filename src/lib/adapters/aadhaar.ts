@@ -40,11 +40,11 @@ interface PendingOtpTxn {
 
 // Global-persisted store for mock OTP transactions across Next.js route bundles
 const globalForOtp = globalThis as unknown as {
-  __nyaysaktiPendingTxns?: Map<string, PendingOtpTxn>;
+  __nyayamPendingTxns?: Map<string, PendingOtpTxn>;
 };
 const pendingTxns =
-  globalForOtp.__nyaysaktiPendingTxns ??
-  (globalForOtp.__nyaysaktiPendingTxns = new Map<string, PendingOtpTxn>());
+  globalForOtp.__nyayamPendingTxns ??
+  (globalForOtp.__nyayamPendingTxns = new Map<string, PendingOtpTxn>());
 
 export class MockAadhaarAdapter implements AadhaarAdapter {
   async initiateOtp(aadhaarNumber: string): Promise<AadhaarOtpInitResult> {

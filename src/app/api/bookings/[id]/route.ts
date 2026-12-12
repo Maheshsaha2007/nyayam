@@ -50,25 +50,42 @@ export async function PATCH(
     status?: "scheduled" | "in-call" | "completed";
   };
 
-  const updated = await updateDb((db) => {
-    const booking = db.bookings.find((b) => b.id === id);
-    if (!booking) return null;
-
-    if (typeof userRecordingConsent === "boolean") {
-      booking.userRecordingConsent = userRecordingConsent;
-    }
-    if (typeof lawyerRecordingConsent === "boolean") {
-      booking.lawyerRecordingConsent = lawyerRecordingConsent;
-    }
-    if (status) {
-      booking.status = status;
-    }
-    return booking;
-  });
-
-  if (!updated) {
-    return NextResponse.json({ error: "Booking not found." }, { status: 404 });
+  if (status && !["scheduled", "in-call", "completed"].includes(status)) {
+    return NextResponse.json({ error: "Invalid booking status." }, { status: 400 });
   }
 
-  return NextResponse.json({ booking: updated });
+  const outcome = await updateDb<{ error?: string; statusCode?: number; booking?: unknown }>(
+    (db) => {
+      const booking = db.bookings.find((b) => b.id === id);
+      if (!booking) return { error: "Booking not found.", statusCode: 404 };
+
+      const isParticipant =
+        booking.userId === session.userId ||
+        (session.role === "lawyer" && booking.lawyerId === session.lawyerId);
+
+      if (!isParticipant) {
+        return { error: "Access denied.", statusCode: 403 };
+      }
+
+      if (typeof userRecordingConsent === "boolean") {
+        booking.userRecordingConsent = userRecordingConsent;
+      }
+      if (typeof lawyerRecordingConsent === "boolean") {
+        booking.lawyerRecordingConsent = lawyerRecordingConsent;
+      }
+      if (status) {
+        booking.status = status;
+      }
+      return { booking };
+    }
+  );
+
+  if (outcome.error) {
+    return NextResponse.json(
+      { error: outcome.error },
+      { status: outcome.statusCode || 400 }
+    );
+  }
+
+  return NextResponse.json({ booking: outcome.booking });
 }

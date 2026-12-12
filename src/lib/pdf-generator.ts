@@ -44,7 +44,7 @@ export async function generateConsultationPdf(
   page.drawRectangle({ x: 0, y: height - 88, width, height: 88, color: navy });
   page.drawRectangle({ x: 0, y: height - 92, width, height: 4, color: saffron });
 
-  page.drawText("NYAYSAKTI", {
+  page.drawText("NYAYAM", {
     x: 44,
     y: height - 42,
     size: 22,
@@ -302,7 +302,7 @@ export async function generateConsultationPdf(
     });
   }
 
-  page.drawText("Signed & Verified via NYAYSAKTI", {
+  page.drawText("Signed & Verified via NYAYAM", {
     x: 44,
     y: y - 74,
     size: 8.5,
@@ -318,7 +318,7 @@ export async function generateConsultationPdf(
     color: border,
   });
   page.drawText(
-    "NYAYSAKTI Citizen Legal Portal • Helplines: NALSA 15100 | Women Helpline 181 | Police 112",
+    "NYAYAM Citizen Legal Portal • Helplines: NALSA 15100 | Women Helpline 181 | Police 112",
     { x: 44, y: 36, size: 8.5, font: fontRegular, color: muted }
   );
 

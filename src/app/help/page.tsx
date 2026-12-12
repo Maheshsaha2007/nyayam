@@ -74,7 +74,7 @@ export default function HelpPage() {
         <p className="text-sm text-maroon-900">
           <strong>Grievance Redressal:</strong> For billing discrepancies or advocate
           conduct complaints, email{" "}
-          <span className="underline">grievance@nyaysakti.in</span> with your
+          <span className="underline">grievance@nyayam.in</span> with your
           Consultation Record ID.
         </p>
       </div>

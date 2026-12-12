@@ -8,7 +8,9 @@ import { useApp } from "@/components/AppProvider";
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = searchParams.get("next") || "/profile";
+  const rawNext = searchParams.get("next") || "/profile";
+  const nextPath =
+    rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/profile";
   const { refreshUser } = useApp();
 
   const [mode, setMode] = useState<"citizen" | "lawyer">("citizen");
@@ -236,7 +238,7 @@ function LoginContent() {
                         <strong>e-KYC Consent:</strong> I voluntarily consent to
                         verify my identity and date of birth via Aadhaar-based
                         OTP authentication in accordance with the Aadhaar Act,
-                        2016. I understand NYAYSAKTI stores only a salted SHA-256
+                        2016. I understand NYAYAM stores only a salted SHA-256
                         reference and the last 4 digits.
                       </span>
                     </label>

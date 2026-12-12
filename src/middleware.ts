@@ -18,9 +18,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const token = request.cookies.get("nyaysakti_session")?.value;
+  const token = request.cookies.get("nyayam_session")?.value;
   if (!token) {
-    const loginUrl = new URL("/login", request.url);
+    const host = request.headers.get("host") || request.nextUrl.host;
+    const proto = request.nextUrl.protocol || "http:";
+    const loginUrl = new URL("/login", `${proto}//${host}`);
     loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }

@@ -16,6 +16,18 @@ export async function POST(req: Request) {
       signatureDataUrl?: string;
     };
 
+    if (signatureDataUrl) {
+      if (
+        !signatureDataUrl.startsWith("data:image/png;base64,") ||
+        signatureDataUrl.length > 500_000
+      ) {
+        return NextResponse.json(
+          { error: "Invalid digital signature format or size." },
+          { status: 400 }
+        );
+      }
+    }
+
     const result = await updateDb((db) => {
       const lawyer = db.lawyers.find((l) => l.id === session.lawyerId);
       if (lawyer && signatureDataUrl) {

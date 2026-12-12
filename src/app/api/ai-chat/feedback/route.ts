@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { getServerSession } from "@/lib/auth";
 import { updateDb } from "@/lib/db";
 
 export async function POST(req: Request) {
   try {
+    const auth = await getServerSession();
     const body = await req.json();
     const { chatId, messageId, feedback } = body as {
       chatId?: string;
@@ -14,9 +16,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing feedback fields." }, { status: 400 });
     }
 
-    const updated = await updateDb((db) => {
+    const outcome = await updateDb((db) => {
       const chat = db.chats.find((c) => c.id === chatId);
-      if (!chat) return null;
+      if (!chat) return { error: "Chat session not found.", statusCode: 404 };
+
+      if (chat.userId && chat.userId !== auth?.userId) {
+        return {
+          error: auth ? "Access denied." : "Unauthorized",
+          statusCode: auth ? 403 : 401,
+        };
+      }
+
       const msg = chat.messages.find((m) => m.id === messageId);
       if (msg) {
         msg.feedback = feedback;
@@ -24,14 +34,17 @@ export async function POST(req: Request) {
       if (feedback === "not-satisfied") {
         chat.status = "escalated";
       }
-      return chat;
+      return { chat };
     });
 
-    if (!updated) {
-      return NextResponse.json({ error: "Chat session not found." }, { status: 404 });
+    if ("error" in outcome) {
+      return NextResponse.json(
+        { error: outcome.error },
+        { status: outcome.statusCode }
+      );
     }
 
-    return NextResponse.json({ chat: updated });
+    return NextResponse.json({ chat: outcome.chat });
   } catch {
     return NextResponse.json({ error: "Failed to record feedback." }, { status: 500 });
   }

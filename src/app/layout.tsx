@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "NYAYSAKTI — Verified Legal Help & Citizen Consultation Portal",
+  title: "NYAYAM — Verified Legal Help & Citizen Consultation Portal",
   description:
     "Connect with Bar Council-verified Indian advocates at fixed session fees, or get structured preliminary legal guidance from NYAY AI.",
 };

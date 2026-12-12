@@ -31,7 +31,7 @@ export async function POST(req: Request) {
           ageBlocked: true,
           age,
           error:
-            "Thank you for verifying your details. Under Indian law and NYAYSAKTI's terms, independent consultation accounts require the citizen to be 18 years or older. No account has been created. If you are a minor seeking urgent help, please call Childline 1098 or NALSA 15100 with a parent or guardian.",
+            "Thank you for verifying your details. Under Indian law and NYAYAM's terms, independent consultation accounts require the citizen to be 18 years or older. No account has been created. If you are a minor seeking urgent help, please call Childline 1098 or NALSA 15100 with a parent or guardian.",
         },
         { status: 403 }
       );
@@ -47,7 +47,7 @@ export async function POST(req: Request) {
           id: `user-${crypto.randomUUID().slice(0, 8)}`,
           role: "citizen",
           name: identity.name,
-          email: `${identity.name.toLowerCase().replace(/\s+/g, ".")}@citizen.nyaysakti.in`,
+          email: `${identity.name.toLowerCase().replace(/\s+/g, ".")}@citizen.nyayam.in`,
           phone: "+91 98XXXXXX29",
           dob: identity.dob,
           aadhaarHash: identity.aadhaarHash,

@@ -1,6 +1,6 @@
-# NYAYSAKTI — Citizen Legal Aid & Advocate Consultation Platform
+# NYAYAM â€” Citizen Legal Aid & Advocate Consultation Platform
 
-NYAYSAKTI is a full-stack Next.js (App Router) + Tailwind CSS platform connecting citizens across India to Bar Council–verified advocates at transparent fixed session fees, alongside preliminary AI legal orientation (**NYAY AI**), Aadhaar-based 18+ identity verification, mutual-consent recorded video consultations, and auto-generated signed PDF consultation records.
+NYAYAM is a full-stack Next.js (App Router) + Tailwind CSS platform connecting citizens across India to Bar Councilâ€“verified advocates at transparent fixed session fees, alongside preliminary AI legal orientation (**NYAY AI**), Aadhaar-based 18+ identity verification, mutual-consent recorded video consultations, and auto-generated signed PDF consultation records.
 
 ---
 
@@ -20,7 +20,7 @@ npm run build
 npm start
 ```
 
-Data is persisted automatically in `data/db.json` (auto-seeded with 13 Bar Council–verified advocates across 12 practice areas on first run).
+Data is persisted automatically in `data/db.json` (auto-seeded with 13 Bar Councilâ€“verified advocates across 12 practice areas on first run).
 
 ---
 
@@ -29,10 +29,10 @@ Data is persisted automatically in `data/db.json` (auto-seeded with 13 Bar Counc
 ### 1. Citizen Login (Aadhaar e-KYC + 18+ Age Gate)
 - **18+ Adult Flow:** Enter any 12-digit Aadhaar (e.g. `9876 5432 7890`), check the consent box, and enter OTP **`123456`**.
 - **Under-18 Age Gate Test:** Enter any 12-digit Aadhaar ending in **`0000`** (e.g. `1111 2222 0000`) and OTP **`123456`**. Access is politely blocked and no account is created.
-- **Privacy Guarantee:** Full 12-digit Aadhaar numbers are never stored—only an HMAC-SHA256 hash and the last 4 digits (`XXXX-XXXX-7890`) are persisted.
+- **Privacy Guarantee:** Full 12-digit Aadhaar numbers are never storedâ€”only an HMAC-SHA256 hash and the last 4 digits (`XXXX-XXXX-7890`) are persisted.
 
 ### 2. Advocate Portal Login
-- Go to **Login → Advocate Login**
+- Go to **Login â†’ Advocate Login**
 - **Bar Council ID:** `D/1842/2013` (or `D/3109/2010`, `MAH/4418/2014`)
 - **Passcode:** `123456`
 

@@ -69,9 +69,9 @@ export function Footer() {
         <div className="md:col-span-2 space-y-3">
           <div className="flex items-center gap-2.5 text-white">
             <ScalesEmblem className="w-7 h-7 text-saffron-500" />
-            <span className="font-serif text-lg font-bold tracking-tight">
-              NYAYSAKTI
-            </span>
+              <span className="font-serif text-lg font-bold tracking-tight">
+                {copy.brandName}
+              </span>
           </div>
           <p className="text-sm text-parchment-300 leading-relaxed max-w-md">
             {copy.footer.disclaimer}
@@ -80,31 +80,31 @@ export function Footer() {
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-widest text-parchment-300 mb-3">
-            Platform
+            {copy.footer.platformTitle}
           </h3>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/practice-areas" className="hover:text-white">Practice Areas</Link></li>
-            <li><Link href="/lawyers" className="hover:text-white">Verified Advocates</Link></li>
-            <li><Link href="/ai-chat" className="hover:text-white">NYAY AI Assistant</Link></li>
-            <li><Link href="/subscription" className="hover:text-white">Lawyer for You</Link></li>
+            <li><Link href="/practice-areas" className="hover:text-white">{copy.footer.practiceAreas}</Link></li>
+            <li><Link href="/lawyers" className="hover:text-white">{copy.footer.verifiedAdvocates}</Link></li>
+            <li><Link href="/ai-chat" className="hover:text-white">{copy.footer.nyayAi}</Link></li>
+            <li><Link href="/subscription" className="hover:text-white">{copy.footer.lawyerForYou}</Link></li>
           </ul>
         </div>
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-widest text-parchment-300 mb-3">
-            Institutional
+            {copy.footer.institutionalTitle}
           </h3>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/about" className="hover:text-white">About NYAYSAKTI</Link></li>
-            <li><Link href="/help" className="hover:text-white">Citizen Help &amp; FAQs</Link></li>
-            <li><Link href="/login" className="hover:text-white">Aadhaar e-KYC Login</Link></li>
-            <li><Link href="/lawyer-dashboard" className="hover:text-white">Advocate Portal</Link></li>
+            <li><Link href="/about" className="hover:text-white">{copy.footer.about}</Link></li>
+            <li><Link href="/help" className="hover:text-white">{copy.footer.help}</Link></li>
+            <li><Link href="/login" className="hover:text-white">{copy.footer.aadhaarLogin}</Link></li>
+            <li><Link href="/lawyer-dashboard" prefetch={false} className="hover:text-white">{copy.footer.advocatePortal}</Link></li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-navy-800 py-4 text-center text-xs text-parchment-400 px-4">
-        © {new Date().getFullYear()} NYAYSAKTI Citizen Legal Access Initiative. For informational &amp; advocate consultation purposes.
+        © {new Date().getFullYear()} {copy.footer.copyright}
       </div>
     </footer>
   );

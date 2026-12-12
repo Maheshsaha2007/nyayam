@@ -113,6 +113,7 @@ export function Header() {
           })}
           <Link
             href="/lawyer-dashboard"
+            prefetch={false}
             className={`text-sm font-medium py-1 border-b-2 transition-colors inline-flex items-center gap-1 ${
               pathname.startsWith("/lawyer-dashboard")
                 ? "border-maroon-700 text-maroon-700 font-semibold"
@@ -185,6 +186,7 @@ export function Header() {
           ))}
           <Link
             href="/lawyer-dashboard"
+            prefetch={false}
             onClick={() => setMobileOpen(false)}
             className="block py-2 text-sm font-medium text-maroon-700 border-b border-parchment-200"
           >

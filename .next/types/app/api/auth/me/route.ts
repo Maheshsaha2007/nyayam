@@ -1,4 +1,4 @@
-// File: C:\Users\khushbu\Desktop\naysakti\src\app\api\auth\me\route.ts
+// File: C:\Users\Lenovo Yoga\Desktop\naysakti - Copy\src\app\api\auth\me\route.ts
 import * as entry from '../../../../../../src/app/api/auth/me/route.js'
 import type { NextRequest } from 'next/server.js'
 

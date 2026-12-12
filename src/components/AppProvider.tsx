@@ -27,15 +27,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("nyaysakti_lang");
+    const saved = window.localStorage.getItem("nyayam_lang");
     if (saved === "hi" || saved === "en") {
-      setLangState(saved);
+      queueMicrotask(() => setLangState(saved));
     }
   }, []);
 
   const setLang = useCallback((next: Language) => {
     setLangState(next);
-    window.localStorage.setItem("nyaysakti_lang", next);
+    window.localStorage.setItem("nyayam_lang", next);
   }, []);
 
   const refreshUser = useCallback(async () => {
@@ -55,7 +55,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refreshUser();
+    queueMicrotask(() => {
+      void refreshUser();
+    });
   }, [refreshUser]);
 
   const logout = useCallback(async () => {
