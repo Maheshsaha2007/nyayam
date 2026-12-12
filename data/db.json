@@ -1022,6 +1022,71 @@
       "status": "active",
       "createdAt": "2026-12-12T05:35:00.728Z",
       "updatedAt": "2026-12-12T05:35:08.544Z"
+    },
+    {
+      "id": "chat-8772d378",
+      "userId": "user-14515ae9",
+      "title": "is abortion good im 17",
+      "detectedCategory": "others",
+      "messages": [
+        {
+          "id": "msg-3bf41db7",
+          "sender": "user",
+          "content": "is abortion good im 17",
+          "timestamp": "2026-12-12T07:38:12.879Z"
+        },
+        {
+          "id": "msg-d71e8b05",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **General Legal Consultation**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-12T07:38:12.880Z",
+          "clarifyingQuestions": [
+            "Could you share the city/state where this issue arose and approximate dates?",
+            "Have any written notices, agreements, or government applications already been filed?",
+            "What specific outcome are you hoping to achieve?"
+          ]
+        },
+        {
+          "id": "msg-0572cda1",
+          "sender": "user",
+          "content": "jaipur,no",
+          "timestamp": "2026-12-12T07:38:39.936Z"
+        },
+        {
+          "id": "msg-124ea907",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **General Legal Consultation**, here is structured preliminary guidance under Indian law. Most civil and statutory claims in India have strict limitation periods; early legal review helps preserve your rights.",
+          "timestamp": "2026-12-12T07:38:39.936Z",
+          "guidance": {
+            "category": "others",
+            "categoryLabel": "General Legal Consultation",
+            "steps": [
+              "Document all facts chronologically with exact dates, names, and amounts.",
+              "Preserve all written communications (emails, SMS, WhatsApp, postal receipts) without altering them.",
+              "Send a formal written representation or Legal Notice before initiating court or tribunal proceedings.",
+              "Consult a Bar Council–verified advocate to review your documents and confirm limitation periods."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Indian Contract Act, 1872 / Specific Relief Act, 1963",
+                "description": "Governs civil agreements, breach of obligations, and injunctions."
+              },
+              {
+                "section": "Right to Information Act, 2005 (if public authority involved)",
+                "description": "Enables citizens to obtain official records and status from government departments within 30 days."
+              }
+            ],
+            "documentsNeeded": [
+              "Chronological summary of events",
+              "Copies of relevant agreements, receipts, or notices",
+              "Government ID proof (for affidavits/applications)"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-12T07:38:12.879Z",
+      "updatedAt": "2026-12-12T07:38:39.936Z"
     }
   ],
   "bookings": [
