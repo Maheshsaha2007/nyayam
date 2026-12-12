@@ -1,5 +1,7 @@
 {
   "/api/auth/me/route": "app/api/auth/me/route.js",
-  "/icon.svg/route": "app/icon.svg/route.js",
-  "/page": "app/page.js"
+  "/api/lawyers/route": "app/api/lawyers/route.js",
+  "/lawyers/page": "app/lawyers/page.js",
+  "/page": "app/page.js",
+  "/practice-areas/page": "app/practice-areas/page.js"
 }

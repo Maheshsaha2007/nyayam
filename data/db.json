@@ -3,10 +3,10 @@
     {
       "id": "user-demo-citizen",
       "role": "citizen",
-      "name": "Rajesh Kumar Verma",
-      "email": "rajesh.verma@example.in",
+      "name": "shanky sharma",
+      "email": "shanksharma@example.in",
       "phone": "+91 98111 22334",
-      "dob": "1989-03-14",
+      "dob": "2007-03-14",
       "aadhaarLast4": "7890",
       "verified": true,
       "verifiedAt": "2026-11-15T10:30:00.000Z",
