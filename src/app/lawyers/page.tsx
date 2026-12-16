@@ -58,7 +58,7 @@ function LawyersContent() {
         <p className="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-1">
           Bar Council Verified Directory
         </p>
-        <h1 className="font-serif text-3xl font-bold text-navy-900">
+        <h1 className="font-serif text-3xl font-bold text-white">
           {activeArea
             ? `Advocates for ${activeArea.titleEn}`
             : "Find a Verified Advocate"}
@@ -70,7 +70,7 @@ function LawyersContent() {
       </div>
 
       {/* Filters */}
-      <div className="bg-parchment-50 border border-parchment-300 p-4 rounded-sm mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="glass-surface p-4 rounded-2xl mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="relative">
           <label htmlFor="lawyer-search" className="sr-only">
             Search advocates
@@ -86,7 +86,7 @@ function LawyersContent() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, city, or Bar Council ID..."
             aria-label="Search advocates"
-            className="w-full pl-9 pr-3 py-2 bg-white border border-parchment-400 rounded-sm text-sm"
+            className="w-full pl-9 pr-3 py-2 bg-zinc-900 border border-parchment-400 rounded-sm text-sm"
           />
         </div>
 
@@ -99,7 +99,7 @@ function LawyersContent() {
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             aria-label="Filter by practice area"
-            className="w-full px-3 py-2 bg-white border border-parchment-400 rounded-sm text-sm text-ink-900"
+            className="w-full px-3 py-2 bg-zinc-900 border border-parchment-400 rounded-sm text-sm text-ink-900"
           >
           <option value="">All Practice Areas</option>
           {PRACTICE_AREAS.map((p) => (
@@ -119,7 +119,7 @@ function LawyersContent() {
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             aria-label="Filter by language"
-            className="w-full px-3 py-2 bg-white border border-parchment-400 rounded-sm text-sm text-ink-900"
+            className="w-full px-3 py-2 bg-zinc-900 border border-parchment-400 rounded-sm text-sm text-ink-900"
           >
             <option value="">All Languages</option>
             {[
@@ -158,9 +158,9 @@ function LawyersContent() {
           ))}
         </div>
       ) : lawyers.length === 0 ? (
-        <div className="p-10 bg-parchment-50 border border-parchment-300 rounded-sm text-center space-y-3">
+        <div className="p-10 glass-surface rounded-2xl text-center space-y-3">
           <Scale className="w-8 h-8 text-ink-400 mx-auto" aria-hidden="true" />
-          <h2 className="font-serif text-lg font-bold text-navy-900">
+          <h2 className="font-serif text-lg font-bold text-white">
             No advocates match those filters
           </h2>
           <p className="text-sm text-ink-700">
@@ -174,7 +174,7 @@ function LawyersContent() {
               setLanguage("");
               setSearch("");
             }}
-            className="px-4 py-2 bg-navy-900 text-white text-sm font-semibold rounded-sm"
+            className="px-4 py-2 bg-zinc-900 text-black text-sm font-semibold rounded-sm"
           >
             Reset Filters
           </button>
@@ -189,7 +189,7 @@ function LawyersContent() {
             return (
               <article
                 key={lawyer.id}
-                className="bg-parchment-50 border border-parchment-300 rounded-sm p-6 flex flex-col justify-between"
+                className="glass-card rounded-2xl p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex flex-wrap items-start justify-between gap-2">
@@ -198,7 +198,7 @@ function LawyersContent() {
                         <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Bar ID: {lawyer.barCouncilId}</span>
                       </div>
-                      <h2 className="font-serif text-xl font-bold text-navy-900">
+                      <h2 className="font-serif text-xl font-bold text-white">
                         {lawyer.name}
                       </h2>
                       <p className="text-xs text-ink-500 mt-0.5">
@@ -206,7 +206,7 @@ function LawyersContent() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <div className="text-xl font-serif font-bold text-navy-900">
+                      <div className="text-xl font-serif font-bold text-white">
                         ₹{lawyer.fixedFee}
                       </div>
                       <div className="text-[11px] text-ink-500">
@@ -221,15 +221,15 @@ function LawyersContent() {
 
                   <div className="mt-4 flex flex-wrap gap-4 text-xs text-ink-700">
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-navy-700" aria-hidden="true" />
+                      <Clock className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" />
                       {lawyer.experienceYears} yrs exp
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-navy-700" aria-hidden="true" />
+                      <MapPin className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" />
                       {lawyer.city}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Languages className="w-3.5 h-3.5 text-navy-700" aria-hidden="true" />
+                      <Languages className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" />
                       {lawyer.languages.join(", ")}
                     </span>
                   </div>
@@ -238,7 +238,7 @@ function LawyersContent() {
                     {lawyer.practiceAreas.map((slug) => (
                       <span
                         key={slug}
-                        className="text-[11px] px-2 py-0.5 bg-white border border-parchment-300 text-navy-900 rounded-sm"
+                        className="text-[11px] px-2 py-0.5 bg-zinc-900 border border-parchment-300 text-white rounded-sm"
                       >
                         {getPracticeAreaBySlug(slug).titleEn}
                       </span>
@@ -261,7 +261,7 @@ function LawyersContent() {
 
                   <Link
                     href={`/book/${lawyer.id}?${bookParams.toString()}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold rounded-sm transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 hover:bg-zinc-200 text-black text-sm font-semibold rounded-xl shadow-sm transition-all"
                   >
                     Book &amp; Pay ₹{lawyer.fixedFee}
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

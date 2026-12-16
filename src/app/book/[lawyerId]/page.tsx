@@ -106,7 +106,7 @@ function BookLawyerContent() {
   if (!lawyer) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12 text-center">
-        <h1 className="font-serif text-2xl font-bold text-navy-900">
+        <h1 className="font-serif text-2xl font-bold text-white">
           Advocate not found
         </h1>
       </div>
@@ -119,7 +119,7 @@ function BookLawyerContent() {
         <p className="text-xs font-bold uppercase tracking-widest text-saffron-600">
           Consultation Checkout
         </p>
-        <h1 className="font-serif text-3xl font-bold text-navy-900 mt-1">
+        <h1 className="font-serif text-3xl font-bold text-white mt-1">
           Schedule Session with {lawyer.name}
         </h1>
       </div>
@@ -131,7 +131,7 @@ function BookLawyerContent() {
         {/* Left: Case Summary & Policy */}
         <div className="lg:col-span-7 space-y-6">
           <div className="bg-parchment-50 border border-parchment-300 p-6 rounded-sm space-y-4">
-            <h2 className="font-serif text-lg font-bold text-navy-900">
+            <h2 className="font-serif text-lg font-bold text-white">
               1. Describe Your Legal Issue
             </h2>
             <p className="text-xs text-ink-500">
@@ -146,11 +146,11 @@ function BookLawyerContent() {
               value={problemSummary}
               onChange={(e) => setProblemSummary(e.target.value)}
               placeholder="Briefly state key facts, dates, notices received, and what outcome you need..."
-              className="w-full p-3 bg-white border border-parchment-400 rounded-sm text-sm text-ink-900"
+              className="w-full p-3 bg-zinc-900 border border-parchment-400 rounded-sm text-sm text-ink-900"
             />
 
             <div className="p-3.5 bg-parchment-100 border border-parchment-300 rounded-sm text-xs text-ink-700 space-y-1">
-              <div className="font-semibold text-navy-900">
+              <div className="font-semibold text-white">
                 One Session = One Payment Policy
               </div>
               <p>
@@ -163,7 +163,7 @@ function BookLawyerContent() {
 
           {hasFreeRetainer && (
             <div className="bg-saffron-50 border border-saffron-100 p-4 rounded-sm">
-              <label className="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-navy-900">
+              <label className="flex items-center gap-2.5 cursor-pointer text-sm font-semibold text-white">
                 <input
                   type="checkbox"
                   checked={useRetainerBenefit}
@@ -179,8 +179,8 @@ function BookLawyerContent() {
 
         {/* Right: Mock Razorpay-Style Payment Box */}
         <div className="lg:col-span-5">
-          <div className="bg-white border border-parchment-400 rounded-sm institutional-rule overflow-hidden">
-            <div className="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+          <div className="bg-zinc-900 border border-parchment-400 rounded-sm institutional-rule overflow-hidden">
+            <div className="bg-white text-black px-5 py-4 flex items-center justify-between">
               <div>
                 <div className="text-xs text-parchment-300">NYAYAM Pay (Mock Razorpay)</div>
                 <div className="text-xl font-bold mt-0.5">
@@ -205,7 +205,7 @@ function BookLawyerContent() {
                       onClick={() => setMethod("upi")}
                       className={`py-2 px-3 border rounded-sm text-xs font-semibold flex items-center justify-center gap-1.5 ${
                         method === "upi"
-                          ? "border-navy-900 bg-parchment-100 text-navy-900"
+                          ? "border-white bg-parchment-100 text-white"
                           : "border-parchment-300 text-ink-500"
                       }`}
                     >
@@ -217,7 +217,7 @@ function BookLawyerContent() {
                       onClick={() => setMethod("card")}
                       className={`py-2 px-3 border rounded-sm text-xs font-semibold flex items-center justify-center gap-1.5 ${
                         method === "card"
-                          ? "border-navy-900 bg-parchment-100 text-navy-900"
+                          ? "border-white bg-parchment-100 text-white"
                           : "border-parchment-300 text-ink-500"
                       }`}
                     >
@@ -228,7 +228,7 @@ function BookLawyerContent() {
 
                   {method === "upi" ? (
                     <div>
-                      <label className="block text-xs font-semibold text-navy-900 mb-1">
+                      <label className="block text-xs font-semibold text-white mb-1">
                         UPI ID
                       </label>
                       <input
@@ -243,7 +243,7 @@ function BookLawyerContent() {
                   ) : (
                     <div className="space-y-2.5">
                       <div>
-                        <label className="block text-xs font-semibold text-navy-900 mb-1">
+                        <label className="block text-xs font-semibold text-white mb-1">
                           Card Number
                         </label>
                         <input

@@ -16,7 +16,7 @@ export default function PracticeAreasPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-1">
             {lang === "hi" ? "कानूनी परामर्श श्रेणियाँ" : "Legal Consultation Directory"}
           </p>
-          <h1 className="font-serif text-3xl font-bold text-navy-900">
+          <h1 className="font-serif text-3xl font-bold text-white">
             {lang === "hi"
               ? "अपना कानूनी क्षेत्र चुनें"
               : "Select a Practice Area to Schedule a Meeting"}
@@ -29,7 +29,7 @@ export default function PracticeAreasPage() {
         </div>
         <Link
           href="/ai-chat"
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-navy-900 text-white text-sm font-semibold rounded-sm hover:bg-navy-800 shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-zinc-900 backdrop-blur-md text-black text-sm font-semibold rounded-xl hover:bg-zinc-200 shadow-sm shrink-0 transition-all"
         >
           <ShieldAlert className="w-4 h-4 text-saffron-500" aria-hidden="true" />
           Unsure? Ask NYAY AI First
@@ -41,19 +41,19 @@ export default function PracticeAreasPage() {
           <Link
             key={area.slug}
             href={`/lawyers?category=${area.slug}`}
-            className="group bg-parchment-50 border border-parchment-300 hover:border-navy-900 p-6 rounded-sm flex flex-col justify-between transition-colors"
+            className="group glass-card hover:border-white/40 p-6 rounded-2xl flex flex-col justify-between"
           >
             <div>
               <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="p-2 bg-parchment-200 border border-parchment-300 rounded-sm text-navy-900">
+                <div className="p-2.5 bg-white/80 border border-parchment-300/80 rounded-xl text-white shadow-sm">
                   <Scale className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <span className="text-xs font-semibold text-maroon-700 bg-maroon-50 border border-maroon-100 px-2.5 py-0.5 rounded-sm">
+                <span className="text-xs font-semibold text-maroon-700 bg-maroon-50/90 border border-maroon-100 px-2.5 py-0.5 rounded-full">
                   From ₹{area.startingFee}
                 </span>
               </div>
 
-              <h2 className="font-serif text-lg font-bold text-navy-900 group-hover:text-saffron-600 transition-colors">
+              <h2 className="font-serif text-lg font-bold text-white group-hover:text-saffron-600 transition-colors">
                 {lang === "hi" ? area.titleHi : area.titleEn}
               </h2>
               <p className="text-sm text-ink-700 mt-2 leading-relaxed">
@@ -64,7 +64,7 @@ export default function PracticeAreasPage() {
                 {area.keyStatutes.slice(0, 2).map((statute) => (
                   <span
                     key={statute}
-                    className="text-[11px] px-2 py-0.5 bg-white border border-parchment-300 text-ink-500 rounded-sm"
+                    className="text-[11px] px-2 py-0.5 bg-zinc-900 border border-parchment-300 text-ink-500 rounded-sm"
                   >
                     {statute}
                   </span>
@@ -72,7 +72,7 @@ export default function PracticeAreasPage() {
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-parchment-200 flex items-center justify-between text-sm font-semibold text-navy-900">
+            <div className="mt-5 pt-3 border-t border-parchment-200 flex items-center justify-between text-sm font-semibold text-white">
               <span>View Verified Advocates</span>
               <ArrowRight
                 className="w-4 h-4 text-saffron-600 group-hover:translate-x-1 transition-transform"

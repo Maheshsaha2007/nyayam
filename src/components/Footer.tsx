@@ -12,9 +12,9 @@ export function Footer() {
   const copy = t(lang);
 
   return (
-    <footer className="bg-navy-950 text-parchment-200 border-t-4 border-saffron-500 mt-16">
+    <footer className="bg-navy-950/95 backdrop-blur-xl text-parchment-200 border-t-4 border-saffron-500 mt-16">
       {/* National Helplines Band */}
-      <div className="bg-navy-900 border-b border-navy-800">
+      <div className="bg-navy-900/80 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
           <p className="text-xs font-semibold uppercase tracking-widest text-saffron-100 mb-3">
             {copy.footer.helplinesTitle}
@@ -22,7 +22,7 @@ export function Footer() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <a
               href="tel:15100"
-              className="flex items-center gap-3 p-3 bg-navy-950/70 border border-navy-700 rounded-sm hover:border-saffron-500 transition-colors"
+              className="flex items-center gap-3 p-3.5 bg-white/5 backdrop-blur-md border border-white/15 rounded-xl hover:border-saffron-500/80 hover:bg-white/10 transition-all"
             >
               <PhoneCall className="w-4 h-4 text-saffron-500 shrink-0" aria-hidden="true" />
               <div>
@@ -32,7 +32,7 @@ export function Footer() {
             </a>
             <a
               href="tel:181"
-              className="flex items-center gap-3 p-3 bg-navy-950/70 border border-navy-700 rounded-sm hover:border-saffron-500 transition-colors"
+              className="flex items-center gap-3 p-3.5 bg-white/5 backdrop-blur-md border border-white/15 rounded-xl hover:border-saffron-500/80 hover:bg-white/10 transition-all"
             >
               <PhoneCall className="w-4 h-4 text-saffron-500 shrink-0" aria-hidden="true" />
               <div>
@@ -42,7 +42,7 @@ export function Footer() {
             </a>
             <a
               href="tel:112"
-              className="flex items-center gap-3 p-3 bg-navy-950/70 border border-navy-700 rounded-sm hover:border-saffron-500 transition-colors"
+              className="flex items-center gap-3 p-3.5 bg-white/5 backdrop-blur-md border border-white/15 rounded-xl hover:border-saffron-500/80 hover:bg-white/10 transition-all"
             >
               <PhoneCall className="w-4 h-4 text-saffron-500 shrink-0" aria-hidden="true" />
               <div>
@@ -52,7 +52,7 @@ export function Footer() {
             </a>
             <a
               href="tel:1930"
-              className="flex items-center gap-3 p-3 bg-navy-950/70 border border-navy-700 rounded-sm hover:border-saffron-500 transition-colors"
+              className="flex items-center gap-3 p-3.5 bg-white/5 backdrop-blur-md border border-white/15 rounded-xl hover:border-saffron-500/80 hover:bg-white/10 transition-all"
             >
               <PhoneCall className="w-4 h-4 text-saffron-500 shrink-0" aria-hidden="true" />
               <div>
@@ -86,7 +86,7 @@ export function Footer() {
             <li><Link href="/practice-areas" className="hover:text-white">{copy.footer.practiceAreas}</Link></li>
             <li><Link href="/lawyers" className="hover:text-white">{copy.footer.verifiedAdvocates}</Link></li>
             <li><Link href="/ai-chat" className="hover:text-white">{copy.footer.nyayAi}</Link></li>
-            <li><Link href="/subscription" className="hover:text-white">{copy.footer.lawyerForYou}</Link></li>
+            <li><Link href="/how-it-works" className="hover:text-white">{copy.footer.howItWorks}</Link></li>
           </ul>
         </div>
 

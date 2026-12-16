@@ -121,9 +121,9 @@ function LoginContent() {
 
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 py-12">
-      <div className="bg-parchment-50 border border-parchment-300 rounded-sm institutional-rule overflow-hidden">
+      <div className="glass-surface rounded-2xl institutional-rule overflow-hidden">
         {/* Mode Switcher */}
-        <div className="grid grid-cols-2 border-b border-parchment-300 bg-parchment-200/60">
+        <div className="grid grid-cols-2 border-b border-parchment-300/70 bg-parchment-200/40 backdrop-blur-sm">
           <button
             type="button"
             onClick={() => {
@@ -132,8 +132,8 @@ function LoginContent() {
             }}
             className={`py-3.5 text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
               mode === "citizen"
-                ? "bg-parchment-50 text-navy-900 border-b-2 border-saffron-500"
-                : "text-ink-500 hover:text-navy-900"
+                ? "bg-parchment-50 text-white border-b-2 border-saffron-500"
+                : "text-ink-500 hover:text-white"
             }`}
           >
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
@@ -147,8 +147,8 @@ function LoginContent() {
             }}
             className={`py-3.5 text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
               mode === "lawyer"
-                ? "bg-parchment-50 text-navy-900 border-b-2 border-maroon-700"
-                : "text-ink-500 hover:text-navy-900"
+                ? "bg-parchment-50 text-white border-b-2 border-maroon-700"
+                : "text-ink-500 hover:text-white"
             }`}
           >
             <Scale className="w-4 h-4" aria-hidden="true" />
@@ -159,7 +159,7 @@ function LoginContent() {
         <div className="p-6 sm:p-8">
           {mode === "citizen" ? (
             <>
-              <h1 className="font-serif text-2xl font-bold text-navy-900">
+              <h1 className="font-serif text-2xl font-bold text-white">
                 Verify Identity to Continue
               </h1>
               <p className="text-sm text-ink-700 mt-1.5">
@@ -192,7 +192,7 @@ function LoginContent() {
                       setOtp("");
                       setAadhaarInput("");
                     }}
-                    className="text-sm font-semibold text-navy-900 underline"
+                    className="text-sm font-semibold text-white underline"
                   >
                     Return to verification
                   </button>
@@ -204,7 +204,7 @@ function LoginContent() {
                   <div>
                     <label
                       htmlFor="aadhaar-input"
-                      className="block text-sm font-semibold text-navy-900 mb-1.5"
+                      className="block text-sm font-semibold text-white mb-1.5"
                     >
                       12-Digit Aadhaar Number
                     </label>
@@ -216,7 +216,7 @@ function LoginContent() {
                       onChange={(e) => setAadhaarInput(formatAadhaar(e.target.value))}
                       placeholder="1234 5678 9012"
                       required
-                      className="w-full px-3.5 py-2.5 bg-white border border-parchment-400 rounded-sm text-base tracking-wider text-navy-900 focus:border-navy-900"
+                      className="w-full px-3.5 py-2.5 bg-zinc-900 border border-parchment-400 rounded-sm text-base tracking-wider text-white focus:border-white"
                     />
                     <p className="text-xs text-ink-500 mt-1.5">
                       Demo tip: Any 12 digits (e.g. <code>9876 5432 7890</code>)
@@ -247,7 +247,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 px-4 bg-navy-900 hover:bg-navy-800 disabled:opacity-60 text-white font-semibold text-sm rounded-sm transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-200 disabled:opacity-60 text-black font-semibold text-sm rounded-sm transition-colors flex items-center justify-center gap-2"
                   >
                     <Lock className="w-4 h-4" aria-hidden="true" />
                     {loading ? "Sending OTP..." : "Send Aadhaar OTP"}
@@ -266,7 +266,7 @@ function LoginContent() {
                   <div>
                     <label
                       htmlFor="otp-input"
-                      className="block text-sm font-semibold text-navy-900 mb-1.5"
+                      className="block text-sm font-semibold text-white mb-1.5"
                     >
                       Enter 6-Digit OTP
                     </label>
@@ -279,7 +279,7 @@ function LoginContent() {
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                       placeholder="123456"
                       required
-                      className="w-full px-3.5 py-2.5 bg-white border border-parchment-400 rounded-sm text-base tracking-widest font-mono text-navy-900"
+                      className="w-full px-3.5 py-2.5 bg-zinc-900 border border-parchment-400 rounded-sm text-base tracking-widest font-mono text-white"
                     />
                   </div>
 
@@ -287,14 +287,14 @@ function LoginContent() {
                     <button
                       type="button"
                       onClick={() => setStep("aadhaar")}
-                      className="px-4 py-2.5 border border-parchment-400 bg-white text-sm font-semibold text-ink-700 rounded-sm"
+                      className="px-4 py-2.5 border border-parchment-400 bg-zinc-900 text-sm font-semibold text-ink-700 rounded-sm"
                     >
                       Back
                     </button>
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex-1 py-2.5 px-4 bg-navy-900 hover:bg-navy-800 disabled:opacity-60 text-white font-semibold text-sm rounded-sm flex items-center justify-center gap-2"
+                      className="flex-1 py-2.5 px-4 bg-zinc-900 hover:bg-zinc-200 disabled:opacity-60 text-black font-semibold text-sm rounded-sm flex items-center justify-center gap-2"
                     >
                       <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                       {loading ? "Verifying..." : "Verify & Sign In"}
@@ -305,7 +305,7 @@ function LoginContent() {
             </>
           ) : (
             <>
-              <h1 className="font-serif text-2xl font-bold text-navy-900">
+              <h1 className="font-serif text-2xl font-bold text-white">
                 Advocate Portal Sign-In
               </h1>
               <p className="text-sm text-ink-700 mt-1.5">
@@ -326,7 +326,7 @@ function LoginContent() {
                 <div>
                   <label
                     htmlFor="bar-id"
-                    className="block text-sm font-semibold text-navy-900 mb-1.5"
+                    className="block text-sm font-semibold text-white mb-1.5"
                   >
                     Bar Council Enrollment ID
                   </label>
@@ -337,7 +337,7 @@ function LoginContent() {
                     onChange={(e) => setBarCouncilId(e.target.value)}
                     placeholder="D/1842/2013"
                     required
-                    className="w-full px-3.5 py-2.5 bg-white border border-parchment-400 rounded-sm text-sm text-navy-900"
+                    className="w-full px-3.5 py-2.5 bg-zinc-900 border border-parchment-400 rounded-sm text-sm text-white"
                   />
                   <p className="text-xs text-ink-500 mt-1">
                     Demo Bar IDs: <code>D/1842/2013</code>,{" "}
@@ -348,7 +348,7 @@ function LoginContent() {
                 <div>
                   <label
                     htmlFor="adv-passcode"
-                    className="block text-sm font-semibold text-navy-900 mb-1.5"
+                    className="block text-sm font-semibold text-white mb-1.5"
                   >
                     Portal Passcode
                   </label>
@@ -358,7 +358,7 @@ function LoginContent() {
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2.5 bg-white border border-parchment-400 rounded-sm text-sm text-navy-900"
+                    className="w-full px-3.5 py-2.5 bg-zinc-900 border border-parchment-400 rounded-sm text-sm text-white"
                   />
                   <p className="text-xs text-ink-500 mt-1">
                     Demo passcode: <code>123456</code>
@@ -368,7 +368,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 px-4 bg-maroon-700 hover:bg-maroon-800 disabled:opacity-60 text-white font-semibold text-sm rounded-sm transition-colors"
+                  className="w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-200 disabled:opacity-60 text-black font-semibold text-sm rounded-sm transition-colors"
                 >
                   {loading ? "Signing in..." : "Enter Advocate Dashboard"}
                 </button>

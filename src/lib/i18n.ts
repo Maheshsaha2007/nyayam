@@ -8,6 +8,7 @@ export const TRANSLATIONS = {
     nav: {
       home: "Home",
       findLawyer: "Find a Lawyer",
+      howItWorks: "How It Works",
       subscription: "Subscription",
       about: "About",
       help: "Help",
@@ -125,6 +126,7 @@ export const TRANSLATIONS = {
       practiceAreas: "Practice Areas",
       verifiedAdvocates: "Verified Advocates",
       nyayAi: "NYAY AI Assistant",
+      howItWorks: "How It Works",
       lawyerForYou: "Lawyer for You",
       about: "About NYAYAM",
       help: "Citizen Help & FAQs",
@@ -142,6 +144,7 @@ export const TRANSLATIONS = {
     nav: {
       home: "मुख्य पृष्ठ",
       findLawyer: "वकील खोजें",
+      howItWorks: "कैसे काम करता है",
       subscription: "सदस्यता",
       about: "हमारे बारे में",
       help: "सहायता",
@@ -259,6 +262,7 @@ export const TRANSLATIONS = {
       practiceAreas: "कानूनी क्षेत्र",
       verifiedAdvocates: "सत्यापित अधिवक्ता",
       nyayAi: "NYAY AI सहायक",
+      howItWorks: "कैसे काम करता है",
       lawyerForYou: "आपके लिए वकील",
       about: "न्यायम् के बारे में",
       help: "नागरिक सहायता और प्रश्न",

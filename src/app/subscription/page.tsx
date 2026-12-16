@@ -51,7 +51,7 @@ export default function SubscriptionPage() {
           <Award className="w-3.5 h-3.5" aria-hidden="true" />
           Lawyer for You — Citizen Retainer
         </span>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
           A Dedicated Advocate on Retainer
         </h1>
         <p className="text-sm sm:text-base text-ink-700">
@@ -60,13 +60,13 @@ export default function SubscriptionPage() {
         </p>
 
         {/* Billing Toggle */}
-        <div className="inline-flex items-center border border-parchment-400 bg-white rounded-sm p-1 mt-2">
+        <div className="inline-flex items-center border border-parchment-400 bg-zinc-900 rounded-sm p-1 mt-2">
           <button
             type="button"
             onClick={() => setBillingCycle("monthly")}
             className={`px-4 py-1.5 text-xs font-semibold rounded-sm ${
               billingCycle === "monthly"
-                ? "bg-navy-900 text-white"
+                ? "bg-zinc-900 text-black"
                 : "text-ink-700"
             }`}
           >
@@ -77,7 +77,7 @@ export default function SubscriptionPage() {
             onClick={() => setBillingCycle("yearly")}
             className={`px-4 py-1.5 text-xs font-semibold rounded-sm ${
               billingCycle === "yearly"
-                ? "bg-navy-900 text-white"
+                ? "bg-zinc-900 text-black"
                 : "text-ink-700"
             }`}
           >
@@ -101,7 +101,7 @@ export default function SubscriptionPage() {
           <button
             type="button"
             onClick={() => router.push("/profile")}
-            className="px-3 py-1.5 bg-navy-900 text-white text-xs font-semibold rounded-sm"
+            className="px-3 py-1.5 bg-zinc-900 text-black text-xs font-semibold rounded-sm"
           >
             View Profile
           </button>
@@ -110,15 +110,15 @@ export default function SubscriptionPage() {
 
       {/* Plans Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <div className="bg-parchment-50 border border-parchment-300 p-7 rounded-sm flex flex-col justify-between">
+        <div className="glass-card p-7 rounded-2xl flex flex-col justify-between">
           <div>
-            <h2 className="font-serif text-xl font-bold text-navy-900">
+            <h2 className="font-serif text-xl font-bold text-white">
               Pay-Per-Session (Standard)
             </h2>
             <p className="text-xs text-ink-500 mt-1">
               For occasional single-issue consultations
             </p>
-            <div className="text-3xl font-serif font-bold text-navy-900 mt-4">
+            <div className="text-3xl font-serif font-bold text-white mt-4">
               ₹499 – ₹999{" "}
               <span className="text-xs font-sans font-normal text-ink-500">
                 / issue
@@ -139,16 +139,16 @@ export default function SubscriptionPage() {
           <button
             type="button"
             onClick={() => router.push("/practice-areas")}
-            className="mt-8 w-full py-2.5 border border-navy-900 text-navy-900 font-semibold text-sm rounded-sm hover:bg-parchment-200"
+            className="mt-8 w-full py-2.5 border border-white text-white font-semibold text-sm rounded-sm hover:bg-parchment-200"
           >
             Book Single Session
           </button>
         </div>
 
-        <div className="bg-white border-2 border-navy-900 p-7 rounded-sm institutional-rule flex flex-col justify-between">
+        <div className="bg-zinc-900 border-2 border-white p-7 rounded-sm institutional-rule flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-xl font-bold text-navy-900">
+              <h2 className="font-serif text-xl font-bold text-white">
                 Lawyer for You (Retainer)
               </h2>
               <span className="text-[11px] font-bold uppercase bg-saffron-50 text-saffron-700 border border-saffron-100 px-2 py-0.5 rounded-sm">
@@ -158,7 +158,7 @@ export default function SubscriptionPage() {
             <p className="text-xs text-ink-500 mt-1">
               Dedicated advocate for families &amp; small businesses
             </p>
-            <div className="text-3xl font-serif font-bold text-navy-900 mt-4">
+            <div className="text-3xl font-serif font-bold text-white mt-4">
               {billingCycle === "monthly" ? "₹999" : "₹9,999"}{" "}
               <span className="text-xs font-sans font-normal text-ink-500">
                 / {billingCycle === "monthly" ? "month" : "year"}
@@ -183,7 +183,7 @@ export default function SubscriptionPage() {
             type="button"
             disabled={subscribing}
             onClick={() => handleSubscribe(billingCycle)}
-            className="mt-8 w-full py-3 bg-maroon-700 hover:bg-maroon-800 disabled:opacity-60 text-white font-semibold text-sm rounded-sm transition-colors"
+            className="mt-8 w-full py-3 bg-zinc-900 hover:bg-zinc-200 disabled:opacity-60 text-black font-semibold text-sm rounded-sm transition-colors"
           >
             {subscribing
               ? "Activating Retainer..."
@@ -195,7 +195,7 @@ export default function SubscriptionPage() {
       {/* Comparison Table */}
       <div className="bg-parchment-50 border border-parchment-300 rounded-sm overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="bg-navy-900 text-white text-xs uppercase tracking-wider">
+          <thead className="bg-zinc-900 text-black text-xs uppercase tracking-wider">
             <tr>
               <th className="p-4">Feature</th>
               <th className="p-4">Pay-Per-Session</th>
@@ -206,22 +206,22 @@ export default function SubscriptionPage() {
             <tr>
               <td className="p-4 font-medium">Dedicated Advocate on Retainer</td>
               <td className="p-4 text-ink-500">—</td>
-              <td className="p-4 font-semibold text-navy-900">Included</td>
+              <td className="p-4 font-semibold text-white">Included</td>
             </tr>
             <tr>
               <td className="p-4 font-medium">Monthly Free Consultation</td>
               <td className="p-4 text-ink-500">—</td>
-              <td className="p-4 font-semibold text-navy-900">1 / month (up to 60 min)</td>
+              <td className="p-4 font-semibold text-white">1 / month (up to 60 min)</td>
             </tr>
             <tr>
               <td className="p-4 font-medium">Document &amp; Notice Review</td>
               <td className="p-4 text-ink-500">During call only</td>
-              <td className="p-4 font-semibold text-navy-900">Unlimited</td>
+              <td className="p-4 font-semibold text-white">Unlimited</td>
             </tr>
             <tr>
               <td className="p-4 font-medium">Signed PDF Consultation Record</td>
-              <td className="p-4 font-semibold text-navy-900">Included</td>
-              <td className="p-4 font-semibold text-navy-900">Included</td>
+              <td className="p-4 font-semibold text-white">Included</td>
+              <td className="p-4 font-semibold text-white">Included</td>
             </tr>
           </tbody>
         </table>

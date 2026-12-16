@@ -1087,6 +1087,128 @@
       "status": "active",
       "createdAt": "2026-12-12T07:38:12.879Z",
       "updatedAt": "2026-12-12T07:38:39.936Z"
+    },
+    {
+      "id": "chat-76c1eadb",
+      "userId": "user-14515ae9",
+      "title": "Someone defrauded ₹18,000 from my bank account via a fake ...",
+      "detectedCategory": "cyber-crime",
+      "messages": [
+        {
+          "id": "msg-d9879cc0",
+          "sender": "user",
+          "content": "Someone defrauded ₹18,000 from my bank account via a fake UPI link.",
+          "timestamp": "2026-12-12T08:50:16.910Z"
+        },
+        {
+          "id": "msg-800967ec",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Cyber Crime & Financial Fraud**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-12T08:50:16.911Z",
+          "clarifyingQuestions": [
+            "When did the unauthorized transaction or cyber incident occur (within the last 24-72 hours)?",
+            "Have you already reported the transaction on the National Cyber Crime Helpline (1930) or cybercrime.gov.in?",
+            "Is your own bank account frozen under a cyber-cell lien, or are you the victim of fraud?"
+          ],
+          "feedback": "not-satisfied"
+        }
+      ],
+      "status": "escalated",
+      "createdAt": "2026-12-12T08:50:16.910Z",
+      "updatedAt": "2026-12-12T08:50:16.911Z"
+    },
+    {
+      "id": "chat-53fb7896",
+      "userId": "user-14515ae9",
+      "title": "i am being cyber bullied what are my options",
+      "detectedCategory": "cyber-crime",
+      "messages": [
+        {
+          "id": "msg-16f4ef56",
+          "sender": "user",
+          "content": "i am being cyber bullied what are my options",
+          "timestamp": "2026-12-12T08:54:16.956Z"
+        },
+        {
+          "id": "msg-656b2bb4",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **Cyber Crime & Financial Fraud**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-12T08:54:16.956Z",
+          "clarifyingQuestions": [
+            "When did the unauthorized transaction or cyber incident occur (within the last 24-72 hours)?",
+            "Have you already reported the transaction on the National Cyber Crime Helpline (1930) or cybercrime.gov.in?",
+            "Is your own bank account frozen under a cyber-cell lien, or are you the victim of fraud?"
+          ]
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-12T08:54:16.956Z",
+      "updatedAt": "2026-12-12T08:54:16.956Z"
+    },
+    {
+      "id": "chat-1f5a873f",
+      "userId": "user-14515ae9",
+      "title": "can a university keep my phone captive",
+      "detectedCategory": "others",
+      "messages": [
+        {
+          "id": "msg-42cd579c",
+          "sender": "user",
+          "content": "can a university keep my phone captive",
+          "timestamp": "2026-12-12T09:03:13.743Z"
+        },
+        {
+          "id": "msg-8d81e893",
+          "sender": "assistant",
+          "content": "I understand you are dealing with a matter related to **General Legal Consultation**. To give you accurate step-by-step guidance under Indian law, could you clarify a few details?",
+          "timestamp": "2026-12-12T09:03:13.744Z",
+          "clarifyingQuestions": [
+            "Could you share the city/state where this issue arose and approximate dates?",
+            "Have any written notices, agreements, or government applications already been filed?",
+            "What specific outcome are you hoping to achieve?"
+          ]
+        },
+        {
+          "id": "msg-195afea7",
+          "sender": "user",
+          "content": "jaipur, i wish to get my phone back",
+          "timestamp": "2026-12-12T09:03:56.265Z"
+        },
+        {
+          "id": "msg-b31d9967",
+          "sender": "assistant",
+          "content": "Based on the details you shared regarding **General Legal Consultation**, here is structured preliminary guidance under Indian law. Most civil and statutory claims in India have strict limitation periods; early legal review helps preserve your rights.",
+          "timestamp": "2026-12-12T09:03:56.266Z",
+          "guidance": {
+            "category": "others",
+            "categoryLabel": "General Legal Consultation",
+            "steps": [
+              "Document all facts chronologically with exact dates, names, and amounts.",
+              "Preserve all written communications (emails, SMS, WhatsApp, postal receipts) without altering them.",
+              "Send a formal written representation or Legal Notice before initiating court or tribunal proceedings.",
+              "Consult a Bar Council–verified advocate to review your documents and confirm limitation periods."
+            ],
+            "applicableLaws": [
+              {
+                "section": "Indian Contract Act, 1872 / Specific Relief Act, 1963",
+                "description": "Governs civil agreements, breach of obligations, and injunctions."
+              },
+              {
+                "section": "Right to Information Act, 2005 (if public authority involved)",
+                "description": "Enables citizens to obtain official records and status from government departments within 30 days."
+              }
+            ],
+            "documentsNeeded": [
+              "Chronological summary of events",
+              "Copies of relevant agreements, receipts, or notices",
+              "Government ID proof (for affidavits/applications)"
+            ]
+          }
+        }
+      ],
+      "status": "active",
+      "createdAt": "2026-12-12T09:03:13.743Z",
+      "updatedAt": "2026-12-12T09:03:56.266Z"
     }
   ],
   "bookings": [
@@ -1216,6 +1338,60 @@
       "userRecordingConsent": true,
       "lawyerRecordingConsent": true,
       "createdAt": "2026-12-12T07:10:51.856Z"
+    },
+    {
+      "id": "BKG-F948B2",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "xxsc",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAYAM_8A5DCB37CB58",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-13T07:37:24.049Z"
+    },
+    {
+      "id": "BKG-283E7C",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "fghcggvgh",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAYAM_741C5AFDA87F",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-14T18:53:49.319Z"
+    },
+    {
+      "id": "BKG-9C4837",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "sssdfsf",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAYAM_8C566CAB4732",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-16T07:50:18.410Z"
     }
   ],
   "payments": [
@@ -1362,6 +1538,42 @@
       "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
       "status": "success",
       "createdAt": "2026-12-12T07:10:51.856Z"
+    },
+    {
+      "id": "pay_NYAYAM_8A5DCB37CB58",
+      "userId": "user-14515ae9",
+      "orderId": "order_NYAYAM_E9242743D6",
+      "gatewayRef": "pay_NYAYAM_8A5DCB37CB58",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-13T07:37:24.049Z"
+    },
+    {
+      "id": "pay_NYAYAM_741C5AFDA87F",
+      "userId": "user-14515ae9",
+      "orderId": "order_NYAYAM_ED53FEE90D",
+      "gatewayRef": "pay_NYAYAM_741C5AFDA87F",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-14T18:53:49.319Z"
+    },
+    {
+      "id": "pay_NYAYAM_8C566CAB4732",
+      "userId": "user-14515ae9",
+      "orderId": "order_NYAYAM_65319B47D2",
+      "gatewayRef": "pay_NYAYAM_8C566CAB4732",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-16T07:50:18.410Z"
     }
   ],
   "consultations": [
@@ -1479,6 +1691,75 @@
       "recordingUrl": "/recordings/REC-F26C1B58.webm (Encrypted Evidence Vault)",
       "bothConsentedToRecording": true,
       "createdAt": "2026-12-12T07:11:11.942Z"
+    },
+    {
+      "id": "CONS-08C5B8",
+      "bookingId": "BKG-F948B2",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-13",
+      "time": "13:07 IST",
+      "durationMinutes": 1,
+      "problemSummary": "xxsc",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-C6E4C66C",
+      "recordingUrl": "/recordings/REC-C6E4C66C.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-13T07:37:54.409Z"
+    },
+    {
+      "id": "CONS-E6E4B7",
+      "bookingId": "BKG-283E7C",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-14",
+      "time": "00:24 IST",
+      "durationMinutes": 1,
+      "problemSummary": "fghcggvgh",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-35AF23A6",
+      "recordingUrl": "/recordings/REC-35AF23A6.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-14T18:54:09.974Z"
+    },
+    {
+      "id": "CONS-CE1643",
+      "bookingId": "BKG-9C4837",
+      "userId": "user-14515ae9",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "9865",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-16",
+      "time": "13:20 IST",
+      "durationMinutes": 1,
+      "problemSummary": "sssdfsf",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-8B8219F6",
+      "recordingUrl": "/recordings/REC-8B8219F6.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-16T07:50:38.953Z"
     }
   ]
 }

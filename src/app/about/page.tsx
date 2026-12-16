@@ -9,7 +9,7 @@ export default function AboutPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-1">
           Institutional Mission
         </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
           About NYAYAM
         </h1>
         <p className="text-base text-ink-700 mt-3 leading-relaxed">
@@ -21,9 +21,9 @@ export default function AboutPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-parchment-50 border border-parchment-300 p-6 rounded-sm space-y-2">
-          <Scale className="w-6 h-6 text-navy-900" aria-hidden="true" />
-          <h2 className="font-serif text-lg font-bold text-navy-900">
+        <div className="glass-card p-6 rounded-2xl space-y-2">
+          <Scale className="w-6 h-6 text-white" aria-hidden="true" />
+          <h2 className="font-serif text-lg font-bold text-white">
             Predictable Fixed-Fee Access
           </h2>
           <p className="text-sm text-ink-700 leading-relaxed">
@@ -33,9 +33,9 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="bg-parchment-50 border border-parchment-300 p-6 rounded-sm space-y-2">
+        <div className="glass-card p-6 rounded-2xl space-y-2">
           <Lock className="w-6 h-6 text-saffron-600" aria-hidden="true" />
-          <h2 className="font-serif text-lg font-bold text-navy-900">
+          <h2 className="font-serif text-lg font-bold text-white">
             Privacy-Preserving Aadhaar e-KYC
           </h2>
           <p className="text-sm text-ink-700 leading-relaxed">
@@ -45,9 +45,9 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="bg-parchment-50 border border-parchment-300 p-6 rounded-sm space-y-2">
+        <div className="glass-card p-6 rounded-2xl space-y-2">
           <FileText className="w-6 h-6 text-maroon-700" aria-hidden="true" />
-          <h2 className="font-serif text-lg font-bold text-navy-900">
+          <h2 className="font-serif text-lg font-bold text-white">
             Accountable Post-Call PDF Records
           </h2>
           <p className="text-sm text-ink-700 leading-relaxed">
@@ -57,9 +57,9 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="bg-parchment-50 border border-parchment-300 p-6 rounded-sm space-y-2">
-          <ShieldCheck className="w-6 h-6 text-navy-900" aria-hidden="true" />
-          <h2 className="font-serif text-lg font-bold text-navy-900">
+        <div className="glass-card p-6 rounded-2xl space-y-2">
+          <ShieldCheck className="w-6 h-6 text-white" aria-hidden="true" />
+          <h2 className="font-serif text-lg font-bold text-white">
             Aligned with Public Legal Aid
           </h2>
           <p className="text-sm text-ink-700 leading-relaxed">
@@ -70,7 +70,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="bg-navy-900 text-white p-7 rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="glass-dark text-white p-7 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-xl font-bold">
             Need preliminary guidance right now?
@@ -82,13 +82,13 @@ export default function AboutPage() {
         <div className="flex gap-3">
           <Link
             href="/ai-chat"
-            className="px-4 py-2.5 bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-semibold rounded-sm"
+            className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-200 text-black text-sm font-semibold rounded-xl transition-all"
           >
             Talk to NYAY AI
           </Link>
           <Link
             href="/practice-areas"
-            className="px-4 py-2.5 bg-white text-navy-900 text-sm font-semibold rounded-sm"
+            className="px-4 py-2.5 bg-zinc-900 text-black text-sm font-semibold rounded-xl hover:bg-zinc-800 transition-all"
           >
             Find a Lawyer
           </Link>

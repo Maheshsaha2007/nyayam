@@ -18,7 +18,7 @@ export default function HelpPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-1">
           Citizen Support &amp; Helplines
         </p>
-        <h1 className="font-serif text-3xl font-bold text-navy-900">
+        <h1 className="font-serif text-3xl font-bold text-white">
           Help &amp; Emergency Legal Directory
         </h1>
         <p className="text-base text-ink-700 mt-2">
@@ -32,13 +32,13 @@ export default function HelpPage() {
           <a
             key={h.number}
             href={`tel:${h.number}`}
-            className="bg-parchment-50 border border-parchment-300 hover:border-navy-900 p-5 rounded-sm block transition-colors"
+            className="glass-card hover:border-white/50 p-5 rounded-2xl block"
           >
             <div className="flex items-center justify-between mb-2">
               <PhoneCall className="w-4 h-4 text-saffron-600" aria-hidden="true" />
               <span className="text-xs font-medium text-ink-500">{h.hours}</span>
             </div>
-            <div className="text-2xl font-serif font-bold text-navy-900">
+            <div className="text-2xl font-serif font-bold text-white">
               {h.number}
             </div>
             <div className="text-sm font-medium text-ink-700 mt-1">{h.name}</div>
@@ -46,8 +46,8 @@ export default function HelpPage() {
         ))}
       </div>
 
-      <div className="bg-parchment-50 border border-parchment-300 p-6 rounded-sm space-y-4">
-        <div className="flex items-center gap-2 text-navy-900">
+      <div className="glass-surface p-6 rounded-2xl space-y-4">
+        <div className="flex items-center gap-2 text-white">
           <HelpCircle className="w-5 h-5 text-saffron-600" aria-hidden="true" />
           <h2 className="font-serif text-xl font-bold">Platform Guidance</h2>
         </div>
@@ -64,12 +64,12 @@ export default function HelpPage() {
           <li>
             <strong>Downloading Consultation Records:</strong> After ending a call,
             your signed PDF record and recording reference are automatically saved
-            to <Link href="/profile" className="text-navy-900 underline font-semibold">My Profile</Link>.
+            to <Link href="/profile" className="text-white underline font-semibold">My Profile</Link>.
           </li>
         </ul>
       </div>
 
-      <div className="bg-maroon-50 border border-maroon-100 p-5 rounded-sm flex items-start gap-3">
+      <div className="bg-maroon-50/75 backdrop-blur-md border border-maroon-100/80 p-5 rounded-2xl flex items-start gap-3 shadow-sm">
         <ShieldAlert className="w-5 h-5 text-maroon-700 shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-sm text-maroon-900">
           <strong>Grievance Redressal:</strong> For billing discrepancies or advocate

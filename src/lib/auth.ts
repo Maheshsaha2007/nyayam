@@ -3,10 +3,37 @@ import { cookies } from "next/headers";
 import type { SessionPayload } from "./types";
 
 const SESSION_COOKIE_NAME = "nyayam_session";
-const SESSION_SECRET = process.env.SESSION_SECRET || "nyayam-dev-institutional-secret-key-2026";
+const PLACEHOLDER_VALUES = new Set(["change-this-in-production", ""]);
+
+const globalForSecrets = globalThis as unknown as {
+  __nyayamDevSessionSecret?: string;
+  __nyayamDevAadhaarSalt?: string;
+};
+
+function getSessionSecret(): string {
+  const secret = process.env.SESSION_SECRET?.trim() ?? "";
+  if (secret && !PLACEHOLDER_VALUES.has(secret)) {
+    return secret;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET environment variable must be configured in production.");
+  }
+  return (globalForSecrets.__nyayamDevSessionSecret ??= crypto.randomBytes(32).toString("hex"));
+}
+
+function getAadhaarHashSalt(): string {
+  const salt = process.env.AADHAAR_HASH_SALT?.trim() ?? "";
+  if (salt && !PLACEHOLDER_VALUES.has(salt)) {
+    return salt;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AADHAAR_HASH_SALT environment variable must be configured in production.");
+  }
+  return (globalForSecrets.__nyayamDevAadhaarSalt ??= crypto.randomBytes(32).toString("hex"));
+}
 
 export function hashAadhaar(aadhaarNumber: string): string {
-  const salt = process.env.AADHAAR_HASH_SALT || "nyayam-aadhaar-salt-v1";
+  const salt = getAadhaarHashSalt();
   return crypto
     .createHmac("sha256", salt)
     .update(aadhaarNumber.replace(/\s+/g, ""))
@@ -31,7 +58,7 @@ export function signSession(payload: Omit<SessionPayload, "exp">): string {
   };
   const data = Buffer.from(JSON.stringify(fullPayload)).toString("base64url");
   const sig = crypto
-    .createHmac("sha256", SESSION_SECRET)
+    .createHmac("sha256", getSessionSecret())
     .update(data)
     .digest("base64url");
   return `${data}.${sig}`;
@@ -43,7 +70,7 @@ export function verifySessionToken(token: string | undefined): SessionPayload | 
   if (parts.length !== 2) return null;
   const [data, sig] = parts;
   const expectedSig = crypto
-    .createHmac("sha256", SESSION_SECRET)
+    .createHmac("sha256", getSessionSecret())
     .update(data)
     .digest("base64url");
   const sigBuf = Buffer.from(sig);

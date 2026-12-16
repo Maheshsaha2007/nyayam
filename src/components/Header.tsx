@@ -18,7 +18,7 @@ export function Header() {
   const navItems = [
     { href: "/", label: copy.nav.home },
     { href: "/lawyers", label: copy.nav.findLawyer },
-    { href: "/subscription", label: copy.nav.subscription },
+    { href: "/how-it-works", label: copy.nav.howItWorks },
     { href: "/about", label: copy.nav.about },
     { href: "/help", label: copy.nav.help },
   ];
@@ -30,9 +30,9 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-parchment-50 border-b border-parchment-300">
+    <header className="sticky top-0 z-40 glass-header">
       {/* Institutional top bar */}
-      <div className="bg-navy-950 text-parchment-100 text-xs">
+      <div className="bg-navy-950/90 backdrop-blur-md text-parchment-100 text-xs border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
           <p className="tracking-wide text-parchment-200 truncate">
             {copy.topNotice}
@@ -133,7 +133,7 @@ export function Header() {
             <div className="flex items-center gap-2.5">
               <Link
                 href={user.role === "lawyer" ? "/lawyer-dashboard" : "/profile"}
-                className="inline-flex items-center gap-2 px-3 py-1.5 border border-parchment-300 bg-white rounded-sm text-sm font-medium text-navy-900 hover:border-navy-700"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 glass-pill rounded-xl text-sm font-medium text-navy-900 hover:border-navy-700 transition-all"
               >
                 <ShieldCheck className="w-4 h-4 text-saffron-600" aria-hidden="true" />
                 <span className="max-w-[140px] truncate">{user.name}</span>
@@ -151,7 +151,7 @@ export function Header() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-navy-900 text-white text-sm font-semibold rounded-sm hover:bg-navy-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-navy-900/95 backdrop-blur-md text-white text-sm font-semibold rounded-xl hover:bg-navy-800 shadow-sm transition-all"
             >
               <UserIcon className="w-4 h-4" aria-hidden="true" />
               {copy.nav.login}
@@ -171,9 +171,9 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+        {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-parchment-300 bg-parchment-50 px-4 py-4 space-y-3">
+        <div className="lg:hidden border-t border-white/60 bg-parchment-50/90 backdrop-blur-xl px-4 py-4 space-y-3 shadow-lg">
           {navItems.map((item) => (
             <Link
               key={item.href}
