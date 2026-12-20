@@ -3,9 +3,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Scale, Video, FileCheck, Eraser, Save } from "lucide-react";
+import { useApp } from "@/components/AppProvider";
+import { t } from "@/lib/i18n";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import type { Booking, ConsultationRecord, Lawyer } from "@/lib/types";
 
 export default function LawyerDashboardPage() {
+  const { lang } = useApp();
+  const copy = t(lang);
+
   const [lawyer, setLawyer] = useState<Lawyer | null>(null);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [consultations, setConsultations] = useState<ConsultationRecord[]>([]);
@@ -14,6 +20,7 @@ export default function LawyerDashboardPage() {
 
   const [selectedConsultationId, setSelectedConsultationId] = useState("");
   const [adviceNotes, setAdviceNotes] = useState("");
+  const [notesError, setNotesError] = useState("");
   const [savingNotes, setSavingNotes] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
 
@@ -71,7 +78,7 @@ export default function LawyerDashboardPage() {
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
-    ctx.strokeStyle = "#14243E";
+    ctx.strokeStyle = "#05343A";
     ctx.lineWidth = 2;
     ctx.lineCap = "round";
     ctx.beginPath();
@@ -107,8 +114,15 @@ export default function LawyerDashboardPage() {
 
   async function handleSaveNotesAndSignature(e: React.FormEvent) {
     e.preventDefault();
-    setSavingNotes(true);
     setSaveMessage("");
+    setNotesError("");
+
+    if (!adviceNotes.trim()) {
+      setNotesError("Please enter advice notes before saving to the consultation record.");
+      return;
+    }
+
+    setSavingNotes(true);
     try {
       const signatureDataUrl = hasDrawnRef.current
         ? canvasRef.current?.toDataURL("image/png")
@@ -125,6 +139,8 @@ export default function LawyerDashboardPage() {
       if (res.ok) {
         setSaveMessage("Post-call advice & digital signature saved to PDF record.");
         await loadDashboard();
+      } else {
+        setNotesError("Failed to save notes. Please try again.");
       }
     } finally {
       setSavingNotes(false);
@@ -133,45 +149,60 @@ export default function LawyerDashboardPage() {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-10">
-        <div className="h-64 bg-parchment-200 animate-pulse rounded-sm" />
+      <div className="portal-container py-10">
+        <div className="h-64 bg-graphite-100 border border-graphite-200 rounded-sm" />
       </div>
     );
   }
 
   if (error || !lawyer) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-14 text-center space-y-4">
-        <Scale className="w-8 h-8 text-maroon-700 mx-auto" aria-hidden="true" />
-        <h1 className="font-serif text-2xl font-bold text-white">
-          {error || "Advocate Portal"}
-        </h1>
-        <Link
-          href="/login"
-          className="inline-block px-5 py-2.5 bg-zinc-900 hover:bg-zinc-200 text-black text-sm font-semibold rounded-sm"
-        >
-          Sign In via Advocate Login
-        </Link>
+      <div className="portal-container py-10">
+        <Breadcrumbs
+          items={[
+            { label: copy.breadcrumbs.home, href: "/" },
+            { label: copy.breadcrumbs.lawyerDashboard },
+          ]}
+        />
+        <div className="max-w-xl mx-auto portal-card institutional-rule p-8 rounded-sm text-center space-y-4">
+          <Scale className="w-8 h-8 text-teal-700 mx-auto" aria-hidden="true" />
+          <h1 className="font-serif text-2xl font-bold text-graphite-900">
+            {error || "Advocate Portal"}
+          </h1>
+          <Link
+            href="/login"
+            className="inline-block px-5 py-2.5 bg-teal-900 hover:bg-teal-800 text-white text-sm font-semibold rounded-sm transition-colors duration-150"
+          >
+            Sign In via Advocate Login
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="portal-container py-8 sm:py-10 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: copy.breadcrumbs.home, href: "/" },
+          { label: copy.breadcrumbs.lawyerDashboard },
+        ]}
+      />
+
       {/* Advocate Header & Availability */}
-      <div className="glass-surface rounded-2xl institutional-rule p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="portal-card rounded-sm institutional-rule p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-maroon-700">
+          <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
             Advocate Dashboard • {lawyer.barCouncilId}
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-graphite-900 mt-1">
             {lawyer.name}
           </h1>
-          <p className="text-xs text-ink-500 mt-0.5">{lawyer.courtAffiliation}</p>
+          <p className="text-xs text-graphite-500 mt-0.5">{lawyer.courtAffiliation}</p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-ink-700 mr-1">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Availability status">
+          <span className="text-xs font-semibold text-graphite-700 mr-1">
             Availability:
           </span>
           {(["available", "in-call", "offline"] as const).map((status) => (
@@ -179,10 +210,11 @@ export default function LawyerDashboardPage() {
               key={status}
               type="button"
               onClick={() => updateAvailability(status)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-sm border capitalize ${
+              aria-pressed={lawyer.availability === status}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-sm border capitalize transition-colors duration-150 ${
                 lawyer.availability === status
-                  ? "bg-zinc-900 text-black border-white"
-                  : "bg-zinc-900 text-ink-700 border-parchment-400"
+                  ? "bg-teal-900 text-white border-teal-900"
+                  : "bg-white text-graphite-700 border-graphite-300 hover:border-teal-600"
               }`}
             >
               {status}
@@ -192,63 +224,128 @@ export default function LawyerDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Incoming Bookings */}
-        <section className="lg:col-span-6 glass-surface rounded-2xl p-6 space-y-4">
-          <h2 className="font-serif text-xl font-bold text-white">
-            Incoming Citizen Bookings
-          </h2>
+        {/* Incoming Bookings Table */}
+        <section className="lg:col-span-7 portal-card rounded-sm p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-graphite-200 pb-3">
+            <h2 className="font-serif text-xl font-bold text-graphite-900">
+              Incoming Citizen Bookings
+            </h2>
+            <span className="text-xs font-semibold text-graphite-500">
+              {bookings.length} total
+            </span>
+          </div>
+
           {bookings.length === 0 ? (
-            <p className="text-sm text-ink-500">
+            <p className="text-sm text-graphite-500">
               No citizen bookings assigned yet.
             </p>
           ) : (
-            <div className="space-y-3">
-              {bookings.map((b) => (
-                <div
-                  key={b.id}
-                  className="bg-zinc-900 border border-parchment-300 p-4 rounded-sm space-y-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-sm text-white">
-                      {b.userName} (Aadhaar: XXXX-{b.userAadhaarLast4})
-                    </span>
-                    <span className="text-xs uppercase font-semibold text-saffron-700">
-                      {b.status}
-                    </span>
-                  </div>
-                  <p className="text-xs text-ink-700">{b.problemSummary}</p>
-                  <div className="pt-2 flex items-center justify-between">
-                    <span className="text-xs text-ink-500">Ref: {b.id}</span>
-                    {b.status !== "completed" && (
-                      <Link
-                        href={`/call/${b.id}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-200 text-black text-xs font-semibold rounded-sm"
-                      >
-                        <Video className="w-3.5 h-3.5" aria-hidden="true" />
-                        Join Call Room
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              ))}
+            <div className="overflow-x-auto border border-graphite-200 rounded-sm">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead className="bg-graphite-100 text-graphite-900 text-xs uppercase tracking-wider border-b border-graphite-200">
+                  <tr>
+                    <th scope="col" className="p-3 font-semibold">Citizen</th>
+                    <th scope="col" className="p-3 font-semibold">Issue Summary</th>
+                    <th scope="col" className="p-3 font-semibold">Status</th>
+                    <th scope="col" className="p-3 font-semibold text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-graphite-200 bg-white">
+                  {bookings.map((b) => (
+                    <tr key={b.id} className="align-top">
+                      <td className="p-3 whitespace-nowrap">
+                        <div className="font-semibold text-graphite-900">{b.userName}</div>
+                        <div className="text-[11px] text-graphite-500">
+                          Aadhaar: XXXX-{b.userAadhaarLast4}
+                        </div>
+                        <div className="text-[11px] text-graphite-500 font-mono">
+                          {b.id}
+                        </div>
+                      </td>
+                      <td className="p-3 text-graphite-700 max-w-xs">
+                        <p className="line-clamp-2">{b.problemSummary}</p>
+                      </td>
+                      <td className="p-3 whitespace-nowrap">
+                        <span
+                          className={`inline-block text-[11px] uppercase font-semibold px-2 py-0.5 rounded-sm border ${
+                            b.status === "completed"
+                              ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                              : "bg-teal-50 text-teal-800 border-teal-600/30"
+                          }`}
+                        >
+                          {b.status}
+                        </span>
+                      </td>
+                      <td className="p-3 text-right whitespace-nowrap">
+                        {b.status !== "completed" ? (
+                          <Link
+                            href={`/call/${b.id}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-sm transition-colors duration-150"
+                          >
+                            <Video className="w-3.5 h-3.5" aria-hidden="true" />
+                            Join Call
+                          </Link>
+                        ) : (
+                          <span className="text-xs text-graphite-500">Completed</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {/* Completed Consultations Table */}
+          {consultations.length > 0 && (
+            <div className="pt-4 space-y-3">
+              <h3 className="font-serif text-base font-bold text-graphite-900">
+                Completed Consultation Records
+              </h3>
+              <div className="overflow-x-auto border border-graphite-200 rounded-sm">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead className="bg-graphite-100 text-graphite-900 uppercase tracking-wider border-b border-graphite-200">
+                    <tr>
+                      <th scope="col" className="p-2.5 font-semibold">Record ID</th>
+                      <th scope="col" className="p-2.5 font-semibold">Citizen</th>
+                      <th scope="col" className="p-2.5 font-semibold">Date</th>
+                      <th scope="col" className="p-2.5 font-semibold">Duration</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-graphite-200 bg-white">
+                    {consultations.map((c) => (
+                      <tr key={c.id}>
+                        <td className="p-2.5 font-mono text-teal-800">{c.id}</td>
+                        <td className="p-2.5 font-medium text-graphite-900">{c.userName}</td>
+                        <td className="p-2.5 text-graphite-700">{c.date}</td>
+                        <td className="p-2.5 text-graphite-700">{c.durationMinutes} min</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </section>
 
         {/* Post-Call Notes & Digital Signature */}
-        <section className="lg:col-span-6 glass-surface rounded-2xl p-6 space-y-4">
-          <h2 className="font-serif text-xl font-bold text-white flex items-center gap-2">
-            <FileCheck className="w-5 h-5 text-maroon-700" aria-hidden="true" />
+        <section className="lg:col-span-5 portal-card rounded-sm p-6 space-y-4">
+          <h2 className="font-serif text-xl font-bold text-graphite-900 flex items-center gap-2 border-b border-graphite-200 pb-3">
+            <FileCheck className="w-5 h-5 text-teal-700" aria-hidden="true" />
             Post-Call Notes &amp; Digital Signature
           </h2>
 
-          <form onSubmit={handleSaveNotesAndSignature} className="space-y-4">
+          <form onSubmit={handleSaveNotesAndSignature} noValidate className="space-y-4">
             {consultations.length > 0 && (
               <div>
-                <label className="block text-xs font-semibold text-white mb-1">
+                <label
+                  htmlFor="consultation-select"
+                  className="block text-xs font-semibold text-graphite-900 mb-1"
+                >
                   Select Completed Consultation
                 </label>
                 <select
+                  id="consultation-select"
                   value={selectedConsultationId}
                   onChange={(e) => {
                     const id = e.target.value;
@@ -256,7 +353,7 @@ export default function LawyerDashboardPage() {
                     const match = consultations.find((c) => c.id === id);
                     setAdviceNotes(match?.adviceGiven || "");
                   }}
-                  className="w-full px-3 py-2 bg-zinc-900 border border-parchment-400 rounded-sm text-sm"
+                  className="w-full px-3 py-2 bg-white border border-graphite-300 rounded-sm text-sm text-graphite-900 focus:border-teal-600"
                 >
                   {consultations.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -268,46 +365,69 @@ export default function LawyerDashboardPage() {
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-white mb-1">
-                Advice Given (Printed on Official PDF)
+              <label
+                htmlFor="advice-notes"
+                className="block text-xs font-semibold text-graphite-900 mb-1"
+              >
+                Advice Given (Printed on Signed PDF)
               </label>
               <textarea
+                id="advice-notes"
                 rows={4}
                 value={adviceNotes}
-                onChange={(e) => setAdviceNotes(e.target.value)}
+                onChange={(e) => {
+                  setAdviceNotes(e.target.value);
+                  if (notesError) setNotesError("");
+                }}
+                aria-invalid={Boolean(notesError)}
                 placeholder="Enter statutory sections cited, recommended legal notice steps, and documents to prepare..."
-                className="w-full p-3 bg-zinc-900 border border-parchment-400 rounded-sm text-sm"
+                className={`w-full p-3 bg-white border rounded-sm text-sm text-graphite-900 placeholder:text-graphite-500 ${
+                  notesError ? "border-status-error" : "border-graphite-300 focus:border-teal-600"
+                }`}
               />
+              {notesError && (
+                <p role="alert" className="text-xs font-semibold text-status-error mt-1">
+                  {notesError}
+                </p>
+              )}
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-white">
+                <label
+                  htmlFor="signature-canvas"
+                  className="text-xs font-semibold text-graphite-900"
+                >
                   Draw Digital Signature (PNG embedded on PDF)
                 </label>
                 <button
                   type="button"
                   onClick={clearCanvas}
-                  className="text-xs text-ink-500 hover:text-white inline-flex items-center gap-1"
+                  className="text-xs text-graphite-700 hover:text-teal-800 inline-flex items-center gap-1 underline"
                 >
                   <Eraser className="w-3 h-3" aria-hidden="true" />
                   Clear
                 </button>
               </div>
               <canvas
+                id="signature-canvas"
                 ref={canvasRef}
                 width={420}
                 height={110}
+                aria-label="Digital signature drawing pad"
                 onPointerDown={startDraw}
                 onPointerMove={draw}
                 onPointerUp={stopDraw}
                 onPointerLeave={stopDraw}
-                className="w-full bg-zinc-900 border border-parchment-400 rounded-sm cursor-crosshair touch-none"
+                className="w-full bg-white border border-graphite-300 rounded-sm cursor-crosshair touch-none"
               />
             </div>
 
             {saveMessage && (
-              <div className="p-3 bg-green-50 border border-green-200 text-green-900 text-xs rounded-sm">
+              <div
+                role="status"
+                className="p-3 bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs rounded-sm"
+              >
                 {saveMessage}
               </div>
             )}
@@ -315,7 +435,7 @@ export default function LawyerDashboardPage() {
             <button
               type="submit"
               disabled={savingNotes}
-              className="w-full py-2.5 px-4 bg-zinc-900 hover:bg-zinc-200 text-black text-sm font-semibold rounded-sm inline-flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 bg-teal-900 hover:bg-teal-800 disabled:opacity-60 text-white text-sm font-semibold rounded-sm inline-flex items-center justify-center gap-2 transition-colors duration-150"
             >
               <Save className="w-4 h-4" aria-hidden="true" />
               {savingNotes ? "Saving..." : "Save Advice & Digital Signature"}

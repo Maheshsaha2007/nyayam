@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Send,
-  AlertCircle,
   ThumbsUp,
   UserCheck,
   PlusCircle,
@@ -13,6 +12,9 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { t } from "@/lib/i18n";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { NoticeBanner } from "@/components/NoticeBanner";
 import type { ChatSession } from "@/lib/types";
 
 const STARTER_PROMPTS = [
@@ -37,7 +39,8 @@ function renderFormattedContent(text: string) {
 }
 
 export default function AiChatPage() {
-  const { user } = useApp();
+  const { lang, user } = useApp();
+  const copy = t(lang);
   const [history, setHistory] = useState<ChatSession[]>([]);
   const [activeChat, setActiveChat] = useState<ChatSession | null>(null);
   const [input, setInput] = useState("");
@@ -59,7 +62,7 @@ export default function AiChatPage() {
   }, [user]);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    endRef.current?.scrollIntoView({ behavior: "auto" });
   }, [activeChat?.messages.length]);
 
   async function sendMessage(text: string) {
@@ -121,51 +124,56 @@ export default function AiChatPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-      {/* Mandatory Visible Disclaimer */}
-      <div
-        role="note"
-        className="mb-4 p-3.5 bg-saffron-50 border border-saffron-100 rounded-sm flex items-start gap-2.5 text-xs sm:text-sm text-saffron-700"
-      >
-        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-        <div>
-          <strong>Legal Disclaimer:</strong> NYAY AI provides informational
-          preliminary guidance under Indian statutes and is{" "}
-          <strong>not a substitute for a qualified lawyer</strong>. For formal
-          legal advice or representation, consult a Bar Council–verified
-          advocate.
-        </div>
-      </div>
+    <div className="portal-container py-6 sm:py-8">
+      <Breadcrumbs
+        items={[
+          { label: copy.breadcrumbs.home, href: "/" },
+          { label: copy.breadcrumbs.aiChat },
+        ]}
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[72vh]">
+      {/* Mandatory Important Notice Banner */}
+      <NoticeBanner
+        title={copy.notices.aiChatTitle}
+        body={copy.notices.aiChatBody}
+        className="mb-5"
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[68vh]">
         {/* Left Sidebar: Saved Chats */}
-        <aside className="lg:col-span-3 glass-surface rounded-2xl p-4 flex flex-col">
+        <aside className="lg:col-span-3 portal-card rounded-sm p-4 flex flex-col">
           <button
             type="button"
             onClick={() => setActiveChat(null)}
-            className="w-full py-2.5 px-3 bg-zinc-900 text-black text-sm font-semibold rounded-xl hover:bg-zinc-200 shadow-sm flex items-center justify-center gap-2 transition-all"
+            className="w-full py-2.5 px-3 bg-teal-900 hover:bg-teal-800 text-white text-sm font-semibold rounded-sm flex items-center justify-center gap-2 transition-colors duration-150"
           >
             <PlusCircle className="w-4 h-4" aria-hidden="true" />
-            New Legal Query
+            {lang === "hi" ? "नया कानूनी प्रश्न" : "New Legal Query"}
           </button>
 
           <div className="mt-5 flex-1 overflow-y-auto space-y-2">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-ink-500 mb-2">
-              Saved Consultation Chats
+            <h2 className="text-xs font-bold uppercase tracking-wider text-graphite-500 mb-2">
+              {lang === "hi" ? "सहेजे गए चैट" : "Saved Consultation Chats"}
             </h2>
             {!user ? (
-              <div className="p-3 bg-parchment-100 border border-parchment-300 rounded-sm text-xs text-ink-700 space-y-2">
-                <p>Sign in with Aadhaar e-KYC to save chat transcripts to your profile.</p>
+              <div className="p-3 bg-graphite-50 border border-graphite-200 rounded-sm text-xs text-graphite-700 space-y-2">
+                <p>
+                  {lang === "hi"
+                    ? "चैट ट्रांसक्रिप्ट सहेजने के लिए आधार ई-केवाईसी से साइन इन करें।"
+                    : "Sign in with Aadhaar e-KYC to save chat transcripts to your profile."}
+                </p>
                 <Link
                   href="/login?next=/ai-chat"
-                  className="inline-block font-semibold text-white underline"
+                  className="inline-block font-semibold text-teal-700 underline hover:text-teal-900"
                 >
-                  Login / Verify Now
+                  {lang === "hi" ? "लॉगिन / सत्यापन करें" : "Login / Verify Now"}
                 </Link>
               </div>
             ) : history.length === 0 ? (
-              <p className="text-xs text-ink-500">
-                No past chats yet. Your current conversation will be saved automatically.
+              <p className="text-xs text-graphite-500">
+                {lang === "hi"
+                  ? "अभी कोई पुराना चैट नहीं है। आपकी वर्तमान बातचीत स्वतः सहेजी जाएगी।"
+                  : "No past chats yet. Your current conversation will be saved automatically."}
               </p>
             ) : (
               history.map((chat) => (
@@ -173,14 +181,18 @@ export default function AiChatPage() {
                   key={chat.id}
                   type="button"
                   onClick={() => setActiveChat(chat)}
-                  className={`w-full text-left p-2.5 rounded-sm border text-xs transition-colors ${
+                  className={`w-full text-left p-2.5 rounded-sm border text-xs transition-colors duration-150 ${
                     activeChat?.id === chat.id
-                      ? "bg-zinc-900 border-white text-white font-semibold"
-                      : "bg-parchment-100 border-parchment-200 text-ink-700 hover:border-parchment-400"
+                      ? "bg-teal-900 border-teal-900 text-white font-semibold"
+                      : "bg-graphite-50 border-graphite-200 text-graphite-700 hover:border-teal-600"
                   }`}
                 >
                   <div className="truncate">{chat.title}</div>
-                  <div className="text-[11px] text-ink-500 mt-1 uppercase">
+                  <div
+                    className={`text-[11px] mt-1 uppercase ${
+                      activeChat?.id === chat.id ? "text-teal-100" : "text-graphite-500"
+                    }`}
+                  >
                     {chat.detectedCategory.replace("-", " ")}
                   </div>
                 </button>
@@ -190,41 +202,48 @@ export default function AiChatPage() {
         </aside>
 
         {/* Main Chat Area */}
-        <section className="lg:col-span-9 glass-surface rounded-2xl flex flex-col overflow-hidden">
-          <div className="px-5 py-3.5 bg-zinc-900 backdrop-blur-md text-black flex items-center justify-between">
+        <section
+          aria-label="NYAY AI chat workspace"
+          className="lg:col-span-9 portal-card rounded-sm flex flex-col overflow-hidden"
+        >
+          <div className="px-5 py-3.5 bg-teal-900 text-white border-b border-teal-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <Scale className="w-5 h-5 text-saffron-500" aria-hidden="true" />
+              <Scale className="w-5 h-5 text-teal-100 shrink-0" aria-hidden="true" />
               <div>
-                <h1 className="font-serif font-bold text-base">
-                  NYAY AI — Preliminary Indian Legal Assistant
+                <h1 className="font-serif font-bold text-base text-white">
+                  {lang === "hi"
+                    ? "NYAY AI — प्रारंभिक भारतीय कानूनी सहायक"
+                    : "NYAY AI — Preliminary Indian Legal Assistant"}
                 </h1>
-                <p className="text-[11px] text-parchment-300">
-                  BNS / BNSS / Civil &amp; Consumer Law Orientation
+                <p className="text-[11px] text-teal-100">
+                  BNS / BNSS / BSA • Civil &amp; Consumer Law Orientation
                 </p>
               </div>
             </div>
             {activeChat && (
               <Link
                 href={`/lawyers?category=${activeChat.detectedCategory}&fromChat=${activeChat.id}`}
-                className="text-xs font-semibold px-3 py-1.5 bg-zinc-900 hover:bg-zinc-200 text-black rounded-sm"
+                className="text-xs font-semibold px-3 py-1.5 bg-teal-600 hover:bg-teal-700 border border-teal-500 text-white rounded-sm transition-colors duration-150"
               >
-                Talk to a Lawyer
+                {lang === "hi" ? "अधिवक्ता से बात करें" : "Talk to a Lawyer"}
               </Link>
             )}
           </div>
 
           {/* Messages */}
-          <div className="flex-1 p-5 overflow-y-auto space-y-5 max-h-[58vh]">
+          <div className="flex-1 p-5 overflow-y-auto space-y-5 max-h-[56vh] bg-graphite-50">
             {!activeChat ? (
-              <div className="max-w-2xl mx-auto py-8 space-y-6">
+              <div className="max-w-2xl mx-auto py-6 space-y-6">
                 <div className="text-center space-y-2">
-                  <h2 className="font-serif text-2xl font-bold text-white">
-                    Describe your legal issue in plain words
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-graphite-900">
+                    {lang === "hi"
+                      ? "अपनी कानूनी समस्या सरल शब्दों में लिखें"
+                      : "Describe your legal issue in plain words"}
                   </h2>
-                  <p className="text-sm text-ink-700">
-                    NYAY AI will ask brief clarifying questions, then outline
-                    step-by-step actions, applicable Indian laws, and required
-                    documents.
+                  <p className="text-sm text-graphite-700">
+                    {lang === "hi"
+                      ? "NYAY AI संक्षिप्त स्पष्टीकरण प्रश्न पूछेगा, फिर चरण-दर-चरण मार्गदर्शन, लागू भारतीय कानून और आवश्यक दस्तावेज़ दिखाएगा।"
+                      : "NYAY AI will ask brief clarifying questions, then outline step-by-step actions, applicable Indian laws, and required documents."}
                   </p>
                 </div>
 
@@ -234,7 +253,7 @@ export default function AiChatPage() {
                       key={prompt}
                       type="button"
                       onClick={() => sendMessage(prompt)}
-                      className="text-left p-3.5 bg-zinc-900 border border-parchment-300 hover:border-white rounded-sm text-xs sm:text-sm text-ink-700 transition-colors"
+                      className="text-left p-3.5 bg-white border border-graphite-200 hover:border-teal-600 rounded-sm text-xs sm:text-sm text-graphite-900 transition-colors duration-150"
                     >
                       &ldquo;{prompt}&rdquo;
                     </button>
@@ -252,19 +271,19 @@ export default function AiChatPage() {
                   <div
                     className={`max-w-2xl rounded-sm p-4 text-sm leading-relaxed ${
                       msg.sender === "user"
-                        ? "bg-zinc-900 text-black"
-                        : "bg-zinc-900 border border-parchment-300 text-ink-900"
+                        ? "bg-teal-900 text-white"
+                        : "bg-white border border-graphite-200 text-graphite-900"
                     }`}
                   >
                     <p className="whitespace-pre-line">{renderFormattedContent(msg.content)}</p>
 
                     {/* Clarifying Questions */}
                     {msg.clarifyingQuestions && msg.clarifyingQuestions.length > 0 && (
-                      <div className="mt-3 pt-3 border-t border-parchment-200 space-y-2">
-                        <p className="text-xs font-bold uppercase tracking-wider text-saffron-600">
+                      <div className="mt-3 pt-3 border-t border-graphite-200 space-y-2">
+                        <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
                           Clarifying Questions
                         </p>
-                        <ul className="list-disc pl-5 space-y-1 text-ink-700">
+                        <ul className="list-disc pl-5 space-y-1 text-graphite-700">
                           {msg.clarifyingQuestions.map((q) => (
                             <li key={q}>{q}</li>
                           ))}
@@ -274,13 +293,13 @@ export default function AiChatPage() {
 
                     {/* Structured Legal Guidance */}
                     {msg.guidance && (
-                      <div className="mt-4 pt-4 border-t border-parchment-300 space-y-4">
+                      <div className="mt-4 pt-4 border-t border-graphite-200 space-y-4">
                         <div>
-                          <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-2 flex items-center gap-1.5">
-                            <BookOpen className="w-3.5 h-3.5 text-saffron-600" aria-hidden="true" />
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-graphite-900 mb-2 flex items-center gap-1.5">
+                            <BookOpen className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
                             Step-by-Step Guidance
                           </h3>
-                          <ol className="list-decimal pl-5 space-y-1.5 text-ink-700">
+                          <ol className="list-decimal pl-5 space-y-1.5 text-graphite-700">
                             {msg.guidance.steps.map((s) => (
                               <li key={s}>{s}</li>
                             ))}
@@ -288,20 +307,20 @@ export default function AiChatPage() {
                         </div>
 
                         <div>
-                          <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-2 flex items-center gap-1.5">
-                            <Scale className="w-3.5 h-3.5 text-maroon-700" aria-hidden="true" />
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-graphite-900 mb-2 flex items-center gap-1.5">
+                            <Scale className="w-3.5 h-3.5 text-teal-800" aria-hidden="true" />
                             Applicable Indian Laws &amp; Sections
                           </h3>
                           <div className="space-y-2">
                             {msg.guidance.applicableLaws.map((law) => (
                               <div
                                 key={law.section}
-                                className="p-2.5 bg-parchment-50 border border-parchment-200 rounded-sm"
+                                className="p-2.5 bg-graphite-50 border border-graphite-200 rounded-sm"
                               >
-                                <div className="font-semibold text-white text-xs">
+                                <div className="font-semibold text-graphite-900 text-xs">
                                   {law.section}
                                 </div>
-                                <div className="text-xs text-ink-700 mt-0.5">
+                                <div className="text-xs text-graphite-700 mt-0.5">
                                   {law.description}
                                 </div>
                               </div>
@@ -310,11 +329,11 @@ export default function AiChatPage() {
                         </div>
 
                         <div>
-                          <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-2 flex items-center gap-1.5">
-                            <FileText className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+                          <h3 className="text-xs font-bold uppercase tracking-wider text-graphite-900 mb-2 flex items-center gap-1.5">
+                            <FileText className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
                             Documents Needed
                           </h3>
-                          <ul className="list-disc pl-5 space-y-1 text-xs text-ink-700">
+                          <ul className="list-disc pl-5 space-y-1 text-xs text-graphite-700">
                             {msg.guidance.documentsNeeded.map((doc) => (
                               <li key={doc}>{doc}</li>
                             ))}
@@ -323,16 +342,16 @@ export default function AiChatPage() {
                       </div>
                     )}
 
-                    {/* Required Action Buttons after each AI answer */}
+                    {/* Action Buttons after each AI answer */}
                     {msg.sender === "assistant" && (
-                      <div className="mt-4 pt-3 border-t border-parchment-200 flex flex-wrap items-center gap-2.5">
+                      <div className="mt-4 pt-3 border-t border-graphite-200 flex flex-wrap items-center gap-2.5">
                         <button
                           type="button"
                           onClick={() => submitFeedback(msg.id, "helpful")}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors duration-150 ${
                             msg.feedback === "helpful"
-                              ? "bg-zinc-900 text-black border-white"
-                              : "bg-parchment-50 text-ink-700 border-parchment-300 hover:border-white"
+                              ? "bg-teal-900 text-white border-teal-900"
+                              : "bg-graphite-50 text-graphite-700 border-graphite-200 hover:border-teal-600"
                           }`}
                         >
                           <ThumbsUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -342,7 +361,7 @@ export default function AiChatPage() {
                         <Link
                           href={`/lawyers?category=${activeChat.detectedCategory}&fromChat=${activeChat.id}`}
                           onClick={() => submitFeedback(msg.id, "not-satisfied")}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm bg-zinc-900 hover:bg-zinc-200 text-black transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm bg-teal-600 hover:bg-teal-700 text-white transition-colors duration-150"
                         >
                           <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
                           Not satisfied? Talk to a lawyer
@@ -357,7 +376,10 @@ export default function AiChatPage() {
           </div>
 
           {error && (
-            <div className="px-5 py-2 bg-maroon-50 text-maroon-800 text-xs border-t border-maroon-100">
+            <div
+              role="alert"
+              className="px-5 py-2.5 bg-red-50 text-status-error text-xs font-medium border-t border-status-error/25"
+            >
               {error}
             </div>
           )}
@@ -368,7 +390,7 @@ export default function AiChatPage() {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="p-4 bg-zinc-900 border-t border-parchment-300 flex gap-3"
+            className="p-4 bg-white border-t border-graphite-200 flex gap-3"
           >
             <label htmlFor="ai-chat-input" className="sr-only">
               Legal query message
@@ -378,17 +400,21 @@ export default function AiChatPage() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Describe your legal problem or reply to the clarifying questions..."
+              placeholder={
+                lang === "hi"
+                  ? "अपनी कानूनी समस्या लिखें या प्रश्नों का उत्तर दें..."
+                  : "Describe your legal problem or reply to the clarifying questions..."
+              }
               aria-label="Legal query message"
-              className="flex-1 px-3.5 py-2.5 bg-parchment-50 border border-parchment-400 rounded-sm text-sm text-ink-900"
+              className="flex-1 px-3.5 py-2.5 bg-graphite-50 border border-graphite-300 rounded-sm text-sm text-graphite-900 placeholder:text-graphite-500 focus:border-teal-600"
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="px-5 py-2.5 bg-zinc-900 hover:bg-zinc-200 disabled:opacity-50 text-black text-sm font-semibold rounded-sm inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white text-sm font-semibold rounded-sm inline-flex items-center gap-2 transition-colors duration-150"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
-              {sending ? "Analyzing..." : "Send"}
+              {sending ? (lang === "hi" ? "विश्लेषण..." : "Analyzing...") : "Send"}
             </button>
           </form>
         </section>

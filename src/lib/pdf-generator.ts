@@ -29,22 +29,22 @@ export async function generateConsultationPdf(
   const fontSerifBold = await pdfDoc.embedFont(StandardFonts.TimesRomanBold);
   const fontSerifItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
 
-  const navy = rgb(20 / 255, 36 / 255, 62 / 255);
-  const saffron = rgb(200 / 255, 100 / 255, 26 / 255);
-  const maroon = rgb(122 / 255, 31 / 255, 40 / 255);
-  const ink = rgb(26 / 255, 29 / 255, 35 / 255);
-  const muted = rgb(92 / 255, 99 / 255, 112 / 255);
-  const border = rgb(216 / 255, 208 / 255, 197 / 255);
-  const paper = rgb(250 / 255, 247 / 255, 242 / 255);
+  const tealDark = rgb(5 / 255, 52 / 255, 58 / 255);
+  const gold = rgb(184 / 255, 137 / 255, 43 / 255);
+  const tealAccent = rgb(15 / 255, 110 / 255, 116 / 255);
+  const ink = rgb(20 / 255, 24 / 255, 31 / 255);
+  const muted = rgb(52 / 255, 59 / 255, 71 / 255);
+  const border = rgb(221 / 255, 225 / 255, 231 / 255);
+  const paper = rgb(247 / 255, 248 / 255, 250 / 255);
 
-  // Warm institutional background
+  // Clean surface background
   page.drawRectangle({ x: 0, y: 0, width, height, color: paper });
 
-  // Top navy header band
-  page.drawRectangle({ x: 0, y: height - 88, width, height: 88, color: navy });
-  page.drawRectangle({ x: 0, y: height - 92, width, height: 4, color: saffron });
+  // Top teal header band
+  page.drawRectangle({ x: 0, y: height - 88, width, height: 88, color: tealDark });
+  page.drawRectangle({ x: 0, y: height - 92, width, height: 4, color: gold });
 
-  page.drawText("NYAYAM", {
+  page.drawText("NyayShakti", {
     x: 44,
     y: height - 42,
     size: 22,
@@ -52,12 +52,12 @@ export async function generateConsultationPdf(
     color: rgb(1, 1, 1),
   });
 
-  page.drawText("OFFICIAL CONSULTATION & LEGAL ADVICE RECORD", {
+  page.drawText("CONSULTATION & LEGAL ADVICE RECORD", {
     x: 44,
     y: height - 62,
     size: 9.5,
     font: fontBold,
-    color: rgb(250 / 255, 230 / 255, 206 / 255),
+    color: rgb(213 / 255, 239 / 255, 239 / 255),
   });
 
   page.drawText(`Record ID: ${record.id}`, {
@@ -95,7 +95,7 @@ export async function generateConsultationPdf(
     y: y - 16,
     size: 8.5,
     font: fontBold,
-    color: saffron,
+    color: tealAccent,
   });
   page.drawText(`Name: ${record.userName}`, {
     x: 58,
@@ -141,7 +141,7 @@ export async function generateConsultationPdf(
     y: y - 16,
     size: 8.5,
     font: fontBold,
-    color: saffron,
+    color: tealAccent,
   });
   page.drawText(record.lawyerName, {
     x: rightX,
@@ -180,7 +180,7 @@ export async function generateConsultationPdf(
     y,
     size: 10.5,
     font: fontBold,
-    color: navy,
+    color: tealDark,
   });
   y -= 16;
 
@@ -198,7 +198,7 @@ export async function generateConsultationPdf(
     y,
     size: 10.5,
     font: fontBold,
-    color: navy,
+    color: tealDark,
   });
   y -= 16;
 
@@ -216,8 +216,8 @@ export async function generateConsultationPdf(
     y: y - 62,
     width: width - 88,
     height: 66,
-    color: rgb(253 / 255, 245 / 255, 236 / 255),
-    borderColor: saffron,
+    color: rgb(240 / 255, 249 / 255, 249 / 255),
+    borderColor: tealAccent,
     borderWidth: 1,
   });
 
@@ -226,7 +226,7 @@ export async function generateConsultationPdf(
     y: y - 16,
     size: 9.5,
     font: fontBold,
-    color: maroon,
+    color: tealDark,
   });
   page.drawText(
     `Mutual Recording Consent: ${record.bothConsentedToRecording ? "Verified (Citizen & Advocate)" : "Not Recorded"}`,
@@ -237,7 +237,7 @@ export async function generateConsultationPdf(
     y: y - 48,
     size: 9,
     font: fontBold,
-    color: navy,
+    color: tealDark,
   });
 
   y -= 98;
@@ -291,7 +291,7 @@ export async function generateConsultationPdf(
       y: y - 32,
       size: 13,
       font: fontSerifItalic,
-      color: navy,
+      color: tealDark,
     });
     page.drawText(`Digitally Signed • Bar ID ${record.lawyerBarCouncilId}`, {
       x: 54,
@@ -302,7 +302,7 @@ export async function generateConsultationPdf(
     });
   }
 
-  page.drawText("Signed & Verified via NYAYAM", {
+  page.drawText("Signed & Verified via NyayShakti", {
     x: 44,
     y: y - 74,
     size: 8.5,
@@ -318,7 +318,7 @@ export async function generateConsultationPdf(
     color: border,
   });
   page.drawText(
-    "NYAYAM Citizen Legal Portal • Helplines: NALSA 15100 | Women Helpline 181 | Police 112",
+    "NyayShakti Citizen Legal Portal • Helplines: NALSA 15100 | Women Helpline 181 | Police 112",
     { x: 44, y: 36, size: 8.5, font: fontRegular, color: muted }
   );
 

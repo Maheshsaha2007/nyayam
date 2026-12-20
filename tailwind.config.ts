@@ -9,43 +9,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        parchment: {
-          50: "#FDFBF7",
-          100: "#FAF7F2",
-          200: "#F3EDE2",
-          300: "#E6DDD0",
-          400: "#CFC3B2",
+        teal: {
+          50: "#F0F9F9",
+          100: "#D5EFEF",
+          500: "#1A8A8F",
+          600: "#0F6E74",
+          700: "#0B5A5F",
+          800: "#08454A",
+          900: "#05343A",
         },
-        navy: {
-          700: "#243B5E",
-          800: "#1B2E4B",
-          900: "#14243E",
-          950: "#0D1729",
+        graphite: {
+          50: "#F7F8FA",
+          100: "#EEF0F3",
+          200: "#DDE1E7",
+          300: "#C3C9D2",
+          500: "#6B7482",
+          700: "#343B47",
+          900: "#14181F",
         },
-        saffron: {
-          50: "#FDF5EC",
-          100: "#FAE6CE",
-          500: "#C8641A",
-          600: "#AD5211",
-          700: "#8B3F0B",
+        gold: {
+          500: "#B8892B",
+          600: "#9A7222",
         },
-        maroon: {
-          50: "#FBF1F2",
-          100: "#F4DDE0",
-          700: "#7A1F28",
-          800: "#63171F",
-          900: "#4D1117",
-        },
-        ink: {
-          900: "#1A1D23",
-          700: "#373D47",
-          500: "#5C6370",
-          400: "#7C8391",
+        status: {
+          success: "#1E7B4F",
+          warning: "#B45309",
+          error: "#B42318",
         },
       },
       fontFamily: {
-        serif: ["var(--font-merriweather)", "Georgia", "serif"],
-        sans: ["var(--font-noto-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        serif: ["var(--font-source-serif)", "Georgia", "serif"],
+        logo: ["var(--font-merriweather)", "Georgia", "serif"],
       },
     },
   },

@@ -2,71 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-merriweather: "Merriweather", Georgia, "Times New Roman", serif;
-  --font-noto-sans: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-}
-
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background-color: #FAF7F2;
-    color: #1A1D23;
+    font-size: 16px;
+    background-color: #F7F8FA;
+    color: #14181F;
+  }
+
+  html[data-text-size="sm"] {
+    font-size: 14px;
+  }
+
+  html[data-text-size="md"] {
+    font-size: 16px;
+  }
+
+  html[data-text-size="lg"] {
+    font-size: 18px;
   }
 
   body {
-    background-color: #FAF7F2;
-    background-image:
-      radial-gradient(circle at 12% 10%, rgba(200, 100, 26, 0.08) 0%, transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(20, 36, 62, 0.08) 0%, transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(122, 31, 40, 0.05) 0%, transparent 48%);
-    background-attachment: fixed;
-    color: #1A1D23;
+    background-color: #F7F8FA;
+    color: #14181F;
+    line-height: 1.6;
     font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
   }
 
   *:focus-visible {
-    outline: 2px solid #C8641A;
+    outline: 2px solid #0F6E74;
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  .glass-header {
-    @apply bg-parchment-50/75 backdrop-blur-xl border-b border-white/70 shadow-[0_4px_24px_rgba(13,23,41,0.06)];
+  .portal-container {
+    @apply max-w-[1200px] mx-auto px-4 sm:px-6;
   }
 
-  .glass-surface {
-    @apply bg-white/65 backdrop-blur-xl border border-white/75 shadow-[0_8px_32px_rgba(13,23,41,0.08)];
+  .portal-card {
+    @apply bg-white border border-graphite-200 shadow-[0_1px_3px_rgba(20,24,31,0.06)];
   }
 
-  .glass-card {
-    @apply bg-white/60 backdrop-blur-lg border border-parchment-300/80 shadow-[0_8px_28px_rgba(20,36,62,0.06)] transition-all duration-300 hover:bg-white/80 hover:shadow-[0_14px_36px_rgba(20,36,62,0.1)];
+  .portal-panel {
+    @apply bg-graphite-50 border border-graphite-200;
   }
 
-  .glass-dark {
-    @apply bg-navy-900/90 backdrop-blur-xl border border-white/15 shadow-[0_16px_42px_rgba(13,23,41,0.28)];
-  }
-
-  .glass-pill {
-    @apply bg-white/75 backdrop-blur-md border border-parchment-300/80 shadow-sm;
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-teal-900 focus:text-white focus:text-sm focus:font-semibold focus:border focus:border-gold-500 focus:rounded-sm;
   }
 }
 
 .institutional-rule {
-  border-top: 3px solid #14243E;
+  border-top: 3px solid #0F6E74;
 }
 
-.saffron-accent-rule {
-  border-top: 3px solid #C8641A;
+.gold-accent-rule {
+  border-top: 3px solid #B8892B;
 }
 
-/* Frosted glass ledger/document surface */
-.legal-paper-surface {
-  background-color: rgba(253, 251, 247, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 8px 32px rgba(13, 23, 41, 0.07);
+.error-accent-rule {
+  border-top: 3px solid #B42318;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

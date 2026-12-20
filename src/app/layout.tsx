@@ -1,13 +1,52 @@
 import type { Metadata } from "next";
+import { Inter, Source_Serif_4, Merriweather } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
+import { ToastProvider } from "@/components/ToastProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
+const merriweather = Merriweather({
+  subsets: ["latin"],
+  weight: ["700", "900"],
+  variable: "--font-merriweather",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "NYAYAM — Verified Legal Help & Citizen Consultation Portal",
+  title: {
+    default: "NyayShakti — Legal aid, simplified.",
+    template: "%s | NyayShakti",
+  },
   description:
-    "Connect with Bar Council-verified Indian advocates at fixed session fees, or get structured preliminary legal guidance from NYAY AI.",
+    "NyayShakti connects citizens across India with Bar Council–verified advocates at transparent fixed session fees, alongside preliminary NYAY AI legal orientation.",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "NyayShakti",
+    title: "NyayShakti — Legal aid, simplified.",
+    description:
+      "Connect with Bar Council–verified Indian advocates at fixed session fees, or get structured preliminary legal orientation from NYAY AI.",
+  },
+  twitter: {
+    card: "summary",
+    title: "NyayShakti — Legal aid, simplified.",
+    description:
+      "Bar Council–verified Indian advocates at transparent fixed fees, with NYAY AI preliminary orientation.",
+  },
 };
 
 export default function RootLayout({
@@ -16,26 +55,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Noto+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-sans min-h-screen flex flex-col bg-parchment-100 text-ink-900 relative overflow-x-hidden">
-        {/* Ambient glassmorphism backdrop orbs */}
-        <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-          <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-saffron-500/10 blur-3xl" />
-          <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-navy-900/10 blur-3xl" />
-          <div className="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-maroon-700/10 blur-3xl" />
-        </div>
+    <html
+      lang="en"
+      data-text-size="md"
+      className={`${inter.variable} ${sourceSerif.variable} ${merriweather.variable}`}
+    >
+      <body className="font-sans text-base leading-[1.6] min-h-screen flex flex-col bg-graphite-50 text-graphite-900 overflow-x-hidden">
         <AppProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <ToastProvider>
+            <Header />
+            <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+              {children}
+            </main>
+            <Footer />
+          </ToastProvider>
         </AppProvider>
       </body>
     </html>

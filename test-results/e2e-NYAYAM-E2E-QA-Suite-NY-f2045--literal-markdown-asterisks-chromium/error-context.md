@@ -12,21 +12,199 @@
 # Error details
 
 ```
-Error: expect(locator).toBeDisabled() failed
-
-Locator: getByRole('button', { name: 'Send' })
-Expected: disabled
-Timeout: 5000ms
-Error: element(s) not found
+Error: locator.click: Error: strict mode violation: getByText(/cheque for ₹1,20,000 bounced/i) resolved to 2 elements:
+    1) <button type="button" class="text-left p-3.5 bg-white border border-graphite-200 hover:border-teal-600 rounded-sm text-xs sm:text-sm text-graphite-900 transition-colors duration-150">“A client's cheque for ₹1,20,000 bounced due to i…</button> aka getByRole('button', { name: '“A client\'s cheque for ₹1,20,' })
+    2) <button type="button" class="text-left p-3.5 bg-white border border-graphite-200 hover:border-teal-600 rounded-sm text-xs sm:text-sm text-graphite-900 transition-colors duration-150">…</button> aka getByText('“A client\'s cheque for ₹1,20,').nth(1)
 
 Call log:
-  - Expect "toBeDisabled" getByRole('button', { name: 'Send' }) with timeout 5000ms
-  - waiting for getByRole('button', { name: 'Send' })
+  - waiting for getByText(/cheque for ₹1,20,000 bounced/i)
 
 ```
 
+# Page snapshot
+
 ```yaml
-- text: Internal Server Error
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link "Skip to main content" [ref=e6] [cursor=pointer]:
+          - /url: "#main-content"
+        - generic [aria-hidden] [ref=e7]: "|"
+        - generic [ref=e8]: "Helplines: NALSA 15100 | Women 181 | Emergency 112"
+      - generic [ref=e11]:
+        - group "Text size" [ref=e12]:
+          - button "Decrease text size" [ref=e13] [cursor=pointer]: A-
+          - button "Default text size" [pressed] [ref=e14] [cursor=pointer]: A
+          - button "Increase text size" [ref=e15] [cursor=pointer]: A+
+        - group "Language selector" [ref=e16]:
+          - button "EN" [pressed] [ref=e17] [cursor=pointer]
+          - button "हिंदी" [ref=e18] [cursor=pointer]
+    - generic [ref=e19]:
+      - link "NyayShakti Legal aid, simplified." [ref=e20] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e26]:
+          - generic [ref=e27]: NyayShakti
+          - generic [ref=e28]: Legal aid, simplified.
+      - navigation "Main navigation" [ref=e29]:
+        - link "Home" [ref=e30] [cursor=pointer]:
+          - /url: /
+        - link "Find an Advocate" [ref=e31] [cursor=pointer]:
+          - /url: /lawyers
+        - link "Practice Areas" [ref=e32] [cursor=pointer]:
+          - /url: /practice-areas
+        - link "NYAY AI" [ref=e33] [cursor=pointer]:
+          - /url: ""
+        - link "Help" [ref=e34] [cursor=pointer]:
+          - /url: /help
+        - link "Advocate Portal" [ref=e35] [cursor=pointer]:
+          - /url: /lawyer-dashboard
+      - generic [ref=e40]:
+        - button "Quick search" [ref=e41] [cursor=pointer]:
+          - generic [ref=e46]: Ctrl+K
+        - link "Login / Verify" [ref=e47] [cursor=pointer]:
+          - /url: /login
+  - main [ref=e51]:
+    - generic [ref=e52]:
+      - navigation "Breadcrumb" [ref=e53]:
+        - list [ref=e54]:
+          - listitem [ref=e55]:
+            - link "Home" [ref=e56] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e57]:
+            - generic [ref=e60]: NYAY AI Orientation
+      - note [ref=e61]:
+        - paragraph [ref=e64]:
+          - strong [ref=e65]: "Important notice:"
+          - text: NYAY AI gives general legal orientation under Indian statutes (BNS, BNSS, BSA), not formal legal advice or representation. Consult a Bar Council–verified advocate before filing or acting on legal matters.
+      - generic [ref=e66]:
+        - complementary [ref=e67]:
+          - button "New Legal Query" [ref=e68] [cursor=pointer]
+          - generic [ref=e71]:
+            - heading "Saved Consultation Chats" [level=2] [ref=e72]
+            - generic [ref=e73]:
+              - paragraph [ref=e74]: Sign in with Aadhaar e-KYC to save chat transcripts to your profile.
+              - link "Login / Verify Now" [ref=e75] [cursor=pointer]:
+                - /url: /login?next=/ai-chat
+        - region "NYAY AI chat workspace" [ref=e76]:
+          - generic [ref=e83]:
+            - heading "NYAY AI — Preliminary Indian Legal Assistant" [level=1] [ref=e84]
+            - paragraph [ref=e85]: BNS / BNSS / BSA • Civil & Consumer Law Orientation
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - heading "Describe your legal issue in plain words" [level=2] [ref=e89]
+              - paragraph [ref=e90]: NYAY AI will ask brief clarifying questions, then outline step-by-step actions, applicable Indian laws, and required documents.
+            - generic [ref=e91]:
+              - button "“My landlord is refusing to return my ₹45,000 security deposit after I vacated.”" [ref=e92] [cursor=pointer]
+              - button "“Someone defrauded ₹18,000 from my bank account via a fake UPI link.”" [ref=e93] [cursor=pointer]
+              - button "“A client's cheque for ₹1,20,000 bounced due to insufficient funds.”" [ref=e94] [cursor=pointer]
+              - button "“My former employer has withheld my last 2 months' salary and relieving letter.”" [ref=e95] [cursor=pointer]
+          - generic [ref=e96]:
+            - generic [ref=e97]: Legal query message
+            - textbox "Legal query message" [ref=e98]:
+              - /placeholder: Describe your legal problem or reply to the clarifying questions...
+            - button "Send" [disabled] [ref=e99]
+  - contentinfo [ref=e103]:
+    - generic [ref=e105]:
+      - paragraph [ref=e106]: Public Emergency & Legal Aid Helplines
+      - generic [ref=e107]:
+        - link "NALSA Legal Aid 15100" [ref=e108] [cursor=pointer]:
+          - /url: tel:15100
+          - generic [ref=e113]:
+            - generic [ref=e114]: NALSA Legal Aid
+            - generic [ref=e115]: "15100"
+        - link "Women Helpline 181" [ref=e116] [cursor=pointer]:
+          - /url: tel:181
+          - generic [ref=e121]:
+            - generic [ref=e122]: Women Helpline
+            - generic [ref=e123]: "181"
+        - link "Emergency Response 112" [ref=e124] [cursor=pointer]:
+          - /url: tel:112
+          - generic [ref=e129]:
+            - generic [ref=e130]: Emergency Response
+            - generic [ref=e131]: "112"
+        - link "Cyber Crime Helpline 1930" [ref=e132] [cursor=pointer]:
+          - /url: tel:1930
+          - generic [ref=e137]:
+            - generic [ref=e138]: Cyber Crime Helpline
+            - generic [ref=e139]: "1930"
+    - generic [ref=e140]:
+      - generic [ref=e141]:
+        - generic [ref=e148]:
+          - generic [ref=e149]: NyayShakti
+          - generic [ref=e150]: Legal aid, simplified.
+        - paragraph [ref=e151]: NyayShakti facilitates access to independent Bar Council-enrolled advocates. Nothing on this portal constitutes solicitation or advertisement under Bar Council of India rules.
+        - paragraph [ref=e152]: NYAY AI gives general legal orientation, not legal advice.
+      - generic [ref=e153]:
+        - heading "Sitemap" [level=3] [ref=e154]
+        - list [ref=e155]:
+          - listitem [ref=e156]:
+            - link "Home" [ref=e157] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e158]:
+            - link "Advocate Directory" [ref=e159] [cursor=pointer]:
+              - /url: /lawyers
+          - listitem [ref=e160]:
+            - link "NYAY AI Orientation" [ref=e161] [cursor=pointer]:
+              - /url: ""
+          - listitem [ref=e162]:
+            - link "Retainer Plans" [ref=e163] [cursor=pointer]:
+              - /url: /subscription
+          - listitem [ref=e164]:
+            - link "About NyayShakti" [ref=e165] [cursor=pointer]:
+              - /url: /about
+      - generic [ref=e166]:
+        - heading "Practice Areas" [level=3] [ref=e167]
+        - list [ref=e168]:
+          - listitem [ref=e169]:
+            - link "Divorce & Family" [ref=e170] [cursor=pointer]:
+              - /url: /lawyers?category=divorce-family
+          - listitem [ref=e171]:
+            - link "Criminal" [ref=e172] [cursor=pointer]:
+              - /url: /lawyers?category=criminal
+          - listitem [ref=e173]:
+            - link "Property" [ref=e174] [cursor=pointer]:
+              - /url: /lawyers?category=property
+          - listitem [ref=e175]:
+            - link "Consumer" [ref=e176] [cursor=pointer]:
+              - /url: /lawyers?category=consumer
+          - listitem [ref=e177]:
+            - link "Cyber Crime" [ref=e178] [cursor=pointer]:
+              - /url: /lawyers?category=cyber-crime
+          - listitem [ref=e179]:
+            - link "Labour & Employment" [ref=e180] [cursor=pointer]:
+              - /url: /lawyers?category=labour-employment
+          - listitem [ref=e181]:
+            - link "All 12 Practice Areas →" [ref=e182] [cursor=pointer]:
+              - /url: /practice-areas
+      - generic [ref=e183]:
+        - generic [ref=e184]:
+          - heading "Help & Grievance Contact" [level=3] [ref=e185]
+          - paragraph [ref=e186]:
+            - generic [ref=e190]: "Grievance Officer: grievance@nyayshakti.in • Citizen Support: support@nyayshakti.in (Mon–Sat, 9 AM – 7 PM IST)"
+        - generic [ref=e191]:
+          - heading "Policies & Access" [level=3] [ref=e192]
+          - list [ref=e193]:
+            - listitem [ref=e194]:
+              - link "Help & Grievance Redressal" [ref=e195] [cursor=pointer]:
+                - /url: /help
+            - listitem [ref=e196]:
+              - link "Privacy & Aadhaar Data Policy" [ref=e197] [cursor=pointer]:
+                - /url: /about#privacy
+            - listitem [ref=e198]:
+              - link "Terms of Use & Fee Charter" [ref=e199] [cursor=pointer]:
+                - /url: /about#terms
+            - listitem [ref=e200]:
+              - link "Aadhaar e-KYC Login" [ref=e201] [cursor=pointer]:
+                - /url: /login
+            - listitem [ref=e202]:
+              - link "Advocate Portal" [ref=e203] [cursor=pointer]:
+                - /url: /lawyer-dashboard
+    - generic [ref=e205]:
+      - paragraph [ref=e206]: Independent platform, not affiliated with any government body.
+      - paragraph [ref=e207]: © 2026 NyayShakti Citizen Legal Access Platform.
+  - generic "Notifications"
+  - alert [ref=e208]
 ```
 
 # Test source
@@ -105,10 +283,10 @@ Call log:
   71  |   test("NYAY AI Chat provides structured guidance without literal markdown asterisks", async ({ page }) => {
   72  |     await page.goto("/ai-chat");
   73  |     const sendBtn = page.getByRole("button", { name: "Send" });
-> 74  |     await expect(sendBtn).toBeDisabled();
-      |                           ^ Error: expect(locator).toBeDisabled() failed
+  74  |     await expect(sendBtn).toBeDisabled();
   75  | 
-  76  |     await page.getByText(/cheque for ₹1,20,000 bounced/i).click();
+> 76  |     await page.getByText(/cheque for ₹1,20,000 bounced/i).click();
+      |                                                           ^ Error: locator.click: Error: strict mode violation: getByText(/cheque for ₹1,20,000 bounced/i) resolved to 2 elements:
   77  |     await expect(page.getByText(/Clarifying Questions/i)).toBeVisible();
   78  | 
   79  |     const chatInput = page.getByLabel("Legal query message");
@@ -196,7 +374,7 @@ Call log:
   161 |     await expect(page.getByText(/Advocate Dashboard/i)).toBeVisible();
   162 | 
   163 |     await page.getByRole("button", { name: "in-call" }).click();
-  164 |     await expect(page.getByRole("button", { name: "in-call" })).toHaveClass(/bg-navy-900/);
+  164 |     await expect(page.getByRole("button", { name: "in-call" })).toHaveClass(/bg-teal-900/);
   165 | 
   166 |     await page.getByRole("button", { name: /Sign Out/i }).click();
   167 |     await page.waitForURL("**/");
@@ -207,4 +385,6 @@ Call log:
   172 |     await page.getByLabel("12-Digit Aadhaar Number").fill("987654327890");
   173 |     await page.getByRole("checkbox").check();
   174 |     await page.getByRole("button", { name: /Send Aadhaar OTP/i }).click();
+  175 |     await page.getByPlaceholder("123456").fill("123456");
+  176 |     await page.getByRole("button", { name: /Verify & Sign In/i }).click();
 ```

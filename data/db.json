@@ -49,21 +49,30 @@
       "aadhaarHash": "be7a0a91d685fb91e5fbce27237569f68df757b8b8992cfa39a602078b5c62db",
       "aadhaarLast4": "7890",
       "verified": true,
-      "verifiedAt": "2026-12-12T05:35:49.668Z",
+      "verifiedAt": "2026-12-20T18:18:36.148Z",
       "city": "New Delhi",
       "state": "Delhi",
-      "documents": [],
+      "documents": [
+        {
+          "id": "doc-1733a7",
+          "title": "Lease Agreement 2026",
+          "category": "general",
+          "uploadedAt": "2026-12-20T18:18:37.193Z",
+          "fileType": "PDF",
+          "sizeLabel": "256 KB"
+        }
+      ],
       "createdAt": "2026-12-11T19:09:42.237Z",
       "subscription": {
         "planId": "monthly-retainer",
-        "planName": "Lawyer for You â€” Monthly Retainer",
+        "planName": "Lawyer for You — Monthly Retainer",
         "billingCycle": "monthly",
         "status": "active",
         "assignedLawyerId": "adv-meera-iyer",
         "assignedLawyerName": "Adv. Meera Krishnan Iyer",
         "freeConsultationsRemaining": 1,
-        "startedAt": "2026-12-11T19:09:47.989Z",
-        "renewsAt": "2027-01-11T19:09:47.989Z",
+        "startedAt": "2026-12-20T18:18:37.643Z",
+        "renewsAt": "2027-01-20T18:18:37.643Z",
         "amountPaid": 999
       }
     },
@@ -141,6 +150,22 @@
       "state": "Delhi",
       "documents": [],
       "createdAt": "2026-12-12T07:10:38.711Z"
+    },
+    {
+      "id": "user-9aa223dd",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.kumar.verma@citizen.nyayam.in",
+      "phone": "+91 98XXXXXX29",
+      "dob": "1989-03-14",
+      "aadhaarHash": "63bbbe5cd0017c609c36d9ef970abd979c9a2a62413a3a7d9be06ddd96ee39d7",
+      "aadhaarLast4": "5465",
+      "verified": true,
+      "verifiedAt": "2026-12-20T18:22:29.767Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [],
+      "createdAt": "2026-12-20T18:22:29.767Z"
     }
   ],
   "lawyers": [
@@ -1392,6 +1417,42 @@
       "userRecordingConsent": true,
       "lawyerRecordingConsent": true,
       "createdAt": "2026-12-16T07:50:18.410Z"
+    },
+    {
+      "id": "BKG-C5A443",
+      "userId": "user-a9c4e86e",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "7890",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "Landlord is withholding my security deposit after vacating.",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAYAM_275D33DD1ED3",
+      "paymentStatus": "paid",
+      "status": "completed",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-20T18:18:00.546Z"
+    },
+    {
+      "id": "BKG-62F69B",
+      "userId": "user-9aa223dd",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "5465",
+      "lawyerId": "adv-farida-begum",
+      "lawyerName": "Adv. Farida Begum Ansari",
+      "category": "domestic-violence",
+      "problemSummary": "n nbbjbj",
+      "amount": 499,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAYAM_607D890EE346",
+      "paymentStatus": "paid",
+      "status": "in-call",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-20T18:22:53.215Z"
     }
   ],
   "payments": [
@@ -1574,6 +1635,42 @@
       "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
       "status": "success",
       "createdAt": "2026-12-16T07:50:18.410Z"
+    },
+    {
+      "id": "pay_NYAYAM_275D33DD1ED3",
+      "userId": "user-a9c4e86e",
+      "orderId": "order_NYAYAM_8302247AD7",
+      "gatewayRef": "pay_NYAYAM_275D33DD1ED3",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-20T18:18:00.546Z"
+    },
+    {
+      "id": "pay_NYAYAM_48647F9FB649",
+      "userId": "user-a9c4e86e",
+      "orderId": "order_NYAYAM_E7FBEACEAF",
+      "gatewayRef": "pay_NYAYAM_48647F9FB649",
+      "method": "upi",
+      "amount": 999,
+      "purpose": "subscription",
+      "description": "Lawyer for You — Monthly Retainer",
+      "status": "success",
+      "createdAt": "2026-12-20T18:18:37.643Z"
+    },
+    {
+      "id": "pay_NYAYAM_607D890EE346",
+      "userId": "user-9aa223dd",
+      "orderId": "order_NYAYAM_E0AF397AB1",
+      "gatewayRef": "pay_NYAYAM_607D890EE346",
+      "method": "upi",
+      "amount": 499,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Farida Begum Ansari",
+      "status": "success",
+      "createdAt": "2026-12-20T18:22:53.215Z"
     }
   ],
   "consultations": [
@@ -1760,6 +1857,29 @@
       "recordingUrl": "/recordings/REC-8B8219F6.webm (Encrypted Evidence Vault)",
       "bothConsentedToRecording": true,
       "createdAt": "2026-12-16T07:50:38.953Z"
+    },
+    {
+      "id": "CONS-5DBCF8",
+      "bookingId": "BKG-C5A443",
+      "userId": "user-a9c4e86e",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "7890",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "lawyerBarCouncilId": "D/1842/2013",
+      "lawyerPhone": "+91 98110 42190",
+      "lawyerEmail": "meera.iyer@NYAYAM.in",
+      "lawyerSignatureDataUrl": "",
+      "category": "divorce-family",
+      "date": "2026-12-20",
+      "time": "23:48 IST",
+      "durationMinutes": 1,
+      "problemSummary": "Landlord is withholding my security deposit after vacating.",
+      "adviceGiven": "Preliminary legal strategy discussed for divorce family. Preserve all original agreements, notices, and payment receipts. Proceed with formal written notice / statutory filing as advised during the session.",
+      "recordingId": "REC-B22F9426",
+      "recordingUrl": "/recordings/REC-B22F9426.webm (Encrypted Evidence Vault)",
+      "bothConsentedToRecording": true,
+      "createdAt": "2026-12-20T18:18:01.642Z"
     }
   ]
 }

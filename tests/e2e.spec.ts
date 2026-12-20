@@ -161,7 +161,7 @@ test.describe("NYAYAM E2E QA Suite", () => {
     await expect(page.getByText(/Advocate Dashboard/i)).toBeVisible();
 
     await page.getByRole("button", { name: "in-call" }).click();
-    await expect(page.getByRole("button", { name: "in-call" })).toHaveClass(/bg-navy-900/);
+    await expect(page.getByRole("button", { name: "in-call" })).toHaveClass(/bg-teal-900/);
 
     await page.getByRole("button", { name: /Sign Out/i }).click();
     await page.waitForURL("**/");

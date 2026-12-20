@@ -1,29 +1,25 @@
 {
-  "name": "nyayam",
+  "name": "nyayshakti",
   "version": "1.0.0",
   "private": true,
-  "description": "NYAYAM — Citizen-to-Advocate Legal Aid & Consultation Platform for India",
+  "description": "NyayShakti — Citizen-to-Advocate Legal Aid & Consultation Platform for India",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src tests",
+    "lint": "eslint src tests scripts",
     "typecheck": "tsc --noEmit",
+    "db:import": "node scripts/import-db-json.ts",
+    "db:types": "supabase gen types typescript --local > src/types/database.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "@supabase/supabase-js": "^2.120.0",
-    "@types/three": "^0.187.0",
-    "gsap": "^3.15.1",
     "lucide-react": "^0.468.0",
-    "motion": "^15.0.2",
     "next": "^15.1.6",
     "pdf-lib": "^1.17.1",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "three": "^0.187.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

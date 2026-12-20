@@ -9,8 +9,7 @@ export function ScalesEmblem({ className = "w-7 h-7" }: { className?: string }) 
       className={className}
       aria-hidden="true"
     >
-      <circle cx="18" cy="18" r="16.5" stroke="currentColor" strokeWidth="1.25" />
-      <circle cx="18" cy="18" r="13.5" stroke="currentColor" strokeWidth="0.6" strokeDasharray="1.5 2" />
+      <circle cx="18" cy="18" r="16.5" stroke="currentColor" strokeWidth="1.5" />
       <path d="M18 7V27" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M12.5 27H23.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M9.5 12H26.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -26,7 +25,7 @@ export function ScalesEmblem({ className = "w-7 h-7" }: { className?: string }) 
         strokeWidth="1.25"
         strokeLinejoin="round"
       />
-      <circle cx="18" cy="7" r="1.5" fill="#C8641A" />
+      <circle cx="18" cy="7" r="1.75" fill="#B8892B" />
     </svg>
   );
 }

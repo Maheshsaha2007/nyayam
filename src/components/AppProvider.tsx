@@ -3,9 +3,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { Language, User } from "@/lib/types";
 
+export type TextSize = "sm" | "md" | "lg";
+
 interface AppContextValue {
   lang: Language;
   setLang: (lang: Language) => void;
+  textSize: TextSize;
+  setTextSize: (size: TextSize) => void;
   user: User | null;
   authLoading: boolean;
   refreshUser: () => Promise<void>;
@@ -15,6 +19,8 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue>({
   lang: "en",
   setLang: () => {},
+  textSize: "md",
+  setTextSize: () => {},
   user: null,
   authLoading: true,
   refreshUser: async () => {},
@@ -23,19 +29,37 @@ const AppContext = createContext<AppContextValue>({
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>("en");
+  const [textSize, setTextSizeState] = useState<TextSize>("md");
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("nyayam_lang");
-    if (saved === "hi" || saved === "en") {
-      queueMicrotask(() => setLangState(saved));
+    const savedLang = window.localStorage.getItem("nyayshakti_lang");
+    if (savedLang === "hi" || savedLang === "en") {
+      queueMicrotask(() => setLangState(savedLang));
+    }
+    const savedSize = window.localStorage.getItem("nyayshakti_text_size");
+    if (savedSize === "sm" || savedSize === "md" || savedSize === "lg") {
+      queueMicrotask(() => setTextSizeState(savedSize));
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.dataset.textSize = textSize;
+  }, [textSize]);
+
   const setLang = useCallback((next: Language) => {
     setLangState(next);
-    window.localStorage.setItem("nyayam_lang", next);
+    window.localStorage.setItem("nyayshakti_lang", next);
+  }, []);
+
+  const setTextSize = useCallback((next: TextSize) => {
+    setTextSizeState(next);
+    window.localStorage.setItem("nyayshakti_text_size", next);
   }, []);
 
   const refreshUser = useCallback(async () => {
@@ -67,7 +91,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AppContext.Provider
-      value={{ lang, setLang, user, authLoading, refreshUser, logout }}
+      value={{ lang, setLang, textSize, setTextSize, user, authLoading, refreshUser, logout }}
     >
       {children}
     </AppContext.Provider>
