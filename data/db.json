@@ -49,7 +49,7 @@
       "aadhaarHash": "be7a0a91d685fb91e5fbce27237569f68df757b8b8992cfa39a602078b5c62db",
       "aadhaarLast4": "7890",
       "verified": true,
-      "verifiedAt": "2026-12-20T18:18:36.148Z",
+      "verifiedAt": "2026-12-25T06:51:53.602Z",
       "city": "New Delhi",
       "state": "Delhi",
       "documents": [
@@ -145,7 +145,7 @@
       "aadhaarHash": "cc098cd68b7f73bffff7bb5a7e1bd2115405b27bf7900426d7af9655c23596f8",
       "aadhaarLast4": "9865",
       "verified": true,
-      "verifiedAt": "2026-12-12T07:10:38.711Z",
+      "verifiedAt": "2026-12-25T06:36:35.346Z",
       "city": "New Delhi",
       "state": "Delhi",
       "documents": [],
@@ -166,6 +166,38 @@
       "state": "Delhi",
       "documents": [],
       "createdAt": "2026-12-20T18:22:29.767Z"
+    },
+    {
+      "id": "user-2d2d7a47",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.kumar.verma@citizen.nyayam.in",
+      "phone": "+91 98XXXXXX29",
+      "dob": "1989-03-14",
+      "aadhaarHash": "ffa49afc61aaf09083a534ecd332e2e430d0c5ceb1b8a77bcedb82b9e5284401",
+      "aadhaarLast4": "0131",
+      "verified": true,
+      "verifiedAt": "2026-12-25T06:36:12.218Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [],
+      "createdAt": "2026-12-25T06:36:12.218Z"
+    },
+    {
+      "id": "user-0a3312ba",
+      "role": "citizen",
+      "name": "Rajesh Kumar Verma",
+      "email": "rajesh.kumar.verma@citizen.nyayam.in",
+      "phone": "+91 98XXXXXX29",
+      "dob": "1989-03-14",
+      "aadhaarHash": "4b6d1e88047a685a3e0e7825b0663723de02150685e2d8cce2c7ebf8251a6b34",
+      "aadhaarLast4": "4564",
+      "verified": true,
+      "verifiedAt": "2026-12-25T06:55:16.455Z",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "documents": [],
+      "createdAt": "2026-12-25T06:55:16.455Z"
     }
   ],
   "lawyers": [
@@ -1453,6 +1485,24 @@
       "userRecordingConsent": true,
       "lawyerRecordingConsent": true,
       "createdAt": "2026-12-20T18:22:53.215Z"
+    },
+    {
+      "id": "BKG-C87D94",
+      "userId": "user-0a3312ba",
+      "userName": "Rajesh Kumar Verma",
+      "userAadhaarLast4": "4564",
+      "lawyerId": "adv-meera-iyer",
+      "lawyerName": "Adv. Meera Krishnan Iyer",
+      "category": "divorce-family",
+      "problemSummary": "regression",
+      "amount": 599,
+      "fairUseMinutes": 60,
+      "paymentId": "pay_NYAYAM_8F53195E4B8E",
+      "paymentStatus": "paid",
+      "status": "in-call",
+      "userRecordingConsent": true,
+      "lawyerRecordingConsent": true,
+      "createdAt": "2026-12-25T06:56:20.280Z"
     }
   ],
   "payments": [
@@ -1671,6 +1721,18 @@
       "description": "Fixed-fee consultation with Adv. Farida Begum Ansari",
       "status": "success",
       "createdAt": "2026-12-20T18:22:53.215Z"
+    },
+    {
+      "id": "pay_NYAYAM_8F53195E4B8E",
+      "userId": "user-0a3312ba",
+      "orderId": "order_NYAYAM_D6AFAE170F",
+      "gatewayRef": "pay_NYAYAM_8F53195E4B8E",
+      "method": "upi",
+      "amount": 599,
+      "purpose": "consultation",
+      "description": "Fixed-fee consultation with Adv. Meera Krishnan Iyer",
+      "status": "success",
+      "createdAt": "2026-12-25T06:56:20.280Z"
     }
   ],
   "consultations": [

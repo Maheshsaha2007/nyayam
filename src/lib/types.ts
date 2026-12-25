@@ -24,15 +24,18 @@ export interface PracticeArea {
   startingFee: number;
 }
 
+export type UserRole = "citizen" | "lawyer" | "admin";
+
 export interface User {
   id: string;
-  role: "citizen" | "lawyer";
+  role: UserRole;
   name: string;
   email: string;
   phone: string;
   dob: string; // YYYY-MM-DD
   aadhaarHash?: string; // SHA-256 hash — full Aadhaar is NEVER stored
   aadhaarLast4?: string;
+  passwordHash?: string; // Argon2id PHC hash — never sent to client
   verified: boolean;
   verifiedAt?: string;
   city: string;
@@ -81,6 +84,8 @@ export interface Lawyer {
   email: string;
   availability: "available" | "in-call" | "offline";
   bio: string;
+  photoUrl?: string; // WebP portrait path
+  passcodeHash?: string; // Argon2id PHC hash — never sent to client
   signatureDataUrl?: string; // PNG data URL for digital signature on PDF
   verified: boolean;
   casesResolved: number;
@@ -172,8 +177,17 @@ export interface ConsultationRecord {
 
 export interface SessionPayload {
   userId: string;
-  role: "citizen" | "lawyer";
+  role: UserRole;
   name: string;
   lawyerId?: string;
   exp: number;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
 }

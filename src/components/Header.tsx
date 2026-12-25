@@ -215,7 +215,7 @@ export function Header() {
             </button>
 
             {authLoading ? (
-              <div className="w-28 h-9 bg-graphite-100 border border-graphite-200 rounded-sm" aria-hidden="true" />
+              <div className="w-28 h-9 skeleton-shimmer bg-graphite-100 border border-graphite-200 rounded-sm" aria-hidden="true" />
             ) : user ? (
               <div className="flex items-center gap-2">
                 <Link

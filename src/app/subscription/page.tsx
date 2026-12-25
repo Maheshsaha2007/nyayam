@@ -6,6 +6,7 @@ import { Check, ShieldCheck, Award } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { t } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { clientFetch, createIdempotencyKey } from "@/lib/client-fetch";
 
 export default function SubscriptionPage() {
   const { lang, user, refreshUser } = useApp();
@@ -24,9 +25,11 @@ export default function SubscriptionPage() {
     setError("");
     setSubscribing(true);
     try {
-      const res = await fetch("/api/subscriptions", {
+      const res = await clientFetch("/api/subscriptions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        idempotencyKey: createIdempotencyKey(`sub_${cycle}`),
+        timeoutMs: 10_000,
         body: JSON.stringify({
           billingCycle: cycle,
           method: "upi",

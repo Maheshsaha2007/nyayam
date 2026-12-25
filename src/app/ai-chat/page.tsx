@@ -15,6 +15,8 @@ import { useApp } from "@/components/AppProvider";
 import { t } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoticeBanner } from "@/components/NoticeBanner";
+import { ChatMessageSkeleton } from "@/components/Skeletons";
+import { clientFetch } from "@/lib/client-fetch";
 import type { ChatSession } from "@/lib/types";
 
 const STARTER_PROMPTS = [
@@ -36,6 +38,15 @@ function renderFormattedContent(text: string) {
     }
     return <React.Fragment key={i}>{part}</React.Fragment>;
   });
+}
+
+function createOptimisticUserMsg(content: string) {
+  return {
+    id: `optimistic-${Math.random().toString(36).slice(2, 10)}`,
+    sender: "user" as const,
+    content,
+    timestamp: new Date().toISOString(),
+  };
 }
 
 export default function AiChatPage() {
@@ -66,25 +77,48 @@ export default function AiChatPage() {
   }, [activeChat?.messages.length]);
 
   async function sendMessage(text: string) {
-    if (!text.trim() || sending) return;
+    const trimmed = text.trim();
+    if (!trimmed || sending) return;
     setError("");
+    setInput("");
+
+    // Optimistic UI: immediately render the user's message while awaiting NYAY AI
+    const prevChat = activeChat;
+    const optimisticUserMsg = createOptimisticUserMsg(trimmed);
+    setActiveChat((curr) =>
+      curr
+        ? { ...curr, messages: [...curr.messages, optimisticUserMsg] }
+        : {
+            id: "pending-chat",
+            userId: user?.id ?? null,
+            title: trimmed.slice(0, 58),
+            detectedCategory: "others",
+            messages: [optimisticUserMsg],
+            status: "active",
+            createdAt: optimisticUserMsg.timestamp,
+            updatedAt: optimisticUserMsg.timestamp,
+          }
+    );
+
     setSending(true);
     try {
-      const res = await fetch("/api/ai-chat", {
+      const res = await clientFetch("/api/ai-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        timeoutMs: 10_000,
         body: JSON.stringify({
-          sessionId: activeChat?.id,
-          message: text.trim(),
+          sessionId: prevChat?.id,
+          message: trimmed,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
+        setActiveChat(prevChat);
+        setInput(trimmed);
         setError(data.error || "Unable to get response.");
         return;
       }
       setActiveChat(data.chat);
-      setInput("");
       setHistory((prev) => {
         const exists = prev.some((c) => c.id === data.chat.id);
         if (exists) {
@@ -93,6 +127,8 @@ export default function AiChatPage() {
         return [data.chat, ...prev];
       });
     } catch {
+      setActiveChat(prevChat);
+      setInput(trimmed);
       setError("Network error while contacting NYAY AI.");
     } finally {
       setSending(false);
@@ -104,12 +140,25 @@ export default function AiChatPage() {
     feedback: "helpful" | "not-satisfied"
   ) {
     if (!activeChat) return;
+    const prevChat = activeChat;
+    // Optimistic feedback update
+    setActiveChat((curr) =>
+      curr
+        ? {
+            ...curr,
+            messages: curr.messages.map((m) =>
+              m.id === messageId ? { ...m, feedback } : m
+            ),
+          }
+        : curr
+    );
     try {
-      const res = await fetch("/api/ai-chat/feedback", {
+      const res = await clientFetch("/api/ai-chat/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        timeoutMs: 5000,
         body: JSON.stringify({
-          chatId: activeChat.id,
+          chatId: prevChat.id,
           messageId,
           feedback,
         }),
@@ -117,9 +166,11 @@ export default function AiChatPage() {
       const data = await res.json();
       if (res.ok && data.chat) {
         setActiveChat(data.chat);
+      } else {
+        setActiveChat(prevChat);
       }
     } catch {
-      // Ignore non-critical feedback error
+      setActiveChat(prevChat);
     }
   }
 
@@ -372,6 +423,7 @@ export default function AiChatPage() {
                 </div>
               ))
             )}
+            {sending && <ChatMessageSkeleton />}
             <div ref={endRef} />
           </div>
 

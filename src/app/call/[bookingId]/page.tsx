@@ -18,6 +18,8 @@ import {
 import { useApp } from "@/components/AppProvider";
 import { t } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CallRoomSkeleton } from "@/components/Skeletons";
+import { clientFetch, createIdempotencyKey } from "@/lib/client-fetch";
 import type { Booking, ConsultationRecord, Lawyer } from "@/lib/types";
 
 export default function CallRoomPage() {
@@ -100,17 +102,27 @@ export default function CallRoomPage() {
 
   async function updateConsent(field: "userRecordingConsent" | "lawyerRecordingConsent") {
     if (!booking) return;
-    const res = await fetch(`/api/bookings/${booking.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        [field]: true,
-        status: "in-call",
-      }),
-    });
-    const data = await res.json();
-    if (res.ok && data.booking) {
-      setBooking(data.booking);
+    const prevBooking = booking;
+    // Optimistic UI update
+    setBooking({ ...booking, [field]: true, status: "in-call" });
+    try {
+      const res = await clientFetch(`/api/bookings/${booking.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        timeoutMs: 6000,
+        body: JSON.stringify({
+          [field]: true,
+          status: "in-call",
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.booking) {
+        setBooking(data.booking);
+      } else {
+        setBooking(prevBooking);
+      }
+    } catch {
+      setBooking(prevBooking);
     }
   }
 
@@ -135,9 +147,11 @@ export default function CallRoomPage() {
     setEnding(true);
     try {
       const durationMinutes = Math.max(1, Math.ceil(elapsedSeconds / 60));
-      const res = await fetch("/api/consultations/complete", {
+      const res = await clientFetch("/api/consultations/complete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        idempotencyKey: createIdempotencyKey(`complete_${booking.id}`),
+        timeoutMs: 10_000,
         body: JSON.stringify({
           bookingId: booking.id,
           durationMinutes,
@@ -166,11 +180,7 @@ export default function CallRoomPage() {
   }
 
   if (loading) {
-    return (
-      <div className="portal-container py-12">
-        <div className="h-96 bg-graphite-100 border border-graphite-200 rounded-sm" />
-      </div>
-    );
+    return <CallRoomSkeleton />;
   }
 
   if (error || !booking || !lawyer) {

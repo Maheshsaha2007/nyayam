@@ -1,39 +1,12 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
+import { serverEnv } from "./config/server-env";
 import type { SessionPayload } from "./types";
 
-const SESSION_COOKIE_NAME = "nyayam_session";
-const PLACEHOLDER_VALUES = new Set(["change-this-in-production", ""]);
-
-const globalForSecrets = globalThis as unknown as {
-  __nyayamDevSessionSecret?: string;
-  __nyayamDevAadhaarSalt?: string;
-};
-
-function getSessionSecret(): string {
-  const secret = process.env.SESSION_SECRET?.trim() ?? "";
-  if (secret && !PLACEHOLDER_VALUES.has(secret)) {
-    return secret;
-  }
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("SESSION_SECRET environment variable must be configured in production.");
-  }
-  return (globalForSecrets.__nyayamDevSessionSecret ??= crypto.randomBytes(32).toString("hex"));
-}
-
-function getAadhaarHashSalt(): string {
-  const salt = process.env.AADHAAR_HASH_SALT?.trim() ?? "";
-  if (salt && !PLACEHOLDER_VALUES.has(salt)) {
-    return salt;
-  }
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("AADHAAR_HASH_SALT environment variable must be configured in production.");
-  }
-  return (globalForSecrets.__nyayamDevAadhaarSalt ??= crypto.randomBytes(32).toString("hex"));
-}
+export const SESSION_COOKIE_NAME = "nyayam_session";
 
 export function hashAadhaar(aadhaarNumber: string): string {
-  const salt = getAadhaarHashSalt();
+  const salt = serverEnv.aadhaarHashSalt;
   return crypto
     .createHmac("sha256", salt)
     .update(aadhaarNumber.replace(/\s+/g, ""))
@@ -58,7 +31,7 @@ export function signSession(payload: Omit<SessionPayload, "exp">): string {
   };
   const data = Buffer.from(JSON.stringify(fullPayload)).toString("base64url");
   const sig = crypto
-    .createHmac("sha256", getSessionSecret())
+    .createHmac("sha256", serverEnv.sessionSecret)
     .update(data)
     .digest("base64url");
   return `${data}.${sig}`;
@@ -70,7 +43,7 @@ export function verifySessionToken(token: string | undefined): SessionPayload | 
   if (parts.length !== 2) return null;
   const [data, sig] = parts;
   const expectedSig = crypto
-    .createHmac("sha256", getSessionSecret())
+    .createHmac("sha256", serverEnv.sessionSecret)
     .update(data)
     .digest("base64url");
   const sigBuf = Buffer.from(sig);
@@ -93,23 +66,51 @@ export async function getServerSession(): Promise<SessionPayload | null> {
   return verifySessionToken(token);
 }
 
-export function getSessionCookieConfig(token: string) {
+/**
+ * Determines whether the `Secure` attribute should be set on cookies.
+ * Always true when HTTPS (`x-forwarded-proto: https`, `https://` URL, or
+ * `FORCE_SECURE_COOKIES=true`), and in production deployments on non-localhost hosts.
+ */
+export function shouldUseSecureCookies(req?: Request): boolean {
+  if (serverEnv.forceSecureCookies) return true;
+
+  if (req) {
+    const proto = req.headers.get("x-forwarded-proto");
+    if (proto === "https") return true;
+    if (req.url.startsWith("https://")) return true;
+
+    const host = (req.headers.get("host") || "").split(":")[0].toLowerCase();
+    const isLocalHost = host === "localhost" || host === "127.0.0.1" || host === "::1";
+    if (process.env.NODE_ENV === "production" && host && !isLocalHost) {
+      return true;
+    }
+    return false;
+  }
+
+  return process.env.NODE_ENV === "production" && process.env.VERCEL === "1";
+}
+
+export function getSessionCookieConfig(token: string, req?: Request) {
   return {
     name: SESSION_COOKIE_NAME,
     value: token,
     httpOnly: true,
+    secure: shouldUseSecureCookies(req),
     sameSite: "lax" as const,
+    priority: "high" as const,
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   };
 }
 
-export function getClearSessionCookieConfig() {
+export function getClearSessionCookieConfig(req?: Request) {
   return {
     name: SESSION_COOKIE_NAME,
     value: "",
     httpOnly: true,
+    secure: shouldUseSecureCookies(req),
     sameSite: "lax" as const,
+    priority: "high" as const,
     path: "/",
     maxAge: 0,
   };

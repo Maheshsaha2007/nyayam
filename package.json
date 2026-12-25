@@ -9,17 +9,26 @@
     "start": "next start",
     "lint": "eslint src tests scripts",
     "typecheck": "tsc --noEmit",
+    "images:webp": "node scripts/convert-to-webp.ts",
+    "backup": "node scripts/backup-db.ts",
+    "health-gate": "node scripts/health-gate.ts",
+    "rollback": "node scripts/rollback.ts",
     "db:import": "node scripts/import-db-json.ts",
     "db:types": "supabase gen types typescript --local > src/types/database.ts",
+    "test:integration": "node --import ./scripts/ts-alias-loader.mjs --test tests/integration/*.test.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/sdk-node": "^0.303.0",
     "@supabase/supabase-js": "^2.120.0",
+    "ioredis": "^6.2.0",
     "lucide-react": "^0.468.0",
     "next": "^15.1.6",
     "pdf-lib": "^1.17.1",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

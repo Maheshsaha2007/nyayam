@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nyayshakti-web
+  labels:
+    app: nyayshakti-web
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: nyayshakti-web
+  template:
+    metadata:
+      labels:
+        app: nyayshakti-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/nyayshakti/nyayshakti:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: FORCE_SECURE_COOKIES
+              value: "true"
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: nyayshakti-secrets
+                  key: redis-url
+            - name: SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: nyayshakti-secrets
+                  key: session-secret
+            - name: AADHAAR_HASH_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: nyayshakti-secrets
+                  key: aadhaar-hash-salt
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20

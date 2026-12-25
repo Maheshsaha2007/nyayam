@@ -1,8 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-
-const supabaseUrl =
-  process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY || "";
+import { serverEnv } from "./config/server-env";
 
 let cachedAdminClient: SupabaseClient | null = null;
 
@@ -12,6 +9,9 @@ let cachedAdminClient: SupabaseClient | null = null;
  * falls back cleanly to local JSON persistence.
  */
 export function getSupabaseAdmin(): SupabaseClient | null {
+  const supabaseUrl = serverEnv.supabaseUrl;
+  const supabaseSecretKey = serverEnv.supabaseSecretKey;
+
   if (
     !supabaseUrl ||
     !supabaseSecretKey ||

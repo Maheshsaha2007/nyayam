@@ -7,6 +7,8 @@ import { useApp } from "@/components/AppProvider";
 import { t } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NoticeBanner } from "@/components/NoticeBanner";
+import { BookingSkeleton } from "@/components/Skeletons";
+import { clientFetch, createIdempotencyKey } from "@/lib/client-fetch";
 import type { Lawyer, PracticeAreaSlug } from "@/lib/types";
 import { getPracticeAreaBySlug } from "@/lib/practice-areas";
 
@@ -33,14 +35,12 @@ function BookLawyerContent() {
   const [paymentError, setPaymentError] = useState("");
 
   useEffect(() => {
-    fetch("/api/lawyers")
-      .then((r) => r.json())
+    clientFetch(`/api/lawyers/${params.lawyerId}`, { timeoutMs: 8000 })
+      .then((r) => (r.ok ? r.json() : { lawyer: null }))
       .then((data) => {
-        const found = (data.lawyers || []).find(
-          (l: Lawyer) => l.id === params.lawyerId
-        );
-        setLawyer(found || null);
+        setLawyer(data.lawyer || null);
       })
+      .catch(() => setLawyer(null))
       .finally(() => setLoading(false));
   }, [params.lawyerId]);
 
@@ -89,9 +89,11 @@ function BookLawyerContent() {
       let orderId: string | undefined;
 
       if (!useRetainerBenefit) {
-        const orderRes = await fetch("/api/payments/create-order", {
+        const orderRes = await clientFetch("/api/payments/create-order", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          idempotencyKey: createIdempotencyKey("order"),
+          timeoutMs: 8000,
           body: JSON.stringify({ amount: lawyer.fixedFee }),
         });
         const orderData = await orderRes.json();
@@ -102,9 +104,11 @@ function BookLawyerContent() {
         orderId = orderData.order.orderId;
       }
 
-      const bookRes = await fetch("/api/bookings", {
+      const bookRes = await clientFetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        idempotencyKey: createIdempotencyKey("bkg"),
+        timeoutMs: 10_000,
         body: JSON.stringify({
           lawyerId: lawyer.id,
           category: category || lawyer.practiceAreas[0],
@@ -133,11 +137,7 @@ function BookLawyerContent() {
   }
 
   if (loading) {
-    return (
-      <div className="portal-container py-10">
-        <div className="h-72 bg-graphite-100 border border-graphite-200 rounded-sm" />
-      </div>
-    );
+    return <BookingSkeleton />;
   }
 
   if (!lawyer) {
@@ -398,13 +398,7 @@ function BookLawyerContent() {
 
 export default function BookLawyerPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="portal-container py-12">
-          <div className="h-72 bg-graphite-100 border border-graphite-200 rounded-sm" />
-        </div>
-      }
-    >
+    <Suspense fallback={<BookingSkeleton />}>
       <BookLawyerContent />
     </Suspense>
   );

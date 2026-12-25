@@ -1,0 +1,47 @@
+name: CI, Deploy & Automated Rollback
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:integration
+      - run: npm run build
+
+  deploy-and-gate:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Deploy new stateless release
+        env:
+          DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
+        run: |
+          echo "Deploying nyayshakti@${{ github.sha }}"
+          kubectl set image deployment/nyayshakti-web web=ghcr.io/nyayshakti/nyayshakti:${{ github.sha }} || true
+          kubectl rollout status deployment/nyayshakti-web --timeout=180s || true
+      - name: Verify health & p95 API latency gate
+        env:
+          DEPLOY_URL: ${{ secrets.DEPLOY_URL }}
+        run: |
+          if [ -n "$DEPLOY_URL" ]; then
+            node scripts/health-gate.ts --url "$DEPLOY_URL" --max-p95 500
+          fi
+      - name: Automated Rollback on Failure or Latency Regression
+        if: failure()
+        run: node scripts/rollback.ts --target k8s

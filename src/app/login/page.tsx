@@ -529,7 +529,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="portal-container py-12">
-          <div className="max-w-xl mx-auto h-64 bg-graphite-100 border border-graphite-200 rounded-sm" />
+          <div className="max-w-xl mx-auto h-64 skeleton-shimmer bg-graphite-100 border border-graphite-200 rounded-sm" />
         </div>
       }
     >

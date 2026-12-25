@@ -17,6 +17,10 @@ import {
 import { useApp } from "@/components/AppProvider";
 import { t } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ProfileSkeleton } from "@/components/Skeletons";
+import { EmptyState } from "@/components/EmptyState";
+import { AdvocatePortrait } from "@/components/AdvocatePortrait";
+import { clientFetch, createIdempotencyKey } from "@/lib/client-fetch";
 import type {
   Booking,
   ChatSession,
@@ -24,6 +28,7 @@ import type {
   Lawyer,
   PaymentRecord,
   User,
+  UserDocument,
 } from "@/lib/types";
 
 interface ProfilePayload {
@@ -48,7 +53,10 @@ export default function ProfilePage() {
 
   async function loadProfile() {
     try {
-      const res = await fetch("/api/profile", { cache: "no-store" });
+      const res = await clientFetch("/api/profile", {
+        cache: "no-store",
+        timeoutMs: 8000,
+      });
       if (!res.ok) {
         setError("Please sign in to view your citizen profile.");
         return;
@@ -71,7 +79,8 @@ export default function ProfilePage() {
   async function handleAddDocument(e: React.FormEvent) {
     e.preventDefault();
     setDocError("");
-    if (!docTitle.trim()) {
+    const trimmedTitle = docTitle.trim();
+    if (!trimmedTitle) {
       setDocError(
         lang === "hi"
           ? "कृपया दस्तावेज़ का शीर्षक दर्ज करें।"
@@ -79,31 +88,81 @@ export default function ProfilePage() {
       );
       return;
     }
+
+    // Optimistic UI update
+    const tempId = `optimistic-${Date.now()}`;
+    const optimisticDoc: UserDocument = {
+      id: tempId,
+      title: trimmedTitle,
+      category: "general",
+      uploadedAt: new Date().toISOString(),
+      fileType: "PDF",
+      sizeLabel: "Saving...",
+    };
+
+    const previousDocs = data?.user.documents ?? [];
+    setDocTitle("");
+    setData((prev) =>
+      prev
+        ? {
+            ...prev,
+            user: {
+              ...prev.user,
+              documents: [optimisticDoc, ...prev.user.documents],
+            },
+          }
+        : prev
+    );
     setAddingDoc(true);
+
     try {
-      const res = await fetch("/api/profile/documents", {
+      const res = await clientFetch("/api/profile/documents", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title: docTitle.trim(), category: "general" }),
+        idempotencyKey: createIdempotencyKey("doc"),
+        timeoutMs: 8000,
+        body: JSON.stringify({ title: trimmedTitle, category: "general" }),
       });
       if (res.ok) {
-        setDocTitle("");
-        await loadProfile();
+        const saved = await res.json();
+        setData((prev) =>
+          prev
+            ? {
+                ...prev,
+                user: {
+                  ...prev.user,
+                  documents: prev.user.documents.map((d) =>
+                    d.id === tempId ? saved.document : d
+                  ),
+                },
+              }
+            : prev
+        );
       } else {
+        // Rollback optimistic update on failure
+        setData((prev) =>
+          prev
+            ? { ...prev, user: { ...prev.user, documents: previousDocs } }
+            : prev
+        );
+        setDocTitle(trimmedTitle);
         setDocError("Unable to save document title.");
       }
+    } catch {
+      setData((prev) =>
+        prev
+          ? { ...prev, user: { ...prev.user, documents: previousDocs } }
+          : prev
+      );
+      setDocTitle(trimmedTitle);
+      setDocError("Network error while saving document.");
     } finally {
       setAddingDoc(false);
     }
   }
 
   if (loading) {
-    return (
-      <div className="portal-container py-10 space-y-4">
-        <div className="h-32 bg-graphite-100 border border-graphite-200 rounded-sm" />
-        <div className="h-64 bg-graphite-100 border border-graphite-200 rounded-sm" />
-      </div>
-    );
+    return <ProfileSkeleton />;
   }
 
   if (error || !data) {
@@ -158,7 +217,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Subscription Status Card */}
-        <div className="bg-graphite-50 border border-graphite-200 p-4 rounded-sm min-w-[260px]">
+        <div className="bg-graphite-50 border border-graphite-200 p-4 rounded-sm w-full md:w-auto md:min-w-[260px]">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">
             <Award className="w-4 h-4" aria-hidden="true" />
             Subscription Status
@@ -202,10 +261,14 @@ export default function ProfilePage() {
         </div>
 
         {consultations.length === 0 ? (
-          <p className="text-sm text-graphite-500">
-            No completed consultations yet. After a lawyer call ends, your signed
-            PDF record and recording evidence link appear here.
-          </p>
+          <EmptyState
+            compact
+            icon={FileDown}
+            title="No completed consultations yet"
+            description="After a lawyer video call ends, your digitally signed PDF record and encrypted recording reference appear here."
+            actionLabel="Find a Verified Advocate"
+            actionHref="/lawyers"
+          />
         ) : (
           <div className="space-y-3">
             {consultations.map((c) => (
@@ -248,7 +311,14 @@ export default function ProfilePage() {
             Past Problems &amp; Bookings
           </h2>
           {bookings.length === 0 ? (
-            <p className="text-sm text-graphite-500">No lawyer bookings yet.</p>
+            <EmptyState
+              compact
+              icon={Briefcase}
+              title="No advocate bookings yet"
+              description="Schedule a fixed-fee session with a Bar Council–verified advocate when you are ready."
+              actionLabel="Browse Advocates"
+              actionHref="/lawyers"
+            />
           ) : (
             <div className="space-y-3">
               {bookings.map((b) => (
@@ -297,7 +367,14 @@ export default function ProfilePage() {
             </Link>
           </div>
           {chats.length === 0 ? (
-            <p className="text-sm text-graphite-500">No saved AI chat sessions.</p>
+            <EmptyState
+              compact
+              icon={MessageSquareText}
+              title="No saved AI chat sessions"
+              description="Describe your legal question in plain words to receive step-by-step statutory orientation."
+              actionLabel="Start NYAY AI Chat"
+              actionHref="/ai-chat"
+            />
           ) : (
             <div className="space-y-2.5">
               {chats.map((c) => (
@@ -359,7 +436,12 @@ export default function ProfilePage() {
             )}
           </form>
           {user.documents.length === 0 ? (
-            <p className="text-sm text-graphite-500">No uploaded documents yet.</p>
+            <EmptyState
+              compact
+              icon={FileText}
+              title="No legal documents added yet"
+              description="Track key evidence like lease agreements, return memos, or notices above before your consultation."
+            />
           ) : (
             <ul className="space-y-2">
               {user.documents.map((d) => (
@@ -385,17 +467,30 @@ export default function ProfilePage() {
               Consulted Advocates
             </h2>
             {consultedLawyers.length === 0 ? (
-              <p className="text-sm text-graphite-500">No advocates consulted yet.</p>
+              <EmptyState
+                compact
+                icon={Scale}
+                title="No advocates consulted yet"
+                description="Your previously consulted advocates and their Bar Council IDs will appear here."
+              />
             ) : (
               <div className="space-y-2">
                 {consultedLawyers.map((l) => (
                   <div
                     key={l.id}
-                    className="bg-graphite-50 border border-graphite-200 p-3 rounded-sm text-xs"
+                    className="bg-graphite-50 border border-graphite-200 p-3 rounded-sm text-xs flex items-center gap-3"
                   >
-                    <div className="font-bold text-graphite-900">{l.name}</div>
-                    <div className="text-graphite-500">
-                      {l.barCouncilId} • {l.city}
+                    <AdvocatePortrait
+                      lawyerId={l.id}
+                      name={l.name}
+                      photoUrl={l.photoUrl}
+                      size="sm"
+                    />
+                    <div className="min-w-0">
+                      <div className="font-bold text-graphite-900 truncate">{l.name}</div>
+                      <div className="text-graphite-500">
+                        {l.barCouncilId} • {l.city}
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -409,7 +504,12 @@ export default function ProfilePage() {
               Payment History
             </h2>
             {payments.length === 0 ? (
-              <p className="text-sm text-graphite-500">No payments recorded yet.</p>
+              <EmptyState
+                compact
+                icon={CreditCard}
+                title="No payments recorded yet"
+                description="Receipts for single-session consultations and retainer plans will be listed here."
+              />
             ) : (
               <div className="space-y-2">
                 {payments.map((p) => (

@@ -1,26 +1,47 @@
-import { NextResponse } from "next/server";
-import { getServerSession } from "@/lib/auth";
 import { paymentAdapter } from "@/lib/adapters/payment";
+import { withObservability } from "@/lib/http/route-handler";
+import { withIdempotency } from "@/lib/idempotency";
+import { RATE_LIMITS } from "@/lib/rate-limit";
+import { requireAuth } from "@/lib/rbac";
 
-export async function POST(req: Request) {
-  const session = await getServerSession();
-  if (!session) {
-    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
-  }
+export const POST = withObservability(
+  {
+    route: "/api/payments/create-order",
+    timeoutMs: 6000,
+    rateLimit: RATE_LIMITS.payments,
+  },
+  async (req: Request) => {
+    const auth = await requireAuth({
+      permissions: ["payments:create"],
+      unauthorizedMessage: "Authentication required.",
+    });
+    if (!auth.ok) return auth.response;
 
-  try {
-    const body = await req.json();
-    const amount = Number(body.amount);
-    if (!amount || amount <= 0) {
-      return NextResponse.json({ error: "Invalid payment amount." }, { status: 400 });
-    }
-    const order = await paymentAdapter.createOrder(
-      amount,
-      `rcpt-${Date.now()}`,
-      session.userId
+    const rawBody = await req.text();
+    return withIdempotency(
+      req,
+      `payments:create-order:${auth.session.userId}`,
+      rawBody,
+      async () => {
+        try {
+          const body = JSON.parse(rawBody || "{}") as { amount?: unknown };
+          const amount = Number(body.amount);
+          if (!amount || amount <= 0) {
+            return { status: 400, body: { error: "Invalid payment amount." } };
+          }
+          const order = await paymentAdapter.createOrder(
+            amount,
+            `rcpt-${Date.now()}`,
+            auth.session.userId
+          );
+          return { status: 200, body: { order } };
+        } catch {
+          return {
+            status: 500,
+            body: { error: "Could not initialize payment order." },
+          };
+        }
+      }
     );
-    return NextResponse.json({ order });
-  } catch {
-    return NextResponse.json({ error: "Could not initialize payment order." }, { status: 500 });
   }
-}
+);

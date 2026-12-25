@@ -6,6 +6,9 @@ import { Scale, Video, FileCheck, Eraser, Save } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { t } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { DashboardSkeleton } from "@/components/Skeletons";
+import { EmptyState } from "@/components/EmptyState";
+import { clientFetch } from "@/lib/client-fetch";
 import type { Booking, ConsultationRecord, Lawyer } from "@/lib/types";
 
 export default function LawyerDashboardPage() {
@@ -58,14 +61,24 @@ export default function LawyerDashboardPage() {
   }, []);
 
   async function updateAvailability(next: "available" | "in-call" | "offline") {
-    const res = await fetch("/api/lawyer-dashboard", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ availability: next }),
-    });
-    const data = await res.json();
-    if (res.ok && data.lawyer) {
-      setLawyer(data.lawyer);
+    const prevLawyer = lawyer;
+    // Optimistic UI update
+    setLawyer((curr) => (curr ? { ...curr, availability: next } : curr));
+    try {
+      const res = await clientFetch("/api/lawyer-dashboard", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        timeoutMs: 6000,
+        body: JSON.stringify({ availability: next }),
+      });
+      const data = await res.json();
+      if (res.ok && data.lawyer) {
+        setLawyer(data.lawyer);
+      } else {
+        setLawyer(prevLawyer);
+      }
+    } catch {
+      setLawyer(prevLawyer);
     }
   }
 
@@ -148,11 +161,7 @@ export default function LawyerDashboardPage() {
   }
 
   if (loading) {
-    return (
-      <div className="portal-container py-10">
-        <div className="h-64 bg-graphite-100 border border-graphite-200 rounded-sm" />
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (error || !lawyer) {
@@ -236,9 +245,12 @@ export default function LawyerDashboardPage() {
           </div>
 
           {bookings.length === 0 ? (
-            <p className="text-sm text-graphite-500">
-              No citizen bookings assigned yet.
-            </p>
+            <EmptyState
+              compact
+              icon={Video}
+              title="No citizen bookings assigned yet"
+              description="When citizens book a fixed-fee session with you, upcoming call links and issue summaries appear here."
+            />
           ) : (
             <div className="overflow-x-auto border border-graphite-200 rounded-sm">
               <table className="w-full text-left text-xs sm:text-sm border-collapse">

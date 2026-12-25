@@ -24,6 +24,11 @@
       "static/media/83afe278b6a6bb3c-s.p.db206357.woff2",
       "static/media/68d403cf9f2c68c5-s.p.fe21a1cd.woff2",
       "static/media/248e1dc0efc99276-s.p.8a6b2436.woff2"
+    ],
+    "[project]/src/app/profile/page": [
+      "static/media/83afe278b6a6bb3c-s.p.db206357.woff2",
+      "static/media/68d403cf9f2c68c5-s.p.fe21a1cd.woff2",
+      "static/media/248e1dc0efc99276-s.p.8a6b2436.woff2"
     ]
   },
   "appUsingSizeAdjust": true,

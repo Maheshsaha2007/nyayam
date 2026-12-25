@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import { Search, X, ArrowRight, Scale, ShieldCheck } from "lucide-react";
 import { PRACTICE_AREAS } from "@/lib/practice-areas";
 import { useApp } from "./AppProvider";
+import { useDebounce } from "@/hooks/useDebounce";
+import { clientFetch } from "@/lib/client-fetch";
+import { EmptyState } from "./EmptyState";
 import type { Lawyer } from "@/lib/types";
 
 interface QuickSearchModalProps {
@@ -17,6 +20,7 @@ export function QuickSearchModal({ onClose }: QuickSearchModalProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebounce(query, 250);
   const [lawyers, setLawyers] = useState<Lawyer[]>([]);
   const [searching, setSearching] = useState(false);
 
@@ -32,23 +36,28 @@ export function QuickSearchModal({ onClose }: QuickSearchModalProps) {
   }, [onClose]);
 
   useEffect(() => {
-    const trimmed = query.trim();
+    const trimmed = debouncedQuery.trim();
     if (trimmed.length < 2) {
       return;
     }
     const controller = new AbortController();
-    fetch(`/api/lawyers?search=${encodeURIComponent(trimmed)}`, {
+    clientFetch(`/api/lawyers?search=${encodeURIComponent(trimmed)}&limit=4`, {
       signal: controller.signal,
+      timeoutMs: 6000,
     })
       .then((r) => r.json())
       .then((data) => {
         setLawyers(Array.isArray(data.lawyers) ? data.lawyers.slice(0, 4) : []);
       })
       .catch(() => {})
-      .finally(() => setSearching(false));
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setSearching(false);
+        }
+      });
 
     return () => controller.abort();
-  }, [query]);
+  }, [debouncedQuery]);
 
   function handleQueryChange(next: string) {
     setQuery(next);
@@ -206,9 +215,16 @@ export function QuickSearchModal({ onClose }: QuickSearchModalProps) {
           )}
 
           {q && lawyers.length === 0 && matchingAreas.length === 0 && quickLinks.length === 0 && !searching && (
-            <p className="text-sm text-graphite-700 px-2 py-4 text-center">
-              {lang === "hi" ? "कोई परिणाम नहीं मिला।" : "No matching results found."}
-            </p>
+            <EmptyState
+              compact
+              icon={Search}
+              title={lang === "hi" ? "कोई परिणाम नहीं मिला" : "No matching results"}
+              description={
+                lang === "hi"
+                  ? "अन्य शहर, कानूनी क्षेत्र या बार काउंसिल आईडी से प्रयास करें।"
+                  : "Try another city, practice area, or Bar Council ID."
+              }
+            />
           )}
         </div>
 

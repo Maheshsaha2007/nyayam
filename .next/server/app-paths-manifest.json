@@ -1,16 +1,18 @@
 {
   "/api/auth/aadhaar/initiate/route": "app/api/auth/aadhaar/initiate/route.js",
   "/api/auth/aadhaar/verify/route": "app/api/auth/aadhaar/verify/route.js",
-  "/api/auth/logout/route": "app/api/auth/logout/route.js",
   "/api/auth/me/route": "app/api/auth/me/route.js",
   "/api/bookings/[id]/route": "app/api/bookings/[id]/route.js",
   "/api/bookings/route": "app/api/bookings/route.js",
+  "/api/lawyers/[id]/route": "app/api/lawyers/[id]/route.js",
   "/api/lawyers/route": "app/api/lawyers/route.js",
   "/api/payments/create-order/route": "app/api/payments/create-order/route.js",
+  "/api/profile/route": "app/api/profile/route.js",
   "/book/[lawyerId]/page": "app/book/[lawyerId]/page.js",
   "/call/[bookingId]/page": "app/call/[bookingId]/page.js",
   "/icon.svg/route": "app/icon.svg/route.js",
   "/lawyers/page": "app/lawyers/page.js",
   "/login/page": "app/login/page.js",
-  "/page": "app/page.js"
+  "/page": "app/page.js",
+  "/profile/page": "app/profile/page.js"
 }
